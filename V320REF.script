@@ -1,0 +1,1865 @@
+:h1 id=opref.Operation and Reference
+
+:h2.Reading the Syntax Diagrams
+The syntax description in this chapter shows the syntax of the commands
+and guides you through its coding.  For information on how to read the
+syntax diagram, see the section below.
+:p.Each command begins with the command name. It must be coded exactly
+as shown, and must be seperated from any parameter by one or more
+blanks.  Parameters must be seperated by commas or blanks.
+:p.Follow the syntax on the command from left to right.
+.sk 2
+:xmp
+.bf ascii
+:p.ÄÄÄ indicates the beginning of a command.
+:p.ÄÄÄÄ indicates that the command syntax is continued.
+:p.ÄÄÄÄ indicates that the command syntax resumes after a
+continuation.
+:p.Keep following the syntax diagrams until you reach
+ÄÄÄÄ (the end).
+.pf
+:exmp
+.sk 2
+
+:p.Words in uppercase letters (LIKE THIS) must be entered exactly as
+shown. Words in lowercase letters (like this) show where you must use a
+word or value of your own. If a set of parentheses is shown with either
+upper- or lowercase words, it must be entered as part of the command.
+
+:h3.Required Parameters
+A required parameter appears on the same horizontal line (or
+continuation) as the command:
+:xmp.
+.bf ascii
+
+ ÄÄÄcommandÄÄÄparameterÄÄÄÄÄ
+
+.pf
+:exmp.
+
+:h3.Choice of Required Parameters
+When you must choose one parameter from a list, the list is vertical
+with one of the parameters on the main path, like this:
+:xmp.
+.bf ascii
+
+ ÄÄÄparameterÄ(ÄÂÄÄelement1ÄÄÂÄ)ÄÄÄÄÄ
+                  ÃÄÄelement2ÄÄ´
+                  ÀÄÄelement3ÄÄÙ
+.pf
+:exmp.
+
+:h3.Optional Parameters
+If there is an optional parameter, it appers below the main path,
+like this:
+:xmp.
+.bf ascii
+
+ ÄÄÄcommandÄÄparameter1ÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄ
+                           ÀÄparameter2(ÄÂÄelement1ÄÂÄ)ÄÙ
+                                         ÃÄelement2Ä´
+                                         ÀÄelement3ÄÙ
+
+.pf
+:exmp.
+
+Because the main path bypasses the parameter parameter2, you do not need
+to use it.  You should code this:
+:xmp.
+
+ command parameter1
+
+:exmp.
+
+If you want to specify the parameter, follow the line that drops below
+the main path and rises back up to the main path.  Your coded command
+could be:
+:xmp.
+
+ command parameter1 parameter2(element1)
+
+:exmp.
+
+If you have a choice of several optional parameters, the parameters
+will appear in a vertical line below the main path.
+:xmp.
+.bf ascii
+
+ ÄÄcommandÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄ
+             ÀÄparm1(ÄÂÄelement1ÄÂÄ)ÄÙ  ÀÄparm2(ÄelementÄ)ÄÙ
+                      ÀÄelement2ÄÙ
+
+
+.pf
+:exmp.
+
+You can specify either of the parameters, both parameters, or bypass
+them completely by following the main path above the parameter list.
+Optional parameters may appear in any order.
+
+:h3.Default Parameters
+Wherever possible, default parameters are supplied.  In the following
+example the default for PARM is YES.
+:xmp.
+.bf ascii
+
+ ÄÄÄcommandÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄ
+               ÀÄparm(ÄÂÄYESÄÂÄ)ÄÙ
+                       ÀÄNOÄÄÙ
+
+.pf
+:exmp.
+
+:h3.More Than One Parameter
+The repeat symbol:
+:xmp.
+.bf ascii
+
+ ÚÄÄÄÄ,ÄÄÄÄÄ¿        ÚÄÄÄÄÄÄÄÄÄÄ¿
+           |                  |
+            Á                   Á
+
+.pf
+:exmp.
+shows that you can code more than one parameter or value.  The comma
+tells you to seperate the items with a comma.  If the repeat symbol
+contains no comma, repeated items must be seperated by one or more
+blank.
+:p.If the repeat symbols extends to the borders of a word, as in the
+word 'transaction-id' in the following example, the symbol applies to
+that word only.  That is, you can code as many transaction-ids as
+you like, seperating them with commas.
+:xmp.
+.bf ascii
+
+            ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
+                            |
+ ÄÄÄTRAN(ÄÄÄtransactionÄidÄÁÄ)ÄÄÄÄ
+
+.pf
+:exmp.
+
+Because "transaction-id" is in lowercase letters, you replace this
+word with the actual transaction-ids you want to code. For example,
+TRAN(CMD, CCC) or TRAN(CMD).
+
+.cp
+:h2.CMD Driver CLISTs
+The CMD driver clists are standard TSO/E CLISTs. They maintain the
+interface from the TSO/E Terminal Monitor Program IKJEFT01 to the CMD
+Online Program. The driver clists can be modified by the customer site
+to meet the installation standards.
+:p.There are some restrictions, which you must know for your
+modifications. The CMD Online Program looks for special commands, which
+are reserved for the interface processing. Each of these command names
+has a special meaning, a command processor with the same name can not be
+executed under the CMD Online Program.
+:dl tsize=10.
+:dt.CMD
+:dd.This command name can be used for immediate invocation of the CMD
+Online Program within a TSO/E CLIST.  If CMD is not explicitly coded, it
+is implicitly assumed before a subcommand.
+:dt.EXEC
+:dd.For explicit invocation of the TSO/E CLIST command processor the CMD
+Online Program will attach the command processor called EXEC.
+:dt.EX
+:dd.This is an alias for the EXEC command processor.
+:dt.%
+:dd.The percent sign is used for implicit invocation of the EXEC command
+processor.
+:dt.MVS
+:dd.This command name is used to route a MVS command through the MVS
+Command Facility of CMD.
+:edl.
+.cp
+:h3.The $$AOI Clist
+The $$AOI clist is used to process all input messages routed to the CMD
+Online Program from the IMS/VS automated operator user exit DFSAOUE0.
+It is only invoked for messages, which are defined to be processed by
+the Automated Operator Facility of ITS/CMD.
+:p.The $$AOI clist is required for the execution of the CMD Online
+Program.
+.sk 5
+.bf clist
+.fo off
+.su off
+.im $$aoi
+.su on
+.fo on
+.pf
+.*
+.cp
+:h3.The $$CMD Clist
+The $$CMD clist is used to process all input messages issued from IMS/VS
+terminal.  It uses the SYSOUTTRAP facility of TSO/E CLIST language to
+get the response lines of the invoked command processor and display on
+the IMS/VS terminal.  This clist can be also used to evaluate the
+command input string and to add or remove command operands as needed.
+:p.The $$CMD clist is required for the execution of the CMD Online
+Program.
+.sk 5
+.bf clist
+.fo off
+.su off
+.im $$cmd
+.su on
+.fo on
+.pf
+.*
+.cp
+:h3.The $$INIT Clist
+The $$INIT clist can be used for installation specific actions to be
+taken during the startup processing of the CMD Online Program.  Invoke
+all those CLISTs customized at your site to define security profiles,
+application groups, messages available for automated operation, time
+initiated commands, etc.
+:p.The $$INIT clist is required for the execution of the CMD Online
+Program.
+.sk 5
+.bf clist
+.fo off
+.su off
+.im $$init
+.su on
+.fo on
+.pf
+.*
+.cp
+:h3.The $$END Clist
+The $$END clist is invoked for normal termination of the CMD Online
+Program. You can use it to print execution statistics of the CMD Online
+Programm, to perform some cleanup processing, etc.
+:p.The $$END clist is optional and not required for the execution of the
+CMD Online Program.
+.sk 5
+.bf clist
+.fo off
+.su off
+.im $$end
+.su on
+.fo on
+.pf
+.*
+.cp
+:h2.Command Reference
+The CMD command enables the IMS/VS terminal operator to issue IMS/VS
+commands, MVS commands, and TSO commands and CLISTs under IMS/VS.
+
+:fig frame=box place=inline.
+.bf ascii
+
+ÄÄÄCMDÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+                 ÃÄÄÄÄ/ÄimsÄcommandÄÄ´
+                 ÃÄÄÄÄÄÄtsoÄcommandÄÄ´
+                 ÃÄÄÄÄ%ÄclistÄÄÄÄÄÄÄÄ´
+                 ÃÄÄMVSÄcommandÄÄÄÄÄÄ´
+                 ÀÄÄÄÄ*ÄctlÄcommandÄÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - NONE
+
+.pf
+:figcap.CMD command syntax
+:efig
+
+:dl tsize=14 break.
+:dthd.Operand
+:ddhd.Description
+:dt.ims command
+:dd.Any IMS/VS command valid for use with automated operator programs.
+The IMS/VS command must start with a slash (/) as the first character
+of the command verb following the CMD command.
+The syntax notation is the same as described in the "IMS/VS OPERATOR
+REFERANCE MANUAL". If the CMD generic command function is used, the
+resource names may also include special characters.
+:xmp.
+
+CMD  /DBR DBS IT%* NOFEOV
+CMD  /DBR DBS IT%% NOFEOV
+CMD  /DIS ASMT LTERM X520*-X520*
+
+:exmp.
+:dt.tso command
+:dd.Any valid TSO command with the required operands.  To receive the
+command processor output on the input terminal the command processor
+must use putline for output processing.
+:xmp.
+
+CMD  LISTA STATUS HISTORY
+CMD  LISTC EN('IMSVS.RECON1') ALL
+CMD  EXEC 'IMSVS.LIB.CLIST(MEMBER)'
+
+:exmp.
+:dt.clist
+:dd.The name of a member, preceeded by the percent sign (%), which
+contains the command procedure to be executed. The member must be
+included in a partitioned data set allocated to filename SYSPROC
+(implicit invocation of EXEC).  CLISTS may also be invoked by using the
+EXEC command processor (explicit invocation), specifying other data sets
+than those concatenated to SYSPROC.
+:xmp.
+
+CMD  %STARTBMP  LIST
+
+:exmp.
+:dt.MVS command
+:dd.MVS commands are identified by the leading command verb "MVS".
+If the MVS command support facility is active, the command response
+is displayed on the IMS/VS terminal.
+:xmp.
+
+CMD  MVS  D C,SS
+CMD  MVS  $DA
+CMD  MVS  -START DB2
+
+:exmp.
+:dt.ctl command
+:dd.Control commands are subcommands of CMD and must start with an
+asterisk (*).
+:p.The following subcommand are available:
+:dl tsize=13 compact.
+:dt.*CONTROL
+:dd.Set option for IMS/VS display commands.
+:dt.*DISPLAY
+:dd.Display the rest of the command line on the IMS/VS terminal.
+:dt.*END
+:dd.Terminate CMD processing.
+:dt.*INIT
+:dd.Activate the CMD generic command function.
+:dt.*GROUP
+:dd.Define application groups.
+:dt.*MASK
+:dd.Set the special characters for name mask.
+:dt.*TCMD
+:dd.Time initiated command processor.
+:dt.*TIMEOUT
+:dd.Set the timeout limit.
+:dt.*SSR      :dd.Enhanced external subsystem router.
+:dt.*STATUS   :dd.Display current execution status.
+:dt.*PROFILE  :dd.Define user or group profiles.
+:dt.*VPUT     :dd.Create CLIST variables.
+:dt.*VGET
+:dd.Retrieve CLIST variables.
+:dt.*VDELETE
+:dd.Delete CLIST variables.
+:dt.*VLIST
+:dd.List all defined CLIST variables.
+:edl.
+:edl.
+
+.cp
+:h3.IMS Command Reference
+Any IMS/VS command valid for automated operator programs can be
+issued through the ITS/CMD IMS command facility.  Using the generic
+resource name facility and the application group facility of ITS/CMD the
+name list of IMS/VS commands for the following resource types can
+include special characters used by the CMD Online Program for the
+expansion of the name list.  The special characters are set using the
+*MASK subcommand of CMD.
+
+
+:p.IMS/VS resource types available for the Generic Resource
+Name and Application Group Facility:
+
+:dl tsize=11 compact.
+:dt.AREA
+:dd.IMS/VS Fast Path DEDB Areas
+:dt.DBD
+:dd.IMS/VS Fast Path and full function data bases
+:dt.DBS
+:dd.IMS/VS full function data bases
+:dt.LINE
+:dd.communication lines
+:dt.LINK
+:dd.logical links in a multiple systems configuration
+:dt.LTERM
+:dd.logical terminals
+:dt.MSNAME
+:dd.logical link path in a multiple systems configuration
+:dt.NODE
+:dd.VTAM nodes
+:dt.PGM
+:dd.application programs
+:dt.PSB
+:dd.IMS/VS Fast Path and full function programs
+:dt.RTCODE
+:dd.IMS/VS Fast Path routing codes
+:dt.TRAN
+:dd.transaction codes
+:edl
+
+:fig frame=box place=inline width=column.
+.bf asm
+
+          /ASSIGN
+          /BROADCAST
+          /CHANGE
+          /CHECKPOINT (simple or SNAPQ)
+          /CLSDST
+          /COMPT
+          /DBDUMP
+          /DBRECOVERY
+          /DELETE
+          /DEQUEUE
+          /DISPLAY
+          /END with keywords
+          /EXCLUSIVE with keywords
+          /EXIT with LTERM or NODE keywords
+          /FORMAT with LTERM keyword
+          /IDLE
+          /LOCK without LTERM, NODE or PTERM keywords
+          /LOG
+          /LOOPTEST
+          /MONITOR
+          /MSASSIGN
+          /OPNDST
+          /PSTOP
+          /PURGE
+          /QUIESCE
+          /RDISPLAY
+          /RMCHANGE
+          /RMDELETE
+          /RMGENJCL
+          /RMINIT
+          /RMLIST
+          /RMNOTIFY
+          /RSTART
+          /SMCOPY
+          /SSR
+          /START
+          /STOP
+          /SWITCH
+          /TEST with LINE or NODE keyword
+          /TRACE
+          /UNLOCK without LTERM, NODE or PTERM keywords
+
+.pf
+:figcap.IMS/VS Commands for Automated Operator Programs
+:figdesc.Subset of IMS/VS commands that are authorized to be entered by
+an automated operator transaction.
+:efig.
+
+.cp
+:h4.Using the Generic Resource Name Facility
+:p.Defaults for special characters are:
+.bf sample
+:sl compact.
+:li.ALPHA()
+:li.NUMERIC(#)
+:li.ALPHANUM(%)
+:li.ANY(*)
+:esl
+.pf
+
+:p.Assume an IMS/VS system with the following definition of full
+function data bases and lterms:
+:xmp.
+.bf sample
+    DATABASES         LTERMS
+
+    ADB00100          X520TB00
+    ADI00100          X520TB01
+    ADX00101          X520TB02
+    ADX00102          X520TB03
+    ADX00103          X520TB04
+    ITB00100          X520TB05
+    ITB00200          X521TB00
+    ITI00200          X521TB01
+    ITX00201          X521TB02
+    ITBS              X521TB03
+    ZZB00100          X521TB04
+.pf
+:exmp.
+
+:ul.
+:li.:hp0.Example 1::ehp0
+:p.When you enter
+:xmp.
+.bf sample
+ /DBR DBS IT%* NOFEOV
+.pf
+:exmp.
+:pc.the CMD Online Program expands this command to the following
+command string:
+:xmp.
+.bf sample
+ /DBR DBS ITB00100, ITB00200, ITI00200,
+          ITX00201, ITBS NOFEOV
+.pf
+:exmp.
+:pc.Data bases will be selected if their name starts with 'IT' and the
+third character is alphanumeric, regardless of the length of the name as
+defined by the trailing asterisk.
+
+:li.:hp0.Example 2::ehp0
+:p.When you enter
+:xmp.
+.bf sample
+ /DBR DBS IT%% NOFEOV
+.pf
+:exmp.
+:pc.the CMD Online Program expands this command to the following
+command string:
+:xmp.
+.bf sample
+ /DBR DBS ITBS NOFEOV
+.pf
+:exmp.
+:pc.This command selects only data bases with four character long names
+starting with 'IT' and two trailing alphanumeric characters.
+
+:li.:hp0.Example 3::ehp0
+:p.If the range operand (-) is valid for an IMS/VS command, then the
+first name selects the first occurence and the second name selects the
+last occurence of a matching name.
+:p.When you enter
+:xmp.
+.bf sample
+ /DIS ASMT LTERM X520*-X520*
+.pf
+:exmp.
+:pc.the CMD Online Program expands this command to the following
+:xmp.
+.bf sample
+ /DIS ASMT LTERM X520TB00-X520TB05
+.pf
+:exmp.
+:eul.
+
+:h4.Using the Application Group Facility
+:p.The following command was previously entered to define the
+application group ITS:
+:xmp.
+.bf sample
+ CMD *GROUP ITS DEFINE DBS(ITB00100, IT0020%, ITBS)
+.pf
+:exmp.
+:p.When you enter
+:xmp.
+.bf sample
+ /DBR DBS *ITS NOFEOV
+.pf
+:exmp.
+:pc.the CMD Online Program expands this command to the following
+command string:
+:xmp.
+.bf sample
+ /DBR DBS ITB00100, ITB00200, ITI00200,
+          ITX00201, ITBS NOFEOV
+.pf
+:exmp.
+
+.cp
+:h3.TSO Command Reference
+Every TSO command processor using the standard PUTLINE service for
+command response can be used with CMD. Command processors expecting
+subcommands for further processing are not supported, because
+subcommands cannot be supplied from an IMS/VS terminal.  The TSO
+commands are executed in batch mode under the terminal monitor program
+with the scope of authority provided to the user defined for the CMD
+Online Program.
+
+.cp
+:h3.MVS Command Reference
+If the subsystem interface for the MVS command support facility
+of ITS/CMD is active, response lines for MVS commands issued through
+the MVS command support interface are available for display on the
+IMS/VS terminal.
+A command requested from a terminal operator is routed to the MVS
+command support facility, if the command string starts with MVS.
+If the default of 3 seconds for the response timeout is insufficient for
+the command, the MVS command and operands can be preceeded by a one byte
+numeric character separated by one or more blanks specifying the new
+response timeout limit.
+:fig frame=box place=inline.
+.bf ascii
+
+
+ÄÄÄMVSÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÂÄÄmvsÄcommandÄandÄoperandsÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+           ÀÄÄsecondsÄÄÙ
+
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - 3 seconds    response timeout for commands which do
+                        not use a multiline WTO for their
+                        response to the system console
+                        (e.g. JES2 commands)
+
+.pf
+:figcap.MVS command syntax
+:efig
+
+.cp
+:h3.CTL Command Reference
+CTL commands are subcommands of CMD.  They start with an asterisk (*) as
+first character.  The following are the subcommands available with the
+current version of ITS/CMD.
+
+:h4.*CONTROL
+The *CONTROL subcommand of CMD sets the output display option for IMS/VS
+display command response lines, regardless of the specification in the
+user profile. This function is only available for CLIST processing, and
+is terminated by a nested CLIST or the end of the current CLIST.
+
+:fig frame=box place=inline.
+.bf ascii
+
+ÄÄÄ*CONTROLÄÄÄÄÄÂÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+                 ÃÄFIDÄÄÄ´
+                 ÀÄNOFIDÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - NONE
+
+.pf
+:figcap.*CONTROL subcommand syntax
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.FID
+:dd.The IMS format identifiers will be displayed at the terminal for
+IMS/VS display command responses.
+:dt.NOFID
+:dd.The IMS format identifiers will not be displayed at the terminal for
+IMS/VS display command responses.
+:edl.
+.sk 5
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.20:dd.System error
+:edl.
+.*
+.cp
+:h4.*DISPLAY
+The *DISPLAY subcommand of CMD displays the rest of the command line on
+the IMS/VS terminal. It invokes the internal processing of the CMD
+Online Program to send messages to an IMS/VS terminal using standard
+IMS/VS DC calls.
+
+:fig frame=box place=inline.
+.bf ascii
+
+ÄÄÄ*DISPLAYÄÄÄÄÄtextÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - NONE
+
+.pf
+:figcap.*DISPLAY subcommand syntax
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.text
+:dd.This is the text to be send to the IMS/VS terminal. It is send with
+one insert call, regardless of the length and the screensize of the
+destination terminal.
+:edl.
+.sk 5
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.20:dd.System error
+:edl.
+.*
+.cp
+:h4.*END
+The *END subcommand of CMD initiate shutdown processing and
+termination of the CMD Online Program.
+
+:fig frame=box place=inline.
+.bf ascii
+
+ÄÄÄ*ENDÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - NONE
+
+.pf
+:figcap.*END subcommand syntax
+:efig
+
+.sk 5
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.12:dd.Command authorization failed
+:dt.20:dd.System error
+:edl.
+.*
+.cp
+:h4.*GROUP
+The *GROUP subcommand of CMD lists, defines, alters or deletes one or
+more application groups.  An application group is a summary of
+predefined name lists of IMS/VS resources used by the IMS/VS command
+processor.
+
+:fig frame=box place=top.
+.bf ascii
+
+ÄÄÄ*GROUPÄÄÄÄÂÄgroupÄnameÄÂÄÄÄÄÄÄÄÂÄÄLISTÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+               ÀÄ*ÄÄÄÄÄÄÄÄÄÄÙ       ÃÄÄDELETEÄÄÙ
+                                    ÃÄÄDEFINEÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+                                    ÀÄÄALTERÄÄÄÙ
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄ
+        |          ÚÄÄÄÄÄ¿   |      |          ÚÄÄÄÄÄ¿   |
+        |               |   |      |               |   |
+        ÃÄÄÄAREAÄ(ÄÄnameÄÁ)ÄÄ´      ÃÄÄÄÄDBDÄ(ÄÄnameÄÁ)ÄÄ´
+        ÀÄÄÄNOAREAÄÄÄÄÄÄÄÄÄÄÄÙ      ÀÄÄÄÄNODBDÄÄÄÄÄÄÄÄÄÄÄÙ
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄ
+        |          ÚÄÄÄÄÄ¿   |      |          ÚÄÄÄÄÄ¿   |
+        |               |   |      |               |   |
+        ÃÄÄÄÄDBSÄ(ÄÄnameÄÁ)ÄÄ´      ÃÄÄÄLINEÄ(ÄÄnameÄÁ)ÄÄ´
+        ÀÄÄÄÄNODBSÄÄÄÄÄÄÄÄÄÄÄÙ      ÀÄÄÄNOLINEÄÄÄÄÄÄÄÄÄÄÄÙ
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄ
+        |          ÚÄÄÄÄÄ¿   |      |          ÚÄÄÄÄÄ¿   |
+        |               |   |      |               |   |
+        ÃÄÄÄLINKÄ(ÄÄnameÄÁ)ÄÄ´      ÃÄÄLTERMÄ(ÄÄnameÄÁ)ÄÄ´
+        ÀÄÄÄNOLINKÄÄÄÄÄÄÄÄÄÄÄÙ      ÀÄÄNOLTERMÄÄÄÄÄÄÄÄÄÄÄÙ
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄ
+        |          ÚÄÄÄÄÄ¿   |      |          ÚÄÄÄÄÄ¿   |
+        |               |   |      |               |   |
+        ÃÄMSNAMEÄ(ÄÄnameÄÁ)ÄÄ´      ÃÄÄÄNODEÄ(ÄÄnameÄÁ)ÄÄ´
+        ÀÄNOMSNAMEÄÄÄÄÄÄÄÄÄÄÄÙ      ÀÄÄÄNONODEÄÄÄÄÄÄÄÄÄÄÄÙ
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄ
+        |          ÚÄÄÄÄÄ¿   |      |          ÚÄÄÄÄÄ¿   |
+        |               |   |      |               |   |
+        ÃÄÄÄÄPGMÄ(ÄÄnameÄÁ)ÄÄ´      ÃÄÄÄÄPSBÄ(ÄÄnameÄÁ)ÄÄ´
+        ÀÄÄÄÄNOPGMÄÄÄÄÄÄÄÄÄÄÄÙ      ÀÄÄÄÄNOPSBÄÄÄÄÄÄÄÄÄÄÄÙ
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄ
+        |          ÚÄÄÄÄÄ¿   |      |          ÚÄÄÄÄÄ¿   |
+        |               |   |      |               |   |
+        ÃÄRTCODEÄ(ÄÄnameÄÁ)ÄÄ´      ÃÄÄÄTRANÄ(ÄÄnameÄÁ)ÄÄ´
+        ÀÄNORTCODEÄÄÄÄÄÄÄÄÄÄÄÙ      ÀÄÄÄNOTRANÄÄÄÄÄÄÄÄÄÄÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - group name        (max. 31 Bytes)
+DEFAULTS - NONE
+           for DEFINE requests:
+           NOAREA, NODBD, NODBS, NOLINE, NOLINK, NOLTERM,
+           NOMSNAME, NONODE, NOPGM, NOPSB, NORTCODE, NOTRAN
+KEYWORD ALIAS - DEFINE   ADD
+                DBS      DATABASE
+                NODBS    NODATABASE
+                PGM      PROGRAM
+                NOPGM    NOPROGRAM
+
+.pf
+:figcap.*GROUP subcommand syntax
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.LIST
+:dd.Lists the current definition of one or more application groups.
+:dt.DEFINE
+:dd.Defines an application group.
+:dt.ALTER
+:dd.Alters one or more application groups.
+:dt.DELETE
+:dd.Deletes one or more application groups.
+:dt.AREA(....)
+:dd.Specifies one or more names of dedb areas to be included in the
+definition of an application group.
+:dt.NOAREA
+:dd.Deletes the namelist for dedb areas.
+:dt.DBD(....)
+:dd.Specifies one or more names of fast path and IMS/VS data bases to be
+included in the definition of an application group defined with the
+*GROUP control command.
+:dt.NODBD
+:dd.Deletes the namelist for fast path data bases.
+:dt.DBS(....)
+:dd.Specifies one or more names of IMS/VS data bases to be included in
+the definition of an application group.
+:dt.NODBS
+:dd.Deletes the namelist for IMS/VS data bases.
+:dt.LINE(....)
+:dd.Specifies one or more names of communication lines to be included in
+the definition of an application group.
+:dt.NOLINE
+:dd.Deletes the namelist for communication lines.
+:dt.LINK(....)
+:dd.Specifies one or more names of logical links in a multiple systems
+configuration to be included in the definition of an application group.
+:dt.NOLINK
+:dd.Deletes the namelist for logical links in a multiple systems
+configuration.
+:dt.MSNAME(....)
+:dd.Specifies one or more names of logical link path in a multiple
+systems configuration to be included in the definition of an application
+group.
+:dt.NOMSNAME
+:dd.Deletes the namelist for logical link path in a multiple systems
+configuration.
+:dt.NODE(....)
+:dd.Specifies one or more names of vtam nodes to be included in the
+definition of an application group.
+:dt.NONODE
+:dd.Deletes the namelist for vtam nodes.
+:dt.PGM(....)
+:dd.Specifies one or more names of application programs to be included
+in the definition of an application group.
+:dt.NOPGM
+:dd.Deletes the namelist for application programs.
+:dt.PSB(....)
+:dd.Specifies one or more names of fast path and IMS/VS application
+programs to be included in the definition of an application group.
+:dt.NOPSB
+:dd.Deletes the namelist for fast path application programs.
+:dt.RTCODE(....)
+:dd.Specifies one or more names of fast path routing codes to be
+included in the definition of an application group.
+:dt.NORTCODE
+:dd.Deletes the namelist for fast path routing codes.
+:dt.TRAN(....)
+:dd.Specifies one or more names of IMS/VS transaction codes to be
+included in the definition of an application group.
+:dt.NOTRAN
+:dd.Deletes the namelist for IMS/VS transaction codes.
+:edl.
+.sk 5
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.12:dd.Command authorization failed / or invalid command request
+:dt.20:dd.System error
+:edl.
+.*
+.cp
+:h4.*INIT
+The *INIT subcommand of CMD activates the generic resource name facility
+for the IMS/VS command processor for the specified resource types.
+
+:fig frame=box place=inline.
+.bf ascii
+
+ÄÄÄ*INITÄÄÄÄÂÄÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄ
+              ÃÄAREAÄÄÄ´   ÃÄDBDÄÄÄ´   ÃÄDBSÄÄÄ´   ÃÄLINEÄÄÄ´
+              ÀÄNOAREAÄÙ   ÀÄNODBDÄÙ   ÀÄNODBSÄÙ   ÀÄNOLINEÄÙ
+
+    ÄÄÄÄÂÄÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄ
+         ÃÄLINKÄÄÄ´   ÃÄLTERMÄÄÄ´   ÃÄMSNAMEÄÄÄ´   ÃÄNODEÄÄÄ´
+         ÀÄNOLINKÄÙ   ÀÄNOLTERMÄÙ   ÀÄNOMSNAMEÄÙ   ÀÄNONODEÄÙ
+
+    ÄÄÄÄÂÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄ
+         ÃÄPGMÄÄÄ´   ÃÄPSBÄÄÄ´   ÃÄRTCODEÄÄÄ´   ÃÄTRANÄÄÄ´
+         ÀÄNOPGMÄÙ   ÀÄNOPSBÄÙ   ÀÄNORTCODEÄÙ   ÀÄNOTRANÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - AREA, DBD, DBS, LINE, LINK, LTERM, MSNAME, NODE,
+           PGM, PSB, RTCODE, TRAN
+KEYWORD ALIAS -
+           DBS     DATABASE
+           NODBS   NODATABASE
+           PGM     PROGRAM
+           NOPGM   NOPROGRAM
+
+.pf
+:figcap.*INIT subcommand syntax
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.AREA
+:dd.Creates the control block table and activates the CMD generic
+resource name facility for dedb areas if fast path is installed.
+:dt.NOAREA
+:dd.Deletes the control block table and inactivates the CMD generic
+resource name facility for dedb areas.
+:dt.DBD
+:dd.Creates the control block table and activates the CMD generic
+resource name facility for fast path and IMS/VS data bases if fast path
+is installed.
+:dt.NODBD
+:dd.Deletes the control block table and inactivates the CMD generic
+resource name facility for fast path data bases.
+:dt.DBS
+:dd.Creates the control block table and activates the CMD generic
+resource name facility for IMS/VS data bases.
+:dt.NODBS
+:dd.Deletes the control block table and inactivates the CMD generic
+resource name facility for IMS/VS data bases.
+:dt.LINE
+:dd.Creates the control block table and activates the CMD generic
+resource name facility for communication lines.
+:dt.NOLINE
+:dd.Deletes the control block table and inactivates the CMD generic
+resource name facility for communication lines.
+:dt.LINK
+:dd.Creates the control block table and activates the CMD generic
+resource name facility for logical links in a multiple systems
+configuration.
+:dt.NOLINK
+:dd.Deletes the control block table and inactivates the CMD generic
+resource name facility for logical links in a multiple systems
+configuration.
+:dt.MSNAME
+:dd.Creates the control block table and activates the CMD generic
+resource name facility for logical link path in a multiple systems
+configuration.
+:dt.NOMSNAME
+:dd.Deletes the control block table and inactivates the CMD generic
+resource name facility for logical link path in a multiple systems
+configuration.
+:dt.NODE
+:dd.Creates the control block table and activates the CMD generic
+resource name facility for vtam nodes.
+:dt.NONODE
+:dd.Deletes the control block table and inactivates the CMD generic
+resource name facility for vtam nodes.
+:dt.PGM
+:dd.Creates the control block table and activates the CMD generic
+resource name facility for application programs.
+:dt.NOPGM
+:dd.Deletes the control block table and inactivates the CMD generic
+resource name facility for application programs.
+:dt.PSB
+:dd.Creates the control block table and activates the CMD generic
+resource name facility for fast path and IMS/VS application programs if
+fast path is installed.
+:dt.NOPSB
+:dd.Deletes the control block table and inactivates the CMD generic
+resource name facility for fast path application programs.
+:dt.RTCODE
+:dd.Creates the control block table and activates the CMD generic
+resource name facility for fast path routing codes.
+:dt.NORTCODE
+:dd.Deletes the control block table and inactivates the CMD generic
+resource name facility for fast path routing codes.
+:dt.TRAN
+:dd.Creates the control block table and activates the CMD generic
+resource name facility for IMS/VS transaction codes.
+:dt.NOTRAN
+:dd.Deletes the control block table and inactivates the CMD generic
+resource name facility for IMS/VS transaction codes.
+:edl.
+.sk 5
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.12:dd.Command authorization failed
+:dt.20:dd.System error
+:edl.
+.*
+.cp
+:h4.*MASK
+The *MASK subcommand of CMD lists or sets the special characters used
+for the generic resource name facility of the IMS/VS command processor.
+
+:fig frame=box place=inline.
+.bf ascii
+
+ÄÄÄ*MASKÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄ
+            ÀÄALPHAÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´  ÀÄNUMERICÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´
+                    ÀÄ(ÄÂÄÄÄÄÄÂÄ)ÄÙ            ÀÄ(ÄÂÄ#ÄÄÄÄÂÄ)ÄÙ
+                        ÀÄmaskÄÙ                    ÀÄmaskÄÙ
+
+    ÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄ
+            ÀÄALPHANUMÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´   ÀÄANYÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´
+                       ÀÄ(ÄÂÄ%ÄÄÄÄÂÄ)ÄÙ         ÀÄ(ÄÂÄ*ÄÄÄÄÂÄ)ÄÙ
+                           ÀÄmaskÄÙ                 ÀÄmaskÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - ALPHA()     If ALPHA is defined without value
+           NUMERIC(#)   If NUMERIC is defined without value
+           ALPHANUM(%)  If ALPHANUM is defined without value
+           ANY(*)       If ANY is defined without value
+
+.pf
+:figcap.*MASK subcommand syntax
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.ALPHA(.)
+:dd.Special character which refers to ONE alphabetic character used for
+the CMD generic resource name facility.
+.br;Default -
+:dt.ALPHANUM(.)
+:dd.Special character which refers to ONE alphanumeric character used
+for the CMD generic resource name facility.
+.br;Default - %
+:dt.ANY(.)
+:dd.Special character which refers to ANY number of characters of any
+type used for the CMD generic resource name facility. This character
+terminates the evaluation of the name mask.
+.br;Default - *
+:dt.NUMERIC(.)
+:dd.Special character which refers to ONE numeric character used for the
+CMD generic resource name facility.
+.br;Default - #
+:edl.
+
+If command is entered with no operands the current mask values for the
+CMD generic resource name facility are displayed.
+.sk 5
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.12:dd.Command authorization failed
+:dt.20:dd.System error
+:edl.
+.*
+.cp
+:h4.*PROFILE
+The *PROFILE subcommand of CMD lists, define, alters or deletes one ore
+more profiles used for processing options and security.  Profiles can be
+defined for users or groups of users, starting with the same characters.
+The userid passed from the IMS/VS system is used to select the profile.
+If a user and a group profile is avaiable, the more specific user
+profile is selected for authorization verification.  If the IMS/VS
+system runs without the enhanced security, the lterm name passed to the
+CMD Online Program is used for the security profile selection.
+
+:fig frame=box place=top.
+.bf ascii
+
+ÄÄÄ*PROFILEÄÄÄÄÂÄprofileÄnameÄÂÄÄÄÂÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÂÄÄLISTÄÄÄÄÂÄÄÄ
+                 ÀÄ*ÄÄÄÄÄÄÄÄÄÄÄÄÙ   ÃÄUSERÄÄÄÄ´     ÃÄÄDELETEÄÄÙ
+                                    ÃÄGROUPÄÄÄ´     |
+                                    ÃÄDEFAULTÄ´     ÃÄÄALTERÄÄÄÂÄÄÄÄ
+                                    ÀÄCURRENTÄÙ     ÀÄÄDEFINEÄÄÙ
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄ
+        ÀÄMVSCMDÄ(ÄÂÄÄNONEÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄ)ÄÙ
+                   ÃÄÄALLÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´
+                   ÀÄÂÄÄÄÄÄÄÂÄÂÄÄÄÄÄÂÄÂÄÄÄÄÂÄÂÄÄÄÄÄÄÂÄÙ
+                     ÀÄINFOÄÙ ÀÄSYSÄÙ ÀÄIOÄÙ ÀÄCONSÄÙ
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄ
+        |           ÚÄÄÄÄ¿    |     |           ÚÄÄÄÄ¿    |
+        |               |    |     |               |    |
+        ÃÄÄCTLCMDÄ(ÂÄcmdÄÁÂ)ÄÄ´     ÃÄÄIMSCMDÄ(ÂÄcmdÄÁÂ)ÄÄ´
+        |          ÀÄ*ÄÄÄÄÙ   |     |          ÀÄ*ÄÄÄÄÙ   |
+        ÀÄÄNOCTLCMDÄÄÄÄÄÄÄÄÄÄÄÙ     ÀÄÄNOIMSCMDÄÄÄÄÄÄÄÄÄÄÄÙ
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄ
+        |           ÚÄÄÄÄ¿    |     ÀÄÄÄPCBÄ(ÄÂÄIOÄÄÄÄÄÄÄÄÂÄ)ÄÙ
+        |               |    |               ÃÄALTERNATEÄ´
+        ÃÄÄTSOCMDÄ(ÂÄcmdÄÁÂ)ÄÄ´               ÀÄEXPRESSÄÄÄÙ
+        |          ÀÄ*ÄÄÄÄÙ   |
+        ÀÄÄNOTSOCMDÄÄÄÄÄÄÄÄÄÄÄÙ
+
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄ
+        ÀÄMFSMODÄ(ÄmodnameÄ)ÄÙ   ÃÄCOPYÄ(ÄcopyÄdestinationÄ)Ä´
+                                 ÀÄNOCOPYÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÂÄNOFIDÄÂÄÄÄÄÂÄNOCOUNTERÄÂÄÄÄÄÄÄÄÄÄÄÄ
+        ÀÄOWNERÄ(ÄownerÄ)ÄÙ   ÀÄFIDÄÄÄÙ    ÀÄCOUNTERÄÄÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - profile name      (max. 8 Bytes)
+DEFAULTS - LIST,
+           for DEFINE requests:
+           MVSCMD(NONE), NOCTLCMD, NOIMSCMD, NOTSOCMD, PCB(IO),
+           MFSMOD(DFSMO2), OWNER(&zpcbuser), NOCOPY, NOFID, NOCOUNTER
+
+KEYWORD ALIAS - DEFINE     ADD
+                FID        FORMATID
+                NOFID      NOFORMATID
+                COUNTER    CTR, GENCTR, GENCOUNTER
+                NOCOUNTER  NOCTR, NOGENCTR, NOGENCOUNTER
+                MFSMOD     MODNAME
+
+.pf
+:figcap.*PROFILE subcommand syntax
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.LIST
+:dd.Lists the requested profile(s).
+:dt.ALTER
+:dd.Alters the requested profile(s).
+:dt.DEFINE
+:dd.Defines a profile.
+:dt.DELETE
+:dd.Deletes the requested profile(s).
+:dt.CURRENT
+:dd.Limits operation to the current active profile.
+:dt.DEFAULT
+:dd.Limits operation to the default profile.
+:dt.USER
+:dd.Limits operation to user profiles only.
+:dt.GROUP
+:dd.Limits operation to group profiles only.
+:dt.COPY(....)
+:dd.Specifies the lterm of a destination to which the
+terminal output will be copied.
+:dt.NOCOPY
+:dd.Do not copy the output to any other destination.
+:dt.COUNT
+:dd.Displays resource number of generic name list.
+:dt.NOCOUNT
+:dd.Do not display resource number of generic name list.
+:dt.CTLCMD(....)
+:dd.Specifies one or more control commands authorized for
+use by terminal users assigned to this profile.
+:dt.NOCTLCMD
+:dd.No control command allowed for this profile.
+:dt.FID
+:dd.The IMS format identifiers will be displayed at the
+terminal for IMS/VS display command responses.
+:dt.NOFID
+:dd.The IMS format identifiers will not be displayed at the
+terminal for IMS/VS display command responses.
+:dt.IMSCMD(....)
+:dd.Specifies one or more IMS/VS commands authorized for
+use by terminal users assigned to this profile.
+:dt.NOIMSCMD
+:dd.No IMS/VS command allowed for this profile.
+:dt.MFSMOD(....)
+:dd.Specifies the name of a mfs message output descriptor CMD
+should use for the response to the terminal user if input
+was from an unformated terminal. If the input terminal
+was not unformated, the current format is used.
+:dt.MVSCMD(....)
+:dd.Specifies the MVS system command group authority.
+:dl tsize=10 compact.
+:dt.NONE
+:dd.No MVS command authority
+:dt.ALL
+:dd.Authorized to use all commands of INFO, SYS, IO, and CONS group.
+:dt.INFO
+:dd.Informational commands.
+:dt.SYS
+:dd.System control commands.
+:dt.IO
+:dd.I/O control commands.
+:dt.CONS
+:dd.Console control commands.
+:edl.
+:dt.OWNER(....)
+:dd.Specifies the name of the profile owner. The profile owner
+is the name of another user or group profile, authorized to
+perform some alter operations with this profile.
+:dt.PCB(....)
+:dd.Specifies the pcb used by CMD to send the command response to the
+terminal user.
+:dl tsize=10 compact.
+:dt.IO
+:dd.Send response with io pcb.
+:dt.ALTERNATE
+:dd.Send response with alternate pcb.
+:dt.EXPRESS
+:dd.Send response with express alternate pcb.
+:edl.
+:dt.TSOCMD(....)
+:dd.Specifies one or more tso commands authorized for use by terminal
+users assigned to this profile.  Specifying a real and an alias name of
+an command allows the user to invoke the command with its real and alias
+name.
+:note.Use the percent sign (%) to allow implicit invocations of the
+EXEC command processor.
+:dt.NOTSOCMD
+:dd.No TSO command allowed for this profile.
+:edl.
+.sk 5
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.12:dd.Command authorization failed / or invalid command request
+:dt.20:dd.System error
+:edl.
+.*
+.cp
+:h4.*SSR
+The *SSR subcommand of CMD allows the IMS/VS terminal operator to enter
+an external subsystem command and receive the response on the inputting
+terminal.  Use this subcommand instead of the IMS/VS command /SSR if
+you need the command response to be returned on your terminal.
+/SSR commands issued from AOI programs will never receive the command
+response, instead the response is routed to the IMS/VS MTO lterm.
+
+:fig frame=box place=inline.
+.bf ascii
+
+ÄÄÄ*SSRÄÄÄÄtextÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - NONE
+
+.pf
+:figcap.*SSR subcommand syntax
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.text
+:dd.The first character of the text following the command verb will be
+the command recognition character (CRC) defined in the IMS/VS SSM
+parameter for the external subsystem.  ITS/CMD uses this character to
+determine which subsystem defined will receive the command.
+:edl.
+.sk 5
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.12:dd.Command authorization failed
+:dt.20:dd.System error
+:edl.
+.*
+.cp
+:h4.*STATUS
+The *STATUS subcommand of CMD displays the status and some statistics
+for the current execution of CMD.
+
+:fig frame=box place=inline.
+.bf ascii
+
+ÄÄÄ*STATUSÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - NONE
+
+.pf
+:figcap.*STATUS subcommand syntax
+:efig
+
+.sk 5
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.12:dd.Command authorization failed
+:dt.20:dd.System error
+:edl.
+.*
+.cp
+:h4.*TCMD
+The *TCMD subcommand of CMD lists, defines, deletes, holds or resumes
+commands defined to CMD to be issued at predefined times and intervals.
+
+:fig frame=box place=inline.
+.bf ascii
+
+ÄÄÄ*TCMDÄÄSETÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+                 ÀÄID(ÄnameÄ)ÄÄÙ     ÃÄFORMATÄÄ´
+                                     ÀÄDUMPÄÄÄÄÙ
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄ
+        ÀÄÄDESCRIPTION(ÄstringÄ)ÄÄÙ   ÀÄÄCOMMAND(ÄstringÄ)ÄÄÙ
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄ
+        ÃÄÄDATE(ÄstartÄ)ÄÄÄÄÄÄÄÄ´   ÃÄÄTIME(ÄstartÄ)ÄÄÄÄÄÄÄÄ´
+        ÀÄÄDATE(Ästart,ÄstopÄ)ÄÄÙ   ÀÄÄTIME(Ästart,ÄstopÄ)ÄÄÙ
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄ
+        ÀÄÄINTERVAL(ÄintervalÄ)ÄÄÙ   ÀÄÄLIMIT(ÄnumberÄ)ÄÄÙ
+
+    ÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+        |       ÚÄÄ,ÄÄ¿  |   |         ÚÄÄÄ,ÄÄÄ¿  |
+        |       ÃÄÄ:ÄÄ´  |   |         ÃÄÄÄ:ÄÄÄ´  |
+        |            |  |   |                |  |
+        ÀÄÄDAY(ÄÄÄdayÄÁ)ÄÙ   ÀÄÄMONTH(ÄÄÄmonthÄÁ)ÄÙ
+
+    ÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÂÄÄÂÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÂÄÄÂÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÂÄÄ
+         ÃÄMONDAYÄÄÄÄ´  |      ÃÄWEEKDAYÄÄÄ´  |   ÃÄHOLIDAYÄÄÄ´
+        | ÃÄTUESDAYÄÄÄ´  |     | ÀÄWEEKENDÄÄÄÙ  |   ÀÄNOHOLIDAYÄÙ
+        | ÃÄWEDNESDAYÄ´  |     ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
+        | ÃÄTHURSDAYÄÄ´  |
+        | ÃÄFRIDAYÄÄÄÄ´  |
+        | ÃÄSATURDAYÄÄ´  |
+        | ÀÄSUNDAYÄÄÄÄÙ  |
+        ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - ID(name)   unique identifier (1-99999999)
+KEYWORD ALIAS - COMMAND    ACTION, CMD
+                INTERVAL   INTV
+                LIMIT      COUNT
+                NOHOLIDAY  WORKINGDAY
+
+.pf
+:figcap.*TCMD subcommand syntax for SET requests
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.SET
+:dd.Defines a new timed command request.
+:dt.ID(....)
+:dd.Specifies up to 8 bytes of any characters the name of the identifier
+for a timed command request. A unique id will be supplied if this
+operand is omitted.
+:dt.DESCRIPTION(....)
+:dd.Specifies up to 255 characters of installation-defined data
+(enclosed in apostrophes if special characters, such as blanks, are
+included) to be kept in the timed command request.
+:dt.COMMAND(....)
+:dd.Specifies up to 94 characters (enclosed in apostrophes if special
+characters, such as blanks, are included) of the command to be entered.
+:dt.DATE(..., ...)
+:dd.Specifies the startdate and enddate for the request.
+Specify DATE as
+:sl compact.
+:li.DATE(YY.DDD)
+:li.DATE(DDD)
+:li.DATE(DD.MM.YY)
+:li.DATE(DD.MM)
+:esl.
+:dt.TIME(..., ...)
+:dd.Specifies the starttime and endtime for the request.
+Specify TIME as
+:sl compact.
+:li.TIME(HHMMSS)
+:li.TIME(HH&gml.MM&gml.SS)
+:esl.
+:dt.INTERVAL(....)
+:dd.Specifies the interval when the request is to be repeated.
+Specify INTERVAL as
+:sl compact.
+:li.TIME(SSSSS)        omit leadig zeros
+:li.TIME(HH&gml.MM&gml.SS)
+:li.TIME(MM&gml.SS)
+:esl.
+:dt.LIMIT(....)
+:dd.Specifies, up to 8 digits, the number of times the request is to be
+repeated within the range of time specified with the TIME operand.
+:dt.DAY(....)
+:dd.Specifies one or more days of the month when the command is to be
+issued.  Specify DAY as:
+:sl compact.
+:li.DAY(1,2,3,4,5,6)
+:li.DAY(1:6)
+:li.DAY(1:6,8:30)
+:esl
+:dt.MONTH(....)
+:dd.Specifies one or more month of the year when the command is to be
+issued.  Specify MONTH as:
+:sl compact.
+:li.MONTH(1,2,3,4,5,6)
+:li.MONTH(1:6)
+:li.MONTH(1:6,8:12)
+:li.MONTH(JAN,MAI:OCT,12)
+:esl
+:dt.MONDAY
+:dd.Issue command only on monday.
+:dt.TUESDAY
+:dd.Issue command only on tuesday.
+:dt.WEDNESDAY
+:dd.Issue command only on wednesday.
+:dt.THURSDAY
+:dd.Issue command only on thursday.
+:dt.FRIDAY
+:dd.Issue command only on friday.
+:dt.SATURDAY
+:dd.Issue command only on saturday.
+:dt.SUNDAY
+:dd.Issue command only on sunday.
+:dt.WEEKDAY
+:dd.Issue command only on weekdays.
+:dt.WEEKEND
+:dd.Issue command only on saturday and sunday.
+:dt.HOLIDAY
+:dd.Issue command only on holidays.
+:dt.NOHOLIDAY
+:dd.Do not issue command on holidays.
+:dt.FORMAT
+:dd.Requests a formated display of the timed command queue element.
+:dt.DUMP
+:dd.Requests an unformated display of the timed command queue element.
+:edl.
+.*
+.cp
+:fig frame=box place=inline.
+.bf ascii
+
+ÄÄÄ*TCMDÄÄLISTÄÄÃÄID(ÄnameÄ)ÄÄ´ÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄ…ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+                  ÃÄCURRENTÄÄÄÄÄ´     ÀÄFORMATÄÄÙ
+                  ÀÄALLÄÄÄÄÄÄÄÄÄÙ     ÀÄDUMPÄÄÄÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - ALL
+
+.pf
+:figcap.*TCMD subcommand syntax for LIST requests
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.LIST
+:dd.Lists one or all timed command request.
+:dt.ID(....)
+:dd.Specifies the name of the timed command request to be listed.
+:dt.CURRENT
+:dd.Lists the current timed command request, which is to be executed
+as the next event driven request.
+:dt.ALL
+:dd.Lists all timed command requests.
+:dt.FORMAT
+:dd.Requests a formated display of the timed command queue element.
+:dt.DUMP
+:dd.Requests an unformated display of the timed command queue element.
+:edl.
+
+:fig frame=box place=inline.
+.bf ascii
+
+ÄÄÄ*TCMDÄÄÂÄDELETEÄÄÂÄÄÄÂÄID(ÄnameÄ)ÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+            ÃÄHALTÄÄÄÄ´   ÃÄCURRENTÄÄÄÄÄ´
+            ÀÄRESUMEÄÄÙ   ÀÄALLÄÄÄÄÄÄÄÄÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - NONE
+
+.pf
+:figcap.*TCMD subcommand syntax for DELETE, HALT, and RESUME requests
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.DELETE
+:dd.Deletes one or all timed command requests.  Deleted requests are
+removed from the CMD timer queue.
+:dt.HALT
+:dd.Halts one or all active timed command request. Halted requests
+are maintained on the timer queue until they are expired.
+:dt.RESUME
+:dd.Resumes one or all halted timed command request.
+:dt.ID(....)
+:dd.Specifies the name of the timed command request.
+:dt.CURRENT
+:dd.Lists the current timed command request, which is to be executed
+as the next event driven request.
+:dt.ALL
+:dd.Deletes, halt, or resumes all timed command requests.
+:edl.
+
+:fig frame=box place=inline.
+.bf ascii
+
+ÄÄÄ*TCMDÄÄTRACEÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+                    ÀÄLEVEL(ÄÂÄ0ÄÄÄÄÄÂ)ÄÙ
+                             ÀÄlevelÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - LEVEL(0)
+
+.pf
+:figcap.*TCMD subcommand syntax for TRACE requests
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.TRACE
+:dd.Starts and stops the WTO trace with a specified level.
+:dt.LEVEL(..)
+:dd.Specifies the trace level for the CMDTT WTO trace in the range of
+0-4.  Level 0 means that no WTO trace is to be done.
+:edl.
+.sk 5
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.12:dd.Command authorization failed / or invalid command request
+:dt.20:dd.System error
+:edl.
+.sk 5
+:hp0.Examples::ehp0.
+.bf sample
+.fo off
+
+     *TCMD ID(TODAY) SET FORMAT TIME(08:00)
+           CMD('%TCQE ID(TODAY)') DESC('TODAY, AT 08:00')
+
+     *TCMD ID(DAY-1) SET FORMAT TIME(08:00) INTV(24:00:00)
+           CMD('%TCQE ID(DAY-1)') DESC('EVERY DAY, AT 08:00')
+     *TCMD ID(DAY-2) SET FORMAT TIME(08:00) WEEKDAY WEEKEND
+           CMD('%TCQE ID(DAY-2)') DESC('EVERY DAY, AT 08:00')
+
+     *TCMD ID(7DAY-1) SET FORMAT TIME(08:00) INTV(24:00:00) LIMIT(7)
+           CMD('%TCQE ID(7DAY-1)') DESC('7 DAYS, AT 08:00')
+     *TCMD ID(7DAY-2) SET FORMAT TIME(08:00) LIMIT(7)
+           CMD('%TCQE ID(7DAY-2)') DESC('7 DAYS, AT 08:00')
+     *TCMD ID(7DAY-3) SET FORMAT TIME(08:00,10:00) LIMIT(7)
+           CMD('%TCQE ID(7DAY-3)') DESC('7 DAYS, AT 08:00')
+     *TCMD ID(7DAY-4) SET FORMAT TIME(08:00) DATE(255,261)
+           CMD('%TCQE ID(7DAY-4)') DESC('7 DAYS, AT 08:00')
+     *TCMD ID(7DAY-5) SET FORMAT TIME(08:00,10:00) DATE(255,261)
+           CMD('%TCQE ID(7DAY-5)') DESC('7 DAYS, AT 08:00')
+
+     *TCMD ID(T08-10-1) SET FORMAT TIME(08:00,10:00) INTV(15:00)
+           CMD('%TCQE ID(T08-10-1)')
+           DESC('TODAY, BETWEEN 08:00 AND 10:00 IN 15 MIN INTERVAL')
+
+     *TCMD ID(T7X08-10) SET FORMAT TIME(08:00) INTV(10:00)
+           LIMIT(7) CMD('%TCQE ID(T7X08-10)')
+           DESC('TODAY, 7 TIMES STARTING AT 08  WITH 10 MIN INTERVAL')
+
+     *TCMD ID(7T08-10.1) SET FORMAT TIME(08:00,10:00) INTV(15:00)
+           LIMIT(7) CMD('%TCQE ID(7T08-10.1)')
+           DESC('7 DAYS, BETWEEN 08 AND 10 IN 15 MIN INTERVAL')
+     *TCMD ID(7T08-10.2) SET FORMAT TIME(08:00,10:00) DATE(255,261)
+           INTV(15:00) CMD('%TCQE ID(7T08-10.2)')
+           DESC('7 DAYS, BETWEEN 08 AND 10 IN 15 MIN INTERVAL')
+.fo on
+.pf
+.*
+.cp
+:h4.*TIMEOUT
+The *TIMEOUT subcommand of CMD lists or sets the timeout limit for
+function requests running under CMD.
+
+:fig frame=box place=inline.
+.bf ascii
+
+ÄÄÄ*TIMEOUTÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+                ÃÄÄLISTÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´
+                ÀÄÄLIMITÄ(ÄÂÄ30ÄÄÄÂÄ)ÄÙ
+                           ÀÄsecsÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - LIST, LIMIT(30)  If limit is defined without value
+
+.pf
+:figcap.*TIMEOUT subcommand syntax
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.LIMIT(....)
+:dd.Specifies the timeout interval in seconds. Executing commands will
+be terminated after this limit is reached.  Default - limit(30)
+:dt.LIST
+:dd.Lists the current timeout value.
+:edl.
+.sk 5
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.12:dd.Command authorization failed
+:dt.20:dd.System error
+:edl.
+.*
+.cp
+:h4.*VDELETE
+The *VDELETE subcommand of CMD deletes one ore more variables from the
+CMD variable pool.
+
+:fig frame=box place=inline.
+.bf ascii
+
+                 ÚÄÄÄÄÄ¿
+                      |
+ÄÄÄ*VDELETEÄÄ(ÄÄnameÄÁÄ)ÄÄÄÂÄÄASISÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+                             ÃÄÄSHAREDÄÄ´
+                             ÀÄÄPROFILEÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - name
+DEFAULTS - ASIS
+
+.pf
+:figcap.*VDELETE subcommand syntax
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.name
+:dd.Names of one or more variables to be deleted, seperated by commas or
+blanks.
+:dt.SHARED
+:dd.Variables are to be deleted from the shared pool.
+:dt.PROFILE
+:dd.Variables are to be deleted from the profile pool.
+:dt.ASIS
+:dd.Variables are to be deleted from the shared pool or, if not found
+there, from the profile pool.
+:edl.
+.sk 5
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.4:dd.Variable not found
+:dt.20:dd.System error
+:edl.
+.*
+.cp
+:h4.*VGET
+The *VGET subcommand of CMD copies one ore more variables from the CMD
+variable pool to the CLIST variable pool.  A variable is located in the
+CMD variable pool and the variable value is assigned to a CLIST variable
+with the same name.  If a CLIST variable does not exist it is created.
+
+:fig frame=box place=inline.
+.bf ascii
+
+                 ÚÄÄÄÄÄ¿
+                      |
+ÄÄÄ*VGETÄÄÄÄÄ(ÄÄnameÄÁÄ)ÄÄÄÂÄÄASISÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+                             ÃÄÄSHAREDÄÄ´
+                             ÀÄÄPROFILEÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - name
+DEFAULTS - ASIS
+NOTE     - Imbed this command in a CLIST
+
+.pf
+:figcap.*VGET subcommand syntax
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.name
+:dd.Names of one or more variables to be copied, seperated by commas or
+blanks.
+:dt.SHARED
+:dd.Variables are to be copied from the shared pool.
+:dt.PROFILE
+:dd.Variables are to be copied from the profile pool.
+:dt.ASIS
+:dd.Variables are to be copied from the shared pool or, if not found
+there, from the profile pool.
+:edl.
+.sk 5
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.4:dd.Variable not found
+:dt.20:dd.System error
+:edl.
+.*
+.cp
+:h4.*VLIST
+The *VLIST subcommand of CMD performs a sequential retrieve of all
+defined CMD variables and copies the type, name and value into the CLIST
+variable pool.  The function will be terminated if all variables are
+copied or the value of the variable &ZVARIABLES is equal to the number of
+variables already copied.
+
+:fig frame=box place=inline.
+.bf ascii
+
+
+ÄÄÄ*VLISTÄÄÄÄÂÄÄALLÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+               ÃÄÄSHAREDÄÄÄ´
+               ÃÄÄPROFILEÄÄ´
+               ÀÄÄFUNCTIONÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - ALL
+NOTE     - Imbed this command in a CLIST
+
+.pf
+:figcap.*VLIST subcommand syntax
+:efig
+
+Use variable &ZVARIABLES to specifiy the maximum number of variables to
+be copied.  The type of the copyied variables are saved in variables
+beginning with &ZVARTYPE, the names in variables beginning with
+&ZVARIABLE, and the values in variables beginning with &ZVALUE.
+&ZVARTYPE, &ZVARIABLE and &ZVALUE are suffixed with a number, up to 6
+digits in length without leading zeros.
+
+The variable &ZVARIABLES is reset to the number of variables copied
+from the pool.
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.SHARED
+:dd.Variables are to be listed from the shared pool.
+:dt.PROFILE
+:dd.Variables are to be listed from the profile pool.
+:dt.FUNCTION
+:dd.Variables are to be listed from the function pool.
+:dt.ALL
+:dd.Variables are to be listed from all pools.
+:edl.
+.sk 5
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.4:dd.Number of variables in pool exceeds &ZVARIABLES
+:dt.20:dd.System error
+:edl.
+.*
+.cp
+:h4.*VPUT
+The *VPUT subcommand of CMD saves one ore more CLIST variables
+into the CMD variable pool. These variables can be shared between
+nested CLIST's or CLIST's executing for different requests.
+
+:fig frame=box place=inline.
+.bf ascii
+
+                 ÚÄÄÄÄÄ¿
+                      |
+ÄÄÄ*VPUTÄÄÄÄÄ(ÄÄnameÄÁÄ)ÄÄÄÂÄÄASISÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+                             ÃÄÄSHAREDÄÄ´
+                             ÀÄÄPROFILEÄÙ
+
+
+.pf
+.bf syntax
+REQUIRED - name
+DEFAULTS - ASIS
+NOTE     - Imbed this command in a CLIST
+
+.pf
+:figcap.*VPUT subcommand syntax
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.name
+:dd.Names of one or more variables to be copied, seperated by commas or
+blanks.
+:dt.SHARED
+:dd.Variables are to be saved into the shared pool.  If a variable with
+the same name already exists within the profile pool, the profile
+variable will be set to the new value.
+:dt.PROFILE
+:dd.Variables are to be saved into the profile pool.  If a variable with
+the same name already exists within the shared pool, the variable will
+be moved from the shared pool into the profile pool.
+:dt.ASIS
+:dd.Variables are to be saved into the shared pool or into the profile
+pool.  If the variable is not defined in any pool, the new variable will
+be saved into the shared pool.
+:edl.
+.sk 3
+The following return codes are possible:
+:dl compact.
+:dt.0:dd.Normal completion
+:dt.8:dd.Update for non modifyable variable requested
+:dt.12:dd.Command authorization failed.
+:dt.20:dd.System error
+:edl.
+.*
+.cp
+:h3 id=aofsyn.IMS/VS Message Automation
+The message id of every MTO message received by the AOI exit is checked
+to see, if a corresponding CMD variable exists. If there is no
+corresponding variable name, the message is ignored or, if the Z$$LOG
+variable is ON, written to the file SYSTSPRT.  If there is a variable
+with the same name as the IMS/VS message id, the value of that variable
+determines the action to be performed by the Automated Operator
+Facility.
+:p.A special CLIST (SETMSG) is used to setup the information for message
+automation.  The CMD Online Program uses the values of the parameter
+CMD, LOG, and RUN to setup the current system function variables
+ZACTION, ZLOG, and ZRUN. This variables are used in the $$AOI driver
+clist to invoke the message automation clist.  The message text is
+available in the system function variable ZCMD.  To set up a message for
+automation the following syntax rules must be applied.
+
+:fig frame=box place=inline.
+.bf ascii
+
+ÄÄÄmsgidÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+             ÀÄCMDÄ(ÄcommandÄ)ÄÄÙ
+
+
+    ÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+           ÀÄLOGÄ(ÂÄYESÄÂ)Ù  ÀÄRUNÄ(ÂÄYESÄÂ)Ù
+                  ÀÄNOÄÄÙ           ÀÄNOÄÄÙ
+
+.pf
+.bf syntax
+REQUIRED - NONE
+DEFAULTS - CMD(message id)
+           LOG(YES)
+           RUN(YES)
+ALIAS -    YES   ON
+           NO    OFF
+
+
+.pf
+:figcap.Message automation command syntax
+:efig
+
+:dl tsize=14.
+:dthd.Operand
+:ddhd.Description
+:dt.msgid
+:dd.Specifies the name of the message available for message automation.
+:dt.CMD(....)
+:dd.Specifies the name of the clist to be executed with all the
+required operand.
+:dt.LOG(....)
+:dd.Specifies whether (YES) or not (NO) this input message is to be
+logged to the file named SYSTSPRT.
+:dt.RUN(....)
+:dd.Specifies whether (YES) or not (NO) the clist is to be executed.
+:edl.
+

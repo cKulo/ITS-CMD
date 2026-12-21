@@ -1,0 +1,35 @@
+:h1.Installation Requirements and Considerations
+:h2.Software Prerequisites
+The following products, or subsequent releases, are required for the
+execution environment with the appropriate prerequisites for each
+product:
+:sl.
+:li.TSO/E Version 1 Release 4
+:li.IMS/VS Version 1 Release 3
+:esl.
+
+:h2.DASD Storage Requirement
+
+:rdef id=DASDREQ cwidths='1,6i * * * *' valign=bottom hp='2 2 2 2 2'
+      align='left center center center center' .
+:rdef id=DR cwidths='1,6i * * * *'
+      align='left center center center center' .
+:table column refid=DR.
+:thd refid=DASDREQ.
+:c.DSNAME:c.TRK:c.LRECL:c.BLKSIZE:c.DIR
+:ethd.
+:row refid=DR.
+:c.CMD.LIB.CNTL:c.1,1:c.80:c.3120:c.5
+:c.CMD.LIB.DATA:c.30,15:c.80:c.3120:c.15
+:c.CMD.LIB.ASM:c.60,15:c.80:c.7440:c.15
+:c.CMD.LIB.OBJ:c.5,2:c.80:c.3120:c.5
+:c.CMD.LIB.LOAD:c.5,2:c.15476:c.15476:c.5
+:c.CMD.LIB.HELP:c.15,5:c.80:c.3120:c.10
+:c.CMD.AOF.CLIST:c.15,15:c.80:c.6320:c.10
+:c.CMD.IMS.CLIST:c.30,15:c.80:c.6320:c.40
+:c.CMD.DFS.CLIST:c.30,15:c.80:c.6320:c.40
+:tcap.DASD storage requirement
+:tdesc.the above table shows the DASD storage requirements for
+3380 device types for the CMD distribution libraries.
+:etable.
+

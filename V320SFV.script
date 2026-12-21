@@ -1,0 +1,207 @@
+:h1.System Function Variables
+The system function variables are available for processing in CLISTs
+without an explicit request to copy the variables from the ITS/CMD
+variable pool.  Function variables can not be modified, except ZAPPL,
+ZMODID, Z$$AOI, Z$$CMD, Z$$LOG, Z$$END and Z#ERROR.
+:dl tsize=16 compact.
+:dthd.Variable Name
+:ddhd.Variable Value
+:dt.ZPCBTERM
+:dd.LTERM name of inputting terminal, passed through the IO-PCB.
+:dt.ZPCBSC
+:dd.DL/I Status code passed in the IO-PCB when the current message is
+read from the queue.
+:dt.ZPCBDATE
+:dd.Date when the current message is read from the queue.
+:dt.ZPCBTIME
+:dd.Time when the current message is read from the queue.
+:dt.ZPCBMSG
+:dd.Message count of the inputting terminal.
+:dt.ZPCBMOD
+:dd.MFS MOD name used to format the current output of the inputting
+terminal.
+:dt.ZPCBUSER
+:dd.User ID of the person at the terminal that sent the message.
+.sk
+:dt.ZPROF
+:dd.Name of the profile used for command security verification.
+:dt.ZMODE
+:dd.specifies whether (TERMINAL) the input message is entered from a
+terminal or (AOI) is issued from the IMS/VS automated operator user
+exit DFSAOUE0.
+:dt.ZMSG
+:dd.specifies the message id of the message if routed from DFSAOUE0.
+.sk
+:dt.ZCMD
+:dd.contains the command line entered from an IMS/VS terminal
+:dt.ZQCMD
+:dd.contains the command line entered from an IMS/VS terminal, all
+apostrophes (') are converted to quotation marks (").
+.sk
+:dt.ZALPHA
+:dd.special character which refers to one alphabetic character, used
+for the generic resource name facility.
+:dt.ZNUMERIC
+:dd.special character which refers to one numeric character, used
+for the generic resource name facility.
+:dt.ZALPHANUMERIC
+:dd.special character which refers to one alphanumeric character, used
+for the generic resource name facility.
+:dt.ZANY
+:dd.special character which refers to any number of characters of any
+type, used for the generic resource name facility.
+.sk
+:dt.ZCPUID
+:dd.CPU identifier of the processor.
+:dt.ZSMFID
+:dd.SMF identifier of the operating system.
+.sk
+:dt.ZIMSID
+:dd.System identifer of the IMS/VS online system.
+:dt.ZRACFID
+:dd.RACF identifier of the IMS/VS online system.
+.sk
+:dt.ZWTOID
+:dd.WTO identifier of the IMS/VS online system.
+:dt.ZWTOR
+:dd.WTO routing codes used by the IMS/VS online system.
+:dt.ZWTOD
+:dd.WTO descriptor codes used by the IMS/VS online system.
+.sk
+:dt.ZMASTER
+:dd.LTERM name of the primary IMS/VS master terminal.
+:dt.ZSECONDARY
+:dd.LTERM name of the secondary IMS/VS master terminal.
+.sk
+:dt.ZCTL
+:dd.Name of the IMS/VS control region.
+:dt.ZDLISAS
+:dd.Name of the IMS/VS DLISAS region.
+:dt.ZDBRC
+:dd.Name of the IMS/VS DBRC region.
+:dt.ZIRLM
+:dd.Modify identifier for the IMS resource lock manager.
+:dt.ZJOB
+:dd.Jobname of the ITS/CMD region.
+:dt.ZSTEP
+:dd.Stepname of the ITS/CMD region.
+:dt.ZPGM
+:dd.Program name of the ITS/CMD.
+:dt.ZTRX
+:dd.Transaction code processed by ITS/CMD.
+:dt.ZAPPL
+:dd.Application id, used if more than one ITS/CMD application is
+active.
+.sk
+:dt.ZMODID
+:dd.Modify identifier of the IMS/VS online change status.
+.sk
+:dt.Z$$AOI
+:dd.specifies whether (ON) or not (OFF) the automated operator facility
+is active to process messages routed from the DFSAOUE0 user exit.
+:dt.Z$$CMD
+:dd.specifies whether (ON) or not (OFF) messages entered from IMS/VS
+terminals are to be processed by ITS/CMD.
+:dt.Z$$LOG
+:dd.specifies whether (ON) or not (OFF) all input messages are to be
+logged.
+:dt.Z$$END
+:dd.specifies whether (ON) or not (OFF) the termination clist is to
+execute at normal termination of ITS/CMD.
+.sk
+:dt.ZRUN
+:dd.specifies whether (ON) or not (OFF) the request defined in ZACTION
+is to be processed. If an error occurred during command evaluation the
+variable ZRUN is set to BAD.
+:dt.ZLOG
+:dd.specifies whether (ON) or not (OFF) the message is to be logged.
+:dt.ZACTION
+:dd.specifies the requested action in response to a message routed from
+the DFSAOUE0 user exit.
+.sk
+:dt.Z#TOTAL
+:dd.Total count of messages read from the queue.
+:dt.Z#CMD
+:dd.Count of message entered from IMS/VS terminals.
+:dt.Z#AOI
+:dd.Count of messages routed from the DFSAOUE0 user exit.
+:dt.Z#AOIIGNORE
+:dd.Number of ignored input messages routed from the DFSAOUE0 user exit.
+:dt.Z#CMDIGNORE
+:dd.Number of ignored input messages entered from IMS/VS terminals.
+:dt.Z#ON
+:dd.Number of input messages processed and logged.
+:dt.Z#OFF
+:dd.Number of input messages not processed and not logged.
+:dt.Z#LOG
+:dd.Number of input messages not processed but logged.
+:dt.Z#NOLOG
+:dd.Number of input messages processed but not logged.
+:dt.Z#FLOG
+:dd.Number of input messages with forced logging.
+:dt.Z#BAD
+:dd.Number of messages routed from DFSAOUE0 user exit with bad message
+identifier.
+:dt.Z#BADACT
+:dd.Number of messages routed from DFSAOUE0 user exit with bad command
+string.
+:dt.Z#OTHER
+:dd.Number of messages routed to other command for processing.
+:dt.Z#ERROR
+:dd.Number of CLIST errors in $$AOI.
+:dt.Z#TIMEOUT
+:dd.Number of command timeouts.
+:dt.Z#SEGM
+:dd.Number of message segments created for the current input message.
+.sk
+:dt.Z#AREA
+:dd.Number of IMS/VS Fast Path DEDB areas.
+:dt.Z#DBD
+:dd.Number of IMS/VS dbd's.
+:dt.Z#DBS
+:dd.Number of IMS/VS Full Function data bases.
+:dt.Z#LINE
+:dd.Number of IMS/VS lines.
+:dt.Z#LINK
+:dd.Number of IMS/VS links.
+:dt.Z#LTERM
+:dd.Number of IMS/VS logical terminals.
+:dt.Z#MSNAME
+:dd.Number of IMS/VS msnames.
+:dt.Z#NODE
+:dd.Number of IMS/VS nodes.
+:dt.Z#PGM
+:dd.Number of IMS/VS programs.
+:dt.Z#PSB
+:dd.Number of IMS/VS psb's.
+:dt.Z#RTC
+:dd.Number of IMS/VS Fast Path routing codes.
+:dt.Z#TRAN
+:dd.Number of IMS/VS transaction codes.
+.sk
+:dt.Z#CE
+:dd.Number of input messages routed from DFSAOUE0 user exit with
+DL/I status code CE.
+:dt.Z#CF
+:dd.Number of input messages routed from DFSAOUE0 user exit with
+DL/I status code CF.
+:dt.Z#CG
+:dd.Number of input messages routed from DFSAOUE0 user exit with
+DL/I status code CG.
+:dt.Z#CI
+:dd.Number of input messages routed from DFSAOUE0 user exit with
+DL/I status code CI.
+:dt.Z#CJ
+:dd.Number of input messages routed from DFSAOUE0 user exit with
+DL/I status code CJ.
+:dt.Z#CK
+:dd.Number of input messages routed from DFSAOUE0 user exit with
+DL/I status code CK.
+:dt.Z#CL
+:dd.Number of input messages routed from DFSAOUE0 user exit with
+DL/I status code CL.
+.sk
+:dt.Z
+:dd.Null variable.
+:edl.
+
