@@ -1,0 +1,271 @@
+         PRINT NOGEN                                                    00010000
+         ALPHA 'abcdefghijklmnopqrstuvwxyz'                             00020000
+         ALPHA 'ÑîÅ'                                                    00030000
+         ALPHA 'éôö'                                                    00040002
+         ALPHA '·'                                                      00050000
+ITFCMD   FMT                                                            00060000
+         DEV   TYPE=(3270,2),FEAT=1,DSCA=X'0080',SYSMSG=MSG,           X00070000
+               PFK=(PFKIN,                                             X00080000
+               1='CMD %PFK01 ;',                                       X00090000
+               2='CMD %PFK02 ;',                                       X00100000
+               3='/FOR ITADFS.',                                       X00110000
+               4='CMD %PFK04 ;',                                       X00120000
+               5='CMD %PFK05 ;',                                       X00130000
+               6='CMD %PFK06 ;',                                       X00140000
+               7='=-1 ',                                               X00150000
+               8='=+1 ',                                               X00160000
+               9='CMD %PFK09 ;',                                       X00170000
+               10='CMD %PFK10 ;',                                      X00180000
+               11='CMD %PFK11 ;',                                      X00190000
+               13='CMD %PFK13 ;',                                      X00200000
+               14='CMD %PFK14 ;',                                      X00210000
+               15='CMD %PFK15 ;',                                      X00220000
+               16='CMD %PFK16 ;',                                      X00230000
+               17='CMD %PFK17 ;',                                      X00240000
+               18='CMD %PFK18 ;',                                      X00250000
+               19='=1 ',                                               X00260000
+               20='=L ',                                               X00270000
+               21='CMD %PFK21 ;',                                      X00280000
+               22='CMD %PFK22 ;',                                      X00290000
+               23='CMD %PFK23 ;',                                      X00300000
+               24='CMD %PFK24 ;')                                       00310000
+         DIV   TYPE=INOUT                                               00320000
+DPAGE    DPAGE CURSOR=((23,2))                                          00330000
+         DFLD  'IMS/VS Teleprocessing Service CMD',                    X00340000
+               POS=(1,2),ATTR=PROT,LTH=33,EATTR=(HD,TURQ)               00350000
+         DFLD  'PAGE',POS=(1,36),ATTR=PROT,LTH=4,EATTR=(HD,TURQ)        00360000
+PAGE     DFLD  POS=(1,41),ATTR=PROT,LTH=4,EATTR=(HD,TURQ)               00370000
+DATE     DFLD  POS=(1,46),ATTR=PROT,LTH=8,EATTR=(HD,TURQ)               00380000
+TIME     DFLD  POS=(1,55),ATTR=PROT,LTH=8,EATTR=(HD,TURQ)               00390000
+LTUID    DFLD  POS=(1,64),ATTR=PROT,LTH=8,EATTR=(HD,TURQ)               00400000
+LTERM    DFLD  POS=(1,73),ATTR=PROT,LTH=8,EATTR=(HD,TURQ)               00410000
+         DFLD  '-------------------------------------------------------X00420000
+               ------------------------',                              X00430000
+               POS=(2,2),ATTR=PROT,LTH=79,EATTR=(HD,TURQ)               00440000
+         DO    20                                                       00450000
+LINE     DFLD  POS=(3,2),ATTR=PROT,LTH=79,EATTR=(HD,GREEN)              00460000
+         ENDDO                                                          00470000
+CMD      DFLD  POS=(23,2),LTH=79,ATTR=(NOPROT,MOD),EATTR=(HD,YELLOW)    00480000
+MSG      DFLD  POS=(24,2),LTH=79,ATTR=(PROT,NUM,HI),EATTR=(HBLINK,RED)  00490000
+*                                                                       00500000
+         DEV   TYPE=(3270,2),FEAT=IGNORE,DSCA=X'0080',SYSMSG=MSG,      X00510000
+               PFK=(PFKIN,                                             X00520000
+               1='CMD %PFK01 ;',                                       X00530000
+               2='CMD %PFK02 ;',                                       X00540000
+               3='/FOR ITADFS.',                                       X00550000
+               4='CMD %PFK04 ;',                                       X00560000
+               5='CMD %PFK05 ;',                                       X00570000
+               6='CMD %PFK06 ;',                                       X00580000
+               7='=-1 ',                                               X00590000
+               8='=+1 ',                                               X00600000
+               9='CMD %PFK09 ;',                                       X00610000
+               10='CMD %PFK10 ;',                                      X00620000
+               11='CMD %PFK11 ;',                                      X00630000
+               13='CMD %PFK13 ;',                                      X00640000
+               14='CMD %PFK14 ;',                                      X00650000
+               15='CMD %PFK15 ;',                                      X00660000
+               16='CMD %PFK16 ;',                                      X00670000
+               17='CMD %PFK17 ;',                                      X00680000
+               18='CMD %PFK18 ;',                                      X00690000
+               19='=1 ',                                               X00700000
+               20='=L ',                                               X00710000
+               21='CMD %PFK21 ;',                                      X00720000
+               22='CMD %PFK22 ;',                                      X00730000
+               23='CMD %PFK23 ;',                                      X00740000
+               24='CMD %PFK24 ;')                                       00750000
+         DIV   TYPE=INOUT                                               00760000
+DPAGE    DPAGE CURSOR=((23,2))                                          00770000
+         DFLD  'IMS/VS Teleprocessing Service CMD',                    X00780000
+               POS=(1,2),ATTR=PROT,LTH=33                               00790000
+         DFLD  'PAGE',POS=(1,36),ATTR=PROT,LTH=4                        00800000
+PAGE     DFLD  POS=(1,41),ATTR=PROT,LTH=4                               00810000
+DATE     DFLD  POS=(1,46),ATTR=PROT,LTH=8                               00820000
+TIME     DFLD  POS=(1,55),ATTR=PROT,LTH=8                               00830000
+LTUID    DFLD  POS=(1,64),ATTR=PROT,LTH=8                               00840000
+LTERM    DFLD  POS=(1,73),ATTR=PROT,LTH=8                               00850000
+         DFLD  '-------------------------------------------------------X00860000
+               ------------------------',POS=(2,2),ATTR=PROT,LTH=79     00870000
+         DO    20                                                       00880000
+LINE     DFLD  POS=(3,2),ATTR=PROT,LTH=79                               00890000
+         ENDDO                                                          00900000
+CMD      DFLD  POS=(23,2),LTH=79,ATTR=(NOPROT,MOD)                      00910000
+MSG      DFLD  POS=(24,2),LTH=79,ATTR=(PROT,NUM,HI)                     00920000
+         FMTEND                                                         00930000
+*                                                                       00940000
+ITFCMP   FMT                                                            00950000
+         DEV   TYPE=(3270,2),FEAT=IGNORE,DSCA=X'0080',SYSMSG=MSG,      X00960000
+               PFK=(PFKIN,                                             X00970000
+               1='    %PFK01 ;',                                       X00980000
+               2='    %PFK02 ;',                                       X00990000
+               3='/FOR ITADFS.',                                       X01000000
+               4='    %PFK04 ;',                                       X01010000
+               5='    %PFK05 ;',                                       X01020000
+               6='    %PFK06 ;',                                       X01030000
+               7='=-1 ',                                               X01040000
+               8='=+1 ',                                               X01050000
+               9='    %PFK09 ;',                                       X01060000
+               10='    %PFK10 ;',                                      X01070000
+               11='    %PFK11 ;',                                      X01080000
+               13='    %PFK13 ;',                                      X01090000
+               14='    %PFK14 ;',                                      X01100000
+               15='    %PFK15 ;',                                      X01110000
+               16='    %PFK16 ;',                                      X01120000
+               17='    %PFK17 ;',                                      X01130000
+               18='    %PFK18 ;',                                      X01140000
+               19='=1 ',                                               X01150000
+               20='=L ',                                               X01160000
+               21='    %PFK21 ;',                                      X01170000
+               22='    %PFK22 ;',                                      X01180000
+               23='    %PFK23 ;',                                      X01190000
+               24='    %PFK24 ;')                                       01200000
+         DIV   TYPE=INOUT                                               01210000
+DPAGE    DPAGE CURSOR=((23,2))                                          01220000
+         DFLD  'IMS/VS Teleprocessing Service CMD',                    X01230000
+               POS=(1,2),ATTR=PROT,LTH=33                               01240000
+         DFLD  'PAGE',POS=(1,36),ATTR=PROT,LTH=4                        01250000
+PAGE     DFLD  POS=(1,41),ATTR=PROT,LTH=4                               01260000
+DATE     DFLD  POS=(1,46),ATTR=PROT,LTH=8                               01270000
+TIME     DFLD  POS=(1,55),ATTR=PROT,LTH=8                               01280000
+LTUID    DFLD  POS=(1,64),ATTR=PROT,LTH=8                               01290000
+LTERM    DFLD  POS=(1,73),ATTR=PROT,LTH=8                               01300000
+         DFLD  '-------------------------------------------------------X01310000
+               ------------------------',POS=(2,2),ATTR=PROT,LTH=79     01320000
+         DO    20                                                       01330000
+LINE     DFLD  POS=(3,2),ATTR=PROT,LTH=79                               01340000
+         ENDDO                                                          01350000
+CMD      DFLD  POS=(23,2),LTH=79,ATTR=(NOPROT,MOD)                      01360000
+MSG      DFLD  POS=(24,2),LTH=79,ATTR=(PROT,NUM,HI)                     01370000
+*                                                                       01380000
+         FMTEND                                                         01390000
+         SPACE 3                                                        01400000
+ITACMD   MSG   TYPE=OUTPUT,SOR=(ITFCMD,IGNORE),NXT=ITECMD,PAGE=YES      01410000
+         LPAGE PROMPT=(MSG,'last page of message'),SOR=DPAGE            01420000
+         SEG                                                            01430000
+         MFLD  (PAGE,LPAGENO)                                           01440000
+         MFLD  (DATE,DATE4)                                             01450000
+         MFLD  (TIME,TIME)                                              01460000
+*        MFLD  (LTUID,LTUID)           REQUIRES USERMOD LM00003         01470001
+         MFLD  (LTERM,LTNAME)                                           01480000
+         MFLD  LINE01,LTH=79                                            01490000
+         SEG                                                            01500000
+         MFLD  LINE02,LTH=79                                            01510000
+         SEG                                                            01520000
+         MFLD  LINE03,LTH=79                                            01530000
+         SEG                                                            01540000
+         MFLD  LINE04,LTH=79                                            01550000
+         SEG                                                            01560000
+         MFLD  LINE05,LTH=79                                            01570000
+         SEG                                                            01580000
+         MFLD  LINE06,LTH=79                                            01590000
+         SEG                                                            01600000
+         MFLD  LINE07,LTH=79                                            01610000
+         SEG                                                            01620000
+         MFLD  LINE08,LTH=79                                            01630000
+         SEG                                                            01640000
+         MFLD  LINE09,LTH=79                                            01650000
+         SEG                                                            01660000
+         MFLD  LINE10,LTH=79                                            01670000
+         SEG                                                            01680000
+         MFLD  LINE11,LTH=79                                            01690000
+         SEG                                                            01700000
+         MFLD  LINE12,LTH=79                                            01710000
+         SEG                                                            01720000
+         MFLD  LINE13,LTH=79                                            01730000
+         SEG                                                            01740000
+         MFLD  LINE14,LTH=79                                            01750000
+         SEG                                                            01760000
+         MFLD  LINE15,LTH=79                                            01770000
+         SEG                                                            01780000
+         MFLD  LINE16,LTH=79                                            01790000
+         SEG                                                            01800000
+         MFLD  LINE17,LTH=79                                            01810000
+         SEG                                                            01820000
+         MFLD  LINE18,LTH=79                                            01830000
+         SEG                                                            01840000
+         MFLD  LINE19,LTH=79                                            01850000
+         SEG                                                            01860000
+         MFLD  LINE20,LTH=79                                            01870000
+         MSGEND                                                         01880000
+         SPACE 3                                                        01890000
+CMD      MSG   TYPE=OUTPUT,SOR=(ITFCMD,IGNORE),NXT=ITECMD               01900000
+         LPAGE SOR=DPAGE                                                01910000
+         SEG                                                            01920000
+         MFLD  (PAGE,LPAGENO)                                           01930000
+         MFLD  (DATE,DATE4)                                             01940000
+         MFLD  (TIME,TIME)                                              01950000
+*        MFLD  (LTUID,LTUID)           REQUIRES USERMOD LM00003         01960001
+         MFLD  (LTERM,LTNAME)                                           01970000
+         MSGEND                                                         01980000
+         SPACE 3                                                        01990000
+ITECMD   MSG   TYPE=INPUT,SOR=(ITFCMD,IGNORE),NXT=ITACMD                02000000
+         SEG                                                            02010000
+         MFLD  PFKIN,LTH=12,FILL=NULL                                   02020000
+         MFLD  'CMD '                                                   02030000
+         MFLD  CMD,LTH=79                                               02040000
+         MSGEND                                                         02050000
+         SPACE 3                                                        02060000
+ITACMDPS MSG   TYPE=OUTPUT,SOR=(ITFCMP,IGNORE),NXT=ITECMDPS,PAGE=YES    02070000
+         LPAGE PROMPT=(MSG,'last page of message'),SOR=DPAGE            02080000
+         SEG                                                            02090000
+         MFLD  (PAGE,LPAGENO)                                           02100000
+         MFLD  (DATE,DATE4)                                             02110000
+         MFLD  (TIME,TIME)                                              02120000
+*        MFLD  (LTUID,LTUID)           REQUIRES USERMOD LM00003         02130001
+         MFLD  (LTERM,LTNAME)                                           02140000
+         MFLD  LINE01,LTH=79                                            02150000
+         SEG                                                            02160000
+         MFLD  LINE02,LTH=79                                            02170000
+         SEG                                                            02180000
+         MFLD  LINE03,LTH=79                                            02190000
+         SEG                                                            02200000
+         MFLD  LINE04,LTH=79                                            02210000
+         SEG                                                            02220000
+         MFLD  LINE05,LTH=79                                            02230000
+         SEG                                                            02240000
+         MFLD  LINE06,LTH=79                                            02250000
+         SEG                                                            02260000
+         MFLD  LINE07,LTH=79                                            02270000
+         SEG                                                            02280000
+         MFLD  LINE08,LTH=79                                            02290000
+         SEG                                                            02300000
+         MFLD  LINE09,LTH=79                                            02310000
+         SEG                                                            02320000
+         MFLD  LINE10,LTH=79                                            02330000
+         SEG                                                            02340000
+         MFLD  LINE11,LTH=79                                            02350000
+         SEG                                                            02360000
+         MFLD  LINE12,LTH=79                                            02370000
+         SEG                                                            02380000
+         MFLD  LINE13,LTH=79                                            02390000
+         SEG                                                            02400000
+         MFLD  LINE14,LTH=79                                            02410000
+         SEG                                                            02420000
+         MFLD  LINE15,LTH=79                                            02430000
+         SEG                                                            02440000
+         MFLD  LINE16,LTH=79                                            02450000
+         SEG                                                            02460000
+         MFLD  LINE17,LTH=79                                            02470000
+         SEG                                                            02480000
+         MFLD  LINE18,LTH=79                                            02490000
+         SEG                                                            02500000
+         MFLD  LINE19,LTH=79                                            02510000
+         SEG                                                            02520000
+         MFLD  LINE20,LTH=79                                            02530000
+         MSGEND                                                         02540000
+         SPACE 3                                                        02550000
+CMDPS    MSG   TYPE=OUTPUT,SOR=(ITFCMP,IGNORE),NXT=ITECMDPS             02560000
+         LPAGE SOR=DPAGE                                                02570000
+         SEG                                                            02580000
+         MFLD  (PAGE,LPAGENO)                                           02590000
+         MFLD  (DATE,DATE4)                                             02600000
+         MFLD  (TIME,TIME)                                              02610000
+*        MFLD  (LTUID,LTUID)           REQUIRES USERMOD LM00003         02620001
+         MFLD  (LTERM,LTNAME)                                           02630000
+         MSGEND                                                         02640000
+         SPACE 3                                                        02650000
+ITECMDPS MSG   TYPE=INPUT,SOR=(ITFCMP,IGNORE),NXT=ITACMDPS              02660000
+         SEG                                                            02670000
+         MFLD  PFKIN,LTH=12,FILL=NULL                                   02680000
+         MFLD  CMD,LTH=79                                               02690000
+         MSGEND                                                         02700000
+
