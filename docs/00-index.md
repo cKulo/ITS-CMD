@@ -18,5 +18,5 @@
 
 ## Appendices (Source Samples)
 
-* **Appendix A:** Sample Automated Operator User Exit (`DFSAOUE0` — see `asm/dfsaoue0.asm`)
-* **Appendix B:** Sample APF-Authorization SVC (`IGC0021D` — see `asm/igc0021d.asm`)
+* **Appendix A:** [Sample Automated Operator User Exit](appendix-a-dfsaoue0.md) (`DFSAOUE0` — see `asm/dfsaoue0.asm`)
+* **Appendix B:** [Sample APF-Authorization SVC](appendix-b-igc0021d.md) (`IGC0021D` — see `asm/igc0021d.asm`)
