@@ -1,0 +1,315 @@
+:h1.Product Overview
+ITS/CMD provides an interface from IMS/VS terminals to the TSO/E
+terminal monitor program IKJEFT01.  No changes in IMS/VS or TSO/E code
+are required.  The implementation of the methods and facilities supplied
+by the TSO/E terminal monitor program enables the IMS/VS terminal
+operator to enter commands in a TSO/E compatible environment.  Every
+TSO/E command processor using the standard PUTLINE service to send his
+output to the terminal can be used with ITS/CMD.  Subcommands for TSO/E
+command processors cannot be supplied from the IMS/VS terminal
+operator.
+
+:h2.ITS/CMD Features
+
+:h3.Generic Resource Name Facility
+The generic resource name facility allows a user to enter IMS/VS
+commands with resource names including special characters.  These
+special characters are used for expanding the resource name list of the
+IMS/VS command to include all matching resource names known in the
+IMS/VS online system.  To use the generic resource name facility the
+user enters the commands in IMS/VS command string syntax.
+
+:h3.Application Group Facility
+The application group facility allows a user to enter IMS/VS commands
+for predefined sets of resources.  ITS/CMD expands the command to one or
+more IMS/VS commands including all resource names of the selected
+application group. The user does not have to enter each resource name
+with the command.  To use the application group facility the user enters
+the commands in IMS/VS command string syntax.
+
+:h3.Automated Operator Facility
+The automated operator facility allows the definition of installation
+specific actions for messages issued to the IMS/VS master terminal
+operator.  This helps an installation to eliminate the IMS/VS master
+terminal operator need for performing routine work, such as starting up
+the IMS/VS online system, restarting abended programs, etc.  The IMS/VS
+master terminal operator is now available to manage other problems that
+are not eligible for automation or require teamwork with the remote
+system user.
+
+:h3.Time Initiated Command Facility
+The time initiated command facility provides a mechanism for time driven
+requests on an interval or time-of-day basis.  It can be used to setup
+installation standards and to manage events such as shift changes,
+running backups, or starting and stopping applications.  To handle the
+asyncronous timer interrupts in a syncronous IMS/VS task, two methods
+for the scheduling of the time initiated commands are developed and
+available for customer setup.
+
+:ul.
+:li.Using IMS/VS WTOR DFS996I
+:p.If you select the time initiated command facility without the CMD
+Modify Program, the CMD Online Program creates an OS REPLY command in
+response to the IMS/VS WTOR message DFS996I.
+:li.Using OS Modify Command
+:p.If you select the time initiated command facility with the CMD
+Modify Program, the CMD Online Program creates an OS MODIFY command to
+pass the requested command to the CMD Modify Program.
+:eul.
+
+:h3.MVS Command Support Facility
+The MVS command support facility enables the IMS/VS terminal operator to
+issue MVS commands and display the command response on the IMS/VS
+terminal.  It can be used to handle operator tasks from one screen
+without the need to go to another terminal to issue MVS commands and get
+all the information an operator requires.  For example, one can display
+the status of network resources from the IMS/VS and the VTAM point of
+view.
+
+:h3.Fast-key Terminal Input Facility
+The fast-key terminal input facility allows a user to retrieve a set of
+stored commands and present them to the CMD Online Program for
+processing.  The commands can be stored in any dataset valid as input
+for the TSO/E EXEC command processor.
+
+:h3.Command Timeout Facility
+The command timeout facility is a method to interrupt running requests,
+if a predefined time limit is exceeded.  This limit is a real time limit
+and can be changed online.  Thus prevents the CMD Online Program to
+become unavailable, if invoked commands or command lists will never end.
+
+:h3.Variable Support Facility
+The variable support facility allows the user to define and initialize
+variables and makes them available for further processing.  It provides
+an interface from the ITS/CMD variable service to the CLIST Variable
+Access Routine IKJCT441.  A set of system function variables are
+available to customize the processing of ITS/CMD.
+
+:h3.Command Security
+An internal command security mechanism is provided to verify the users
+command authorization for IMS, TSO, and MVS commands, and CMD
+subcommands.  The userid passed to the CMD Online Program is used to
+select the appropiate authority profile.  This method makes the CMD
+Online Program independent from the security mechanism used by the
+IMS/VS system for user verification.
+
+:h3.Online Help
+Online help information can be supplied in form of standard TSO help
+files.  The help information can be displayed on the IMS/VS terminal
+using the standard HELP command processor of TSO/E.  Help file for the
+most important IMS/VS commands and all CMD subcommands are supplied.
+
+:h3.MFS Support for 3270-2 Terminals
+MFS support, using the operator logical paging function of IMS/VS, is
+provided for 3270-2 terminals.  This enables the IMS/VS remote terminal
+operator to scroll the response for the issued command.  For fast input
+of the most used and most important commands, the PF keys can be setup
+by the customer site.  Using the fast-key input facility of ITS/CMD, the
+PFK setup can be changed without changing the format blocks.
+
+.cp
+:h2.Product Components
+
+:h3.Programs
+
+:h4.The CMD Online Program
+The CMD Online Program CMD is designed to run in a wait for input
+(WFI) BMP region type.  It processes the command requests issued from
+IMS/VS terminal operators, providing all the features available with
+ITS/CMD.
+
+:dl tsize=13 compact.
+:dthd.CSECTS
+:ddhd.Short Description
+.sk
+.sk
+:dt.CMD
+:dd.main routine, initializes the control blocks and the functional
+features of ITS/CMD, builds the terminal interface, and performs
+normal termination and cleanup.
+:dt.CMDBPAM
+:dd.subroutine performing I/O requests on partitioned datasets.
+:dt.CMDCS
+:dd.command security verification.
+:dt.CMDESTAE
+:dd.estae routine to perform subsystem termination and cleanup after
+an abnormal task end.
+:dt.CMDGCPPL
+:dd.routine to build the CPPL in an unauthorized environment.
+:dt.CMDHD
+:dd.define holidays, used by the time initiated command facility to
+determine whether a specific day is a holiday or not.
+:dt.CMDIMS
+:dd.IMS/VS command processor.
+:dt.CMDIMSVS
+:dd.IMS/VS release dependent module.
+:dt.CMDIX
+:dd.initialization exit for customer setup.
+:dt.CMDMT
+:dd.message table, contains all messages issued through the TSO/E
+Message Handling Routine IKJEFF02.
+:dt.CMDMVS
+:dd.MVS command processor.
+:dt.CMDSS
+:dd.subsystem initialization and termination module.
+:dt.CMDTT
+:dd.timer task, creates the asyncronous timer ticks.
+:dt.CMDVPOOL
+:dd.variable pool service and access routine.
+.sk
+:dt.CTL
+:dd.external control command table, defines the external subcommands
+of CMD.
+:dt.CTLCNTL
+:dd.*CONTROL command processor.
+:dt.CTLGROUP
+:dd.*GROUP command processor.
+:dt.CTLINIT
+:dd.*INIT command processor.
+:dt.CTLMASK
+:dd.*MASK command processor.
+:dt.CTLPROF
+:dd.*PROFILE command processor.
+:dt.CTLSSR
+:dd.*SSR command processor.
+:dt.CTLSTAT
+:dd.*STATUS command processor.
+:dt.CTLTCMD
+:dd.*TCMD command processor.
+:dt.CTLTIME
+:dd.*TIMEOUT command processor.
+.sk
+:dt.ITS1AER
+:dd.DL/I error routine, formats the programs call parameter list after
+DL/I calls with unexspected status codes returned.
+:edl.
+
+:h4.The CMD Modify Program
+The CMD Modify Program CMDF is designed to run in a batch oriented
+BMP region type.  Command requests passed from the OS MODIFY
+command interface are passed unchanged to the CMD Online Program for
+further processing.  The CMD Modify Program is only required if the Time
+Initiate Command Facility is used without utilizing the WTOR of the
+IMS/VS control region.
+
+:h4.The CMD Subsystem Support Module
+The CMD Subsystem Support Module CMDSSM09 uses standard MVS subsystem
+services to trap the command response for MVS commands issued through
+the ITS/CMD MVS command support facility.
+
+:h3.MFS Format Descriptor Blocks
+:dl tsize=10.
+:dt.ITSCMD
+:dd.DIF/DOF blocks
+:dt.CMD
+:dd.MOD block
+:dt.CMDIN
+:dd.MID block
+:edl.
+
+:h3.TSO/E Clists
+
+:h4.The Driver Clists
+:dl tsize=13 compact.
+:dt.$$AOI
+:dd.Clist used for processing of input messages routed from the DFSAOUE0
+user exit.
+:dt.$$CMD
+:dd.Clist used for processing of input messages entered from IMS/VS
+terminal operators.
+:dt.$$INIT
+:dd.Clist used for initialization of the ITS/CMD Online Program.
+:dt.$$END
+:dd.Clist used for normal termination of the ITS/CMD Online Program.
+.sk
+:dt.$INIT
+:dd.Clist invoked by the $$INIT driver clist.
+:dt.$END
+:dd.Clist invoked by the $$END driver clist.
+:dt.GRPIMS
+:dd.Defines the application groups for the ITS/CMD Online Program.
+:dt.MSGIMS
+:dd.Defines messages and the requested action to be performed by the
+automated operator facility. This file is the input for clist SETMSG.
+:dt.PROFIMS
+:dd.Defines the user profiles for the ITS/CMD Online Program.
+:dt.TCMDIMS
+:dd.Defines the time initiated commands to the ITS/CMD Online Program.
+:dt.VARIMS
+:dd.Defines or modifies variables.
+:dt.SETMSG
+:dd.Defines the messages to be processed by the automated operator
+facility.
+:dt.
+:edl
+
+:h4.Sample Fast-Key Input Clists
+:dl tsize=13 compact.
+:dt.AG
+:dd.Performs IMS/VS commands with a selected application group.
+:dt.DD
+:dd.IMS/VS and VTAM display of a specified node.
+:dt.DEQ
+:dd.Delete all messages from a specified lterm.
+:dt.DIS
+:dd.Displays active region selectable by region type.
+:dt.EXCLUDE
+:dd.Maintains a exclude list of programs or transactions not to be
+restarted after a program abend.
+:dt.HDCOPY
+:dd.Prints a command response to an OS file.
+:dt.INCLUDE
+:dd.Maintains a exclude list of programs or transactions not to be
+restarted after a program abend.
+:dt.INFO
+:dd.Displays implicit clist if found in SYSPROC concatenation.
+:dt.RECON
+:dd.Verify if a requested number of RECON data sets are available and
+submit a job to make the spare RECON available if not.
+:dt.PFK..
+:dd.PF key definition of the 3270-2 terminal support format.
+:dt.SET
+:dd.Maintains a specified variable.
+:dt.SETEXCL
+:dd.Stops programs or transactions defined in an exclude list.
+:dt.STARTBMP
+:dd.Starts IMS/VS BMP regions to process messages waiting on the input
+queue.
+:dt.STATUS
+:dd.Displays statistics of the IMS/VS Online Program.
+:dt.SYSVAR
+:dd.Displays TSO/E variables and their values.
+:dt.TC
+:dd.Summarizes and displays the ENQCT of specified transactions.
+:dt.TRACE
+:dd.Starts or stops clist traces for specified clists.
+:dt.TYPE
+:dd.Displays a specified data set on the terminal.
+:dt.VDELETE
+:dd.Deletes a specified variable from the ITS/CMD variable pool.
+:dt.VGET
+:dd.Displays a specified variable and its value.
+:dt.VLIST
+:dd.Displays variables from the ITS/CMD variable pool.
+:dt.VPUT
+:dd.Sets a specified variable to a specified value.
+:dt.VSAVE
+:dd.Saves a list of all profile variables to an OS data set.
+:edl.
+
+:h4.Sample Automated Operator Clists
+:dl tsize=13 compact.
+:dt.DFS3257I
+:dd.Issues a SNAPQ checkpoint request after an OLDS switch has occured.
+:dt.DFS3499I
+:dd.Performs a *INIT command if a MODBLKS online change has occured.
+:dt.DFS3804I
+:dd.Creates variables for the restart checkpoint and the latest BUILDQ
+checkpoint.
+:dt.DFS554A
+:dd.Starts programs and transactions after a program abend, and issue
+a broadcast to the TSO terminal user, if necessary.
+:dt.DFS994I
+:dd.Performs IMS/VS startup routines.
+:edl
+

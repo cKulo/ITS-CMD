@@ -1,0 +1,26 @@
+:h1.Introduction
+ITS/CMD assists the IMS/VS master terminal operator and authorized
+remote terminal operator in managing an IMS/VS online operation.  It can
+improve the operational environment and the availability of resources in
+an IMS/VS online system.
+
+ITS/CMD is a facility that provides:
+:ul.
+:li.Automatic corrective action at machine speed by issuing IMS/VS, MVS
+or TSO commands in response to an IMS/VS operational event, e.g.,
+putting teleprocessing lines back into service, restarting abended
+programs, etc.
+:li.Grouping of IMS/VS, MVS and TSO commands into TSO CLISTs for
+repeated and accurate execution.
+:li.Substitution of IMS/VS commands with a generic resource name list,
+which eleminates the entering of lengthy IMS/VS commands.
+:li.Grouping of IMS/VS resources to application groups for simplified
+IMS/VS operation.
+:li.An Online Help for the most important IMS/VS commands.
+:li.Time initiated command facility - and online application for
+managing time driven request, which schedules command requests at user
+specified intervals or time of day. Simply great for those regular daily
+jobs, time critical events or automating your shift profiles (starting
+or stopping MSG regions or BMP, etc.)
+:eul.
+

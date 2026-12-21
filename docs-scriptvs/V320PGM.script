@@ -1,0 +1,39 @@
+:h1.Program Materials
+:h2.Machine-Readable Material
+:h3.The Distribution Tape
+ITS/CMD is distributed on a multifile standard labeled tape. The data
+sets in IEBCOPY unload form are:
+:ul compact.
+:li.File 1   Copyright
+:li.File 2   DSN=CMD.LIB.CNTL.UNLOAD
+:li.File 3   DSN=CMD.LIB.DATA.UNLOAD
+:li.File 4   DSN=CMD.LIB.ASM.UNLOAD
+:li.File 5   DSN=CMD.LIB.OBJ.UNLOAD
+:li.File 6   DSN=CMD.LIB.LOAD.UNLOAD
+:li.File 7   DSN=CMD.LIB.HELP.UNLOAD
+:li.File 8   DSN=CMD.AOF.CLIST.UNLOAD
+:li.File 9   DSN=CMD.IMS.CLIST.UNLOAD
+:li.File 10  DSN=CMD.DFS.CLIST.UNLOAD
+:eul.
+:h3.ITS/CMD System Libraries
+:ul.
+:li.CMD.LIB.CNTL
+ JCL for installing ITS/CMD
+:li.CMD.LIB.DATA
+ PSBs, MFS input deck, program description
+:li.CMD.LIB.ASM
+ Assembler source modules
+:li.CMD.LIB.OBJ
+ Object code modules
+:li.CMD.LIB.LOAD
+ Load modules
+:li.CMD.LIB.HELP
+ TSO help files
+:li.CMD.AOF.CLIST
+ driver clists
+:li.CMD.IMS.CLIST
+ sample fast-key clists
+:li.CMD.DFS.CLIST
+ sample automated operator clists
+:eul.
+

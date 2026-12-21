@@ -1,0 +1,1101 @@
+:h1.Messages
+:dl tsize=11.
+
+:dt.CMD000E
+:dd.COMMAND TERMINATED nnnnnnnn, R15=x'rc'
+:p.:hp0.Explanation::ehp0
+CMD has encountered an error while processing one of the following
+requests:
+:dl tsize=11 compact.
+:dt.BLDL CP
+:dd.Linklist directory search for command processor
+:dt.GETLINE
+:dd.Getline request to obtain a logical line from the TSO input stack.
+:dt.IDENT TT
+:dd.Identify (SVC 41) of CMDTT
+:dt.SCAN1
+:dd.Invocation of IKJSCAN for message routed from IMS/VS automated
+operator user exit DFSAOUE0
+:dt.SCAN2
+:dd.Invocation of IKJSCAN for message issued from an IMS/VS terminal
+:dt.SCAN3
+:dd.Invocation of IKJSCAN for CMD subcommands
+:edl.
+:p.:hp0.System Action::ehp0
+The CMD Online Program terminates with RC=12.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD001I
+:dd.NO COMMAND ENTERED
+:p.:hp0.Explanation::ehp0
+No command was found in the input message.
+:p.:hp0.System Action::ehp0
+None
+:p.:hp0.Operator Response::ehp0
+Enter a valid command.
+
+:dt.CMD002I
+:dd.AUTOSCHED MESSAGE mmmmmmmm TOO LONG
+:p.:hp0.Explanation::ehp0
+A message, or one or more segments of a message, routed from the
+IMS/VS automated operator user exit DFSAOUE0 exceeds the limit of 2048
+bytes.
+:p.:hp0.System Action::ehp0
+Processing continues with the truncated input message.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD003I
+:dd.INVALID COMMAND NAME SYNTAX
+:p.:hp0.Explanation::ehp0
+The command name on the input line has an invalid syntax.
+:p.:hp0.System Action::ehp0
+The input is ignored.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD004I
+:dd.SHUTDOWN IN PROGRESS
+:p.:hp0.Explanation::ehp0
+A *END subcommand was entered, and the CMD Online Program has
+initiated the shutdown process.
+:p.:hp0.System Action::ehp0
+CMD invokes the $$END driver CLISTS for shutdown processing and
+terminates.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD005I
+:dd.CONTROL COMMAND cccccccc NOT RECOGNIZED
+:p.:hp0.Explanation::ehp0
+An invalid control command was entered in the command line, or the
+control command was not defined in the external control command table
+(CTL).
+:p.:hp0.System Action::ehp0
+The input is ignored.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD006I
+:dd.COMAND cccccccc NOT FOUND
+:p.:hp0.Explanation::ehp0
+The command could not be found neither by searching the link list nor
+by an implicit invokation of the EXEC command processor.
+:p.:hp0.System Action::ehp0
+The input is ignored.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+.cm CMD007I
+.cm cccccccc IS UNSUPPORTED COMMAND NAME IN BACKGROUND
+.cm
+:dt.CMD008I
+:dd.TIMEOUT LIMIT REACHED
+:p.:hp0.Explanation::ehp0
+The specified timout limit was exceeded by the executing request, and
+the request was interrupted.
+:p.:hp0.System Action::ehp0
+The request was interupted when the timeout limit was reached.
+:p.:hp0.Operator Response::ehp0
+Verify the reason for the timeout interupt.  If the request was neither
+in a wait nor in a loop, the timeout limit may be increased.  A possible
+reason may be the invocation of a command processor, which is waiting
+for subcommands for further processing.
+
+:dt.CMD009I
+:dd.EXEC PHASE 1 NOT COMPLETED, R15=X'retcode'
+:p.:hp0.Explanation::ehp0
+The EXEC phase 1 processing has not been completed.
+:p.:hp0.System Action::ehp0
+CMD continues with the next input message.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD010I
+:dd.CMD IGNORED, SHUTDOWN IN PROGRESS
+:p.:hp0.Explanation::ehp0
+A command was entered during the shutdown processing of the CMD Online
+Program.
+:p.:hp0.System Action::ehp0
+The command is ignored.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD011I
+:dd.INSUFFICIENT AUTHORITY FOR ttt COMMAND cccccccc, PROFILE=pppppppp,
+RC=rc
+:p.:hp0.Explanation::ehp0
+The user entered a command for which he is not authorized. The name ttt
+indicates the type of the command, cccccccc is the name of the command,
+and pppppppp is the name of the profile used for authorization
+checking.
+:p.:hp0.System Action::ehp0
+The command is not executed.
+:p.:hp0.Operator Response::ehp0
+Reenter a command for which you are authorized.
+
+:dt.CMD012I
+:dd.COMMAND COMPLETED
+:p.:hp0.Explanation::ehp0
+The command processing was completed.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+.cm CMD013I
+.cm COMMAND NOT SUPPORTED, RC=rc
+.cm
+:dt.CMD030I
+:dd.UNABLE TO ESTABLISH ESTAE ENVIRONMENT
+:p.:hp0.Explanation::ehp0
+The CMD Online Program could not establish the recovery environment.
+:p.:hp0.System Action::ehp0
+The CMD Online Program terminates.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD031E
+:dd.INVALID PCB LIST, EXECUTION TERMINATED
+:p.:hp0.Explanation::ehp0
+An invalid PSB was passed to the CMD Online Program.
+:p.:hp0.System Action::ehp0
+The CMD Online Program terminates.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD032E
+:dd.BAD RETURN CODE FROM CMDIX, EXECUTION TERMINATED
+:p.:hp0.Explanation::ehp0
+An invalid return code was passed from the initialization exit CMDIX.
+:p.:hp0.System Action::ehp0
+The CMD Online Program terminates.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD033E
+:dd.CMDIX INITIALIZATION ERROR, EXECUTION TERMINATED
+:p.:hp0.Explanation::ehp0
+A return code of 8 was passed from the initialization exit CMDIX,
+indicating that installation setup was not successful.
+:p.:hp0.System Action::ehp0
+The CMD Online Program terminates.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD034E
+:dd.INVALID APF ROUTINES, EXECUTION TERMINATED
+:p.:hp0.Explanation::ehp0
+The initialization exit CMDIX has passed the address of the APF
+routines, but CMD could not obtain or release APF authorization.
+:p.:hp0.System Action::ehp0
+The CMD Online Program terminates.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD035E
+:dd.TSO/E ENVIRONMENT REQUIRED, EXECUTION TERMINATED
+:p.:hp0.Explanation::ehp0
+The CMD Online Program was not started under the control of the TSO/E
+terminal monitor program IKJEFT01.
+:p.:hp0.System Action::ehp0
+The CMD Online Program terminates.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD036E
+:dd.TSO/E VERSION 1 RELEASE 4 IS A PREREQUISITE FOR CMD
+:p.:hp0.Explanation::ehp0
+The CMD Online Program was started, but the current version of TSO/E is
+not TSO/E Version 1 Release 4 or a subsequent release.
+:p.:hp0.System Action::ehp0
+The CMD Online Program terminates.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD037E
+:dd.OPEN FAILED FOR FILE SYSPROC, EXECUTION TERMINATED
+:p.:hp0.Explanation::ehp0
+During initialization of the CMD Online Program a open request is
+performed for file SYSPROC and failed, because no SYSPROC DD statment
+was not supplied in the started task procedure.
+:p.:hp0.System Action::ehp0
+The CMD Online Program terminates.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD038E
+:dd.MEMBER nnnn NOT FOUND IN SYSPROC, EXECUTION TERMINATED
+:p.:hp0.Explanation::ehp0
+The value of nnnn represents the name of a required driver CLIST, which
+cannot be found during CMD startup processing.
+:p.:hp0.System Action::ehp0
+The CMD Online Program terminates.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD039E
+:dd.IDENTIFY OF CMDGCPPL FAILED, EXECUTION TERMINATED
+:p.:hp0.Explanation::ehp0
+Identify SVC failed for CMDGCPPL. This program is required to obtain
+the addresses of some TSO control blocks.
+:p.:hp0.System Action::ehp0
+The CMD Online Program terminates.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD040E
+:dd.CMDGCPPL FAILED, EXECUTION TERMINATED
+:p.:hp0.Explanation::ehp0
+CMDGCPPL execution was unsuccessful.
+:p.:hp0.System Action::ehp0
+The CMD Online Program terminates.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD049I
+:dd.SUBSYSTEM INITIALIZATION NOT REQUESTED
+:p.:hp0.Explanation::ehp0
+The initialization of the CMD subsystem was not requested. The
+initialization exit CMDIX has set the field $IXPSSNM to blanks.
+:p.:hp0.System Action::ehp0
+The CMD subsystem required for the MVS Command Support Facility is not
+initialized. Command response to MVS commands are not available to
+display on the IMS/VS terminal.  The CMD Online Program continues
+without the CMD subsystem component.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD050E
+:dd.UCM LOOKUP FOR SUBSYSTEM CONSOLE FAILED
+:p.:hp0.Explanation::ehp0
+During the initialization of the CMD subsystem component, an internal
+error was detected, while locating the UCM for the subsystem allocatable
+console.
+:p.:hp0.System Action::ehp0
+The CMD Online Program continues without the CMD subsystem component.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD051A
+:dd.SUBSYSTEM ssnm ACTIVE, SHOULD REUSE(Y,N) OR SHARE(S) ??
+:p.:hp0.Explanation::ehp0
+During initialization of the CMD subsystem component, a SSCT with the
+subsystem identifier ssnm is found for an active subsystem.
+:p.:hp0.System Action::ehp0
+The CMD Online Program waits for a valid operator reply.
+:p.:hp0.Operator Response::ehp0
+Enter
+:dl tsize=3 compact.
+:dt.Y
+:dd.to reuse the active subsystem.
+:note.Specify Y only, if a previous CMD Online Program resource
+cleanup has failed without terminating the CMD subsystem component.
+:dt.N
+:dd.to abort the initialization of the CMD subsystem component.
+:dt.S
+:dd.to share the active subsystem.
+:edl.
+
+:dt.CMD052I
+:dd.SHARING ACTIVE SUBSYSTEM
+:p.:hp0.Explanation::ehp0
+The operator requested, that the CMD Online Program should share an
+active CMD subsystem component.
+:p.:hp0.System Action::ehp0
+Initialization continues.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD053I
+:dd.REUSING ACTIVE SSCT FOR SUBSYSTEM INITIALIZATION
+:p.:hp0.Explanation::ehp0
+The operator requested, that the CMD Online Program should reuse an
+active CMD subsystem component.
+:p.:hp0.System Action::ehp0
+Initialization continues.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD054I
+:dd.DYNAMIC SSCT BUILT
+:p.:hp0.Explanation::ehp0
+CMD subsystem initialization was requested, but no subsystem definition
+was found for the CMD subsystem. The CMD Online Program built a SSCT for
+the CMD subsystem.  Provide an entry in the subsystem name table to
+prevent the dynamic SSCT to be built.
+:p.:hp0.System Action::ehp0
+Initialization continues.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD055I
+:dd.OBTAIN AUTHORITY OF CONSOLE FAILED
+:p.:hp0.Explanation::ehp0
+The subsystem console service routine was invoked, and the console
+authority for the subsystem console was not returned.
+:p.:hp0.System Action::ehp0
+Initialization continues.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD056I
+:dd.BROADCAST WTOS TO SUBSYSTEMS FAILED
+:p.:hp0.Explanation::ehp0
+The number of subsystems requesting broadcast messages could not be
+increased during dynamic definition of the CMD subsytem component.
+Provide an entry in the subsystem name table to prevent the dynamic SSCT
+to be built.
+:p.:hp0.System Action::ehp0
+Initialization continues.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD057I
+:dd.ALLOCATION OF SUBSYSTEM CONSOLE FAILED
+:p.:hp0.Explanation::ehp0
+The subsystem console service routine was invoked, but the allocation
+of the subsystem console failed.
+:p.:hp0.System Action::ehp0
+Initialization continues without the CMD subsystem component.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD058I
+:dd.NO AVAILABLE SUBSYSTEM CONSOLE FOUND
+:p.:hp0.Explanation::ehp0
+The subsystem console service routine was invoked, but there is no
+available subsystem console.
+:p.:hp0.System Action::ehp0
+Initialization continues without the CMD subsystem component.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD059I
+:dd.CMD SUBSYSTEM INITIALIZATION FAILED
+:p.:hp0.Explanation::ehp0
+An error during the CMD subsystem initialization has occured.
+:p.:hp0.System Action::ehp0
+Initialization continues without the CMD subsystem component.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD060I
+:dd.CMD SUBSYSTEM DISCONNECTED
+:p.:hp0.Explanation::ehp0
+The CMD subsystem component was disconnected during normal termination
+processing of the CMD Online Program.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD061I
+:dd.SUBSYSTEM CONSOLE RELEASED
+:p.:hp0.Explanation::ehp0
+The subsystem console service routine was invoked to release the
+subsystem console.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD062I
+:dd.SUBSYSTEM CONSOLE ALLOCATED, ID=conid
+:p.:hp0.Explanation::ehp0
+The subsystem console service routine was invoked to allocate a
+subsystem console. The field conid is the identifier of the subsytem
+console aquired for the CMD subsystem component.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD063I
+:dd.LOAD FAILED FOR SUBSYSTEM MODULE nnnnnnnn
+:p.:hp0.Explanation::ehp0
+The CMD Subsystem Support Module nnnnnnnn could not be found during
+initialization of the CMD subsystem component.
+:p.:hp0.System Action::ehp0
+Initialization continues without the CMD subsystem component.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD064I
+:dd.CMD SUBSYSTEM ACTIVE, SUBSYSTEM NAME=ssnm
+:p.:hp0.Explanation::ehp0
+The CMD subsystem component was successfully initialized and is now
+available for the CMD MVS Command Support Facility.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD065I
+:dd.BAD RETURN CODE FROM IEAVG100, RC=rc
+:p.:hp0.Explanation::ehp0
+The Subsystem console service routine was invoked and returned an
+unexpected return code.
+:p.:hp0.System Action::ehp0
+Initialization continues without the CMD subsystem component.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD066I
+:dd.RELEASE OF SUBSYSTEM CONSOLE FAILED, RC=rc
+:p.:hp0.Explanation::ehp0
+During initialization or termination processing of the CMD subsystem
+component the subsystem console service routine was invokde to release
+the CMD subsystem console, but the request failed.
+:p.:hp0.System Action::ehp0
+Termination or initialization continues without the CMD subsystem
+component.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD067I
+:dd.SUBSYSTEM RESOURCE CLEANUP COMPLETED
+:p.:hp0.Explanation::ehp0
+The CMD subsystem component is now inactive. The message is issued from
+the CMD Online Program after normal shutdown processing has completed.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD068I
+:dd.CMD SUBSYSTEM DISCONNECTED BY ERROR RECOVERY ROUTINE
+:p.:hp0.Explanation::ehp0
+The CMD subsystem component was disconnected during abnormal termination
+of the CMD Online Program.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD069I
+:dd.CMD SUBSYSTEM CONSOLE RELEASED BY ERROR RECOVERY ROUTINE
+:p.:hp0.Explanation::ehp0
+The subsystem console service routine was invoked by the error recovery
+routine to release the subsystem console.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD070I
+:dd.RESOURCE CLEANUP COMPLETED BY ERROR RECOVERY ROUTINE
+:p.:hp0.Explanation::ehp0
+The recovery routine received control during abnormal termination
+of the CMD Online Program. This message is issued after all termination
+function has completed normaly.
+:p.:hp0.System Action::ehp0
+:p.:hp0.Operator Response::ehp0
+
+:dt.CMD071E
+:dd.CMDESTAE SYMPTOM DUMP OUTPUT
+:p.:hp0.Explanation::ehp0
+The error recovery routine received control during abnormal termination
+of the CMD Online Program. The message shows the current PSW and
+general register contents.
+:p.:hp0.System Action::ehp0
+The CMD Online Program terminates abnormaly.
+:p.:hp0.Operator Response::ehp0
+Notify the system porgrammer.
+
+:dt.CMD072A
+:dd.IMS/VS WTOR DFS996I MISSING
+:p.:hp0.Explanation::ehp0
+The CMD Time Initiated Command Facility was customized to use OS REPLY
+commands in response to the IMS/VS WTOR, but message DFS996I was not
+outstanding.
+:p.:hp0.System Action::ehp0
+The time initiated command is not executed.
+:p.:hp0.Operator Response::ehp0
+Verify the reason for this situation. If necessary, reenter the ignored
+time initiated command, after the problem is resolved.
+
+:dt.CMD073A
+:dd.IMS/VS HAS NO OUTSTANDING WTOR
+:p.:hp0.Explanation::ehp0
+The CMD Time Initiated Command Facility was customized to use OS REPLY
+commands in response to the IMS/VS WTOR, but no IMS/VS WTOR could be
+found.
+:p.:hp0.System Action::ehp0
+The time initiated command is not executed.
+:p.:hp0.Operator Response::ehp0
+Verify the reason for this situation. If necessary, reenter the ignored
+time initiated command, after the problem is resolved.
+
+:dt.CMD074
+:dd.$TCQE REMOVED FROM REQUEST QUEUE, ID=name
+.br
+STIMER SET, ID=name
+.br
+DEQUEUE $TCQE FROM TIMER QUEUE: previous  current  next
+.br
+ENQUEUE $TCQE ON TIMER QUEUE: previous  current  next
+:p.:hp0.Explanation::ehp0
+The *TCMD trace was activated.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD099I
+:dd.SHUTDOWN COMPLETED
+:p.:hp0.Explanation::ehp0
+The shutdown processing scheduled by the CMD Online Program has been
+completed.
+:p.:hp0.System Action::ehp0
+The CMD Online Program terminates.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD100I
+:dd.IMS/VS IS TERMINATING
+:p.:hp0.Explanation::ehp0
+The CMD Modify Program issued a SYNC DL/1 call and received a
+status code of XD.
+:p.:hp0.System Action::ehp0
+The CMD Modify Program terminates.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD101I
+:dd.STOP COMMAND RECEIVED, CMD MODIFY TASK IS TERMINATING
+:p.:hp0.Explanation::ehp0
+The system operator entered a STOP command for the CMD Modify Program.
+:p.:hp0.System Action::ehp0
+The CMD Modify Program terminates.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD102I
+:dd.START CIB NOT FREED
+:p.:hp0.Explanation::ehp0
+The CMD Modify Program detected an internal error during CIB chain
+processing.
+:p.:hp0.System Action::ehp0
+Processing continues.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD103I
+:dd.CMD MODIFY TASK IS WAITING FOR REQUESTS
+:p.:hp0.Explanation::ehp0
+The CMD Modify Program is initialized and ready for processing of
+OS MODIFY and STOP commands.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD201I
+:dd.NO SUCH COMMAND
+:p.:hp0.Explanation::ehp0
+The command entered was not a valid IMS/VS command.
+:p.:hp0.System Action::ehp0
+The command was ignored.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD202I
+:dd.COMMAND NOT ALLOWED FOR AOI
+:p.:hp0.Explanation::ehp0
+The command entered was not an IMS/VS command available for automated
+operator programs.
+:p.:hp0.System Action::ehp0
+The command was ignored.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD203I
+:dd.COMMAND SECURITY VIOLATION
+:p.:hp0.Explanation::ehp0
+The command entered was not allowed for the transaction code of the CMD
+Online Program.
+:p.:hp0.System Action::ehp0
+The command was ignored.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer, if you need to issue the command.
+
+:dt.CMD204I
+:dd.COMMAND SYSTEM ERROR
+:p.:hp0.Explanation::ehp0
+The CMD Online Program issued a CMD DL/1 call and received a status
+code indicating, that an IMS/VS system error had occured during
+the processing of the issued command.
+:p.:hp0.System Action::ehp0
+The command was not executed.
+:p.:hp0.Operator Response::ehp0
+Reenter the command. Notify the system programmer, if the error
+condition occurs again.
+
+:dt.CMD205I
+:dd.COMMAND COMPLETED
+:p.:hp0.Explanation::ehp0
+The CMD Online Program issued a CMD DL/1 call but no response messages
+were generated by the IMS/VS system.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD205E
+:dd.INSUFFICIENT SPACE IN WKAP TO BUILD EXCEPTION RESPONSE
+:p.:hp0.Explanation::ehp0
+The CMD Online Program issued a CMD DL/1 call, and the command was
+processed, but resulted in a exeption response that could not be built,
+because of an insufficient amount of WKAP buffer space available.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer to increase the WKAP buffer if necessary.
+
+:dt.CMD206E
+:dd.CANNOT ISSUE COMMAND, IOAREA SIZE IS INSUFFICIENT
+:p.:hp0.Explanation::ehp0
+The CMD Online Program cannot expand an IMS/VS command with generic
+name specification in the resource name list, because the length of the
+command without the resource name list exceeds the length of the generic
+command buffer.
+:p.:hp0.System Action::ehp0
+The command was not executed.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD207E
+:dd.CANNOT ISSUE COMMAND, GROUP gggggggg NOT FOUND
+:p.:hp0.Explanation::ehp0
+The CMD Online Program cannot expand an IMS/VS command with an
+application group name specification in the resource name list,
+because the application group is not defined.
+:p.:hp0.System Action::ehp0
+The command was not executed.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD208I
+:dd.GENERIC NAME LIST EXPANDED TO nnnnn NAME(S)
+:p.:hp0.Explanation::ehp0
+The CMD Online Program has expanded an IMS/VS command with an
+application group name or generic name specification in the resource
+name list, and nnnnn shows the number of recource names in the expanded
+command.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD301I
+:dd.nnnnn TABLE INITIALIZED, TOTAL COUNT:    cccc
+:p.:hp0.Explanation::ehp0
+The *INIT subcommand has completed, and cccc is the total number of
+recource names for the resource type nnnnn available for CMD Generic
+Resource Name Facility.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD302I
+:dd.nnnnn TABLE INITIALIZATION FAILED
+:p.:hp0.Explanation::ehp0
+The *INIT subcommand has completed, but the resource class nnnnn is
+unavailable for the CMD Generic Resource Name Facility.  This may or may
+not an exceptional condition, and depends on the IMS/VS features
+installed.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD401I
+:dd.MASK BYTE FOR aaaaaa CHARACTER(S) IS c
+:p.:hp0.Explanation::ehp0
+This message shows the special characters used for the CMD Generic
+Resource Name Facility.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD501I
+:dd.NO APPLICATION GROUPS DEFINED
+:p.:hp0.Explanation::ehp0
+The *GROUP subcommand could not be list, alter or delete the specified
+group, because no group was currently defined.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD502I
+:dd.APPLICATION GROUP gggggggg NOT FOUND
+:p.:hp0.Explanation::ehp0
+The *GROUP subcommand could not be list, alter or delete the specified
+group, because the group was not defined.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD503I
+:dd.APPLICATION GROUP gggggggg ADDED/ALTERED/DELETED
+:p.:hp0.Explanation::ehp0
+The requested function has been completed.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD504I
+:dd.INFORMATION FOR APPLICATION GROUP gggggggg
+:p.:hp0.Explanation::ehp0
+The application group specification are listed now for the group
+gggggggg.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD506I
+:dd.INVALID GROUP NAME gggggggg
+:p.:hp0.Explanation::ehp0
+The application group name specified has invalid syntax.
+:p.:hp0.System Action::ehp0
+The command was not executed.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD507I
+:dd.NO APPLICATION GROUP LISTED
+.br
+APPLICATION GROUP gggggggg NOT LISTED
+:p.:hp0.Explanation::ehp0
+The list request for group gggggggg did not complete.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+See preceeding messages for the reason and reenter the correct command.
+
+:dt.CMD508I
+:dd.NO APPLICATION GROUP DELETED
+.br
+APPLICATION GROUP gggggggg NOT DELETED
+:p.:hp0.Explanation::ehp0
+The delete request for group gggggggg did not complete.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+See preceeding messages for the reason and reenter the correct command.
+
+:dt.CMD509I
+:dd.APPLICATION GROUP gggggggg NOT ALTERED
+:p.:hp0.Explanation::ehp0
+The alter request for group gggggggg did not complete.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+See preceeding messages for the reason and reenter the correct command.
+
+:dt.CMD510I
+:dd.APPLICATION GROUP gggggggg ALREADY EXISTS
+:p.:hp0.Explanation::ehp0
+A duplicate application group name was defined for a new group.
+:p.:hp0.System Action::ehp0
+The command was not executed.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD601I
+:dd.TIMEOUT LIMIT IS hh&gml.mm&gml.ss&gml.th
+:p.:hp0.Explanation::ehp0
+hh&gml.mm&gml.ss&gml.th shows the timeout limit for the CMD Command
+Timeout Facility.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD602I
+:dd.NEW TIMEOUT LIMIT SET TO hh&gml.mm&gml.ss&gml.th
+:p.:hp0.Explanation::ehp0
+A new timeout limit was set by the *TIMEOUT subcommand.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD801I
+:dd.NO PROFILE DEFINED
+.br
+NO DEFAULT PROFILE DEFINED
+:p.:hp0.Explanation::ehp0
+The command did not complete, because no profile or no default profile
+is available.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD802I
+:dd.PROFILE pppppppp NOT FOUND
+.br
+NO CURRENT PROFILE FOUND
+:p.:hp0.Explanation::ehp0
+The command did not complete, because the profile pppppppp or the
+default profile is not available.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD803I
+:dd.PROFILE pppppppp ADDED/REPLACED/DELETED
+:p.:hp0.Explanation::ehp0
+The requested function has been completed.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD804I
+:dd.PROFILE pppppppp WAS IN USE, CHANGED TO CURRENT DEFAULT PROFILE
+:p.:hp0.Explanation::ehp0
+A delete request for the current profile was in progress, and the
+default profile was used for further authority checking.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD804W
+:dd.PROFILE pppppppp WAS IN USE, NO CURRENT DEFAULT PROFILE AVAILABLE
+:p.:hp0.Explanation::ehp0
+A delete request for the current profile was in progress, but no default
+profile was used for further authority checking.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD806I
+:dd.INVALID PROFILE NAME pppppppp
+:p.:hp0.Explanation::ehp0
+The profile name specified has invalid syntax.
+:p.:hp0.System Action::ehp0
+The command was not executed.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD807I
+:dd.NO PROFILE LISTED
+.br
+PROFILE pppppppp NOT LISTED
+:p.:hp0.Explanation::ehp0
+The list request for profile pppppppp did not complete.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+See preceeding messages for the reason and reenter the correct command.
+
+:dt.CMD808I
+:dd.NO PROFILE DELETED
+.br
+PROFILE pppppppp NOT DELETED
+:p.:hp0.Explanation::ehp0
+The delete request for profile pppppppp did not complete.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+See preceeding messages for the reason and reenter the correct command.
+
+:dt.CMD809I
+:dd.PROFILE pppppppp NOT ADDED
+:p.:hp0.Explanation::ehp0
+The add request for profile pppppppp did not complete.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+See preceeding messages for the reason and reenter the correct command.
+
+:dt.CMD810I
+:dd.PROFILE pppppppp ALREADY EXISTS
+.br
+DEFAULT PROFILE ALREADY EXISTS
+:p.:hp0.Explanation::ehp0
+A duplicate profile name was defined for a new group.
+:p.:hp0.System Action::ehp0
+The command was not executed.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD811I
+:dd.PROFILE pppppppp NOT ALTERED
+.br
+NO PROFILE ALTERED
+:p.:hp0.Explanation::ehp0
+The alter request for profile pppppppp did not complete.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+See preceeding messages for the reason and reenter the correct command.
+
+:dt.CMD812I
+:dd.PROFILE pppppppp NOT FOUND
+.br
+DEFAULT PROFILE NOT FOUND
+.br
+NO CURRENT PROFILE AVAILABLE
+:p.:hp0.Explanation::ehp0
+A list, alter, or delete request failed, because the requested profile
+could not be found.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD900A
+:dd.CMDTT TASK HAS ABENDED, *TCMD UNAVAILABLE
+:p.:hp0.Explanation::ehp0
+The CMDTT subtask is unavailable after an abnormal termination. No more
+time initiated command processing is done.
+:p.:hp0.System Action::ehp0
+The CMD Online Program continues without the Time Initiated Command
+Facility.
+:p.:hp0.Operator Response::ehp0
+Restart the CMD Online Program to make the Time Initiated Command
+Facility available.
+
+:dt.CMD901I
+:dd.NO $TCQE FOUND ON QUEUE
+.br
+NO CURRENT $TCQE
+:p.:hp0.Explanation::ehp0
+The requested function failed, because there is no $TCQE on the
+timer queue.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD902I
+:dd.$TCQE ID=nnnnnnnn NOT FOUND
+:p.:hp0.Explanation::ehp0
+The requested function failed, because the $TCQE identified by the
+name nnnnnnnn could not be found on the timer queue.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD903I
+:dd.$TCQE ID=nnnnnnnn HELD/RESUMED/DELETED
+:p.:hp0.Explanation::ehp0
+The requested function has been completed.
+:p.:hp0.System Action::ehp0
+None.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD904I
+:dd.DUPPLICATE REQUEST ID; $TCQE id=nnnnnnnn
+:p.:hp0.Explanation::ehp0
+A duplicate request id was defined for a new $TCQE.
+:p.:hp0.System Action::ehp0
+The command was ignored.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD905I
+:dd.KEYWORD CURRENT/ALL INVALID WITH SET
+:p.:hp0.Explanation::ehp0
+A request to add a new $TCQE was entered with the CURRENT or ALL
+keyword.
+:p.:hp0.System Action::ehp0
+The command was ignored.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD906I
+:dd.COMMAND INCOMPLETED; ENTER ID(..), CURRENT, OR ALL
+:p.:hp0.Explanation::ehp0
+A *TCMD subcommand was entered without identification of a $TCQE,
+which is to be listed, halted or resumed.
+:p.:hp0.System Action::ehp0
+The command was ignored.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+
+:dt.CMD907I
+:dd.$TCQE ID=nnnnnnnn DELETE IN PROGRESS
+:p.:hp0.Explanation::ehp0
+A delete request for the current active $TCQE was issued.
+:p.:hp0.System Action::ehp0
+The $TCQE was removed from the queue, after some system service
+requests has been completed.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD908I
+:dd.$TCMD IS UNAVAILABLE
+:p.:hp0.Explanation::ehp0
+The requested function is not available.
+:p.:hp0.System Action::ehp0
+APF authorization is required for the Time Initiated Command Facility,
+but APF authority is not available.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD1001I
+:dd./DISPLAY SUBSYS COMMAND SECURITY VIOLATION
+:p.:hp0.Explanation::ehp0
+The ITS/CMD has insufficient command authority to process the *SSR
+command.
+:p.:hp0.System Action::ehp0
+The command was ignored.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD1002I
+:dd.LOAD FAILED FOR DB2 CAF LANGUAGE INTERFACE MODULE nnnnnnnn
+:p.:hp0.Explanation::ehp0
+The DB2 call attach facility language interface module could not
+be loaded.
+:p.:hp0.System Action::ehp0
+The command was ignored.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD1003I
+:dd.DB2 CAF ERROR DETECTED, RETURN CODE=aa REASON CODE=bb
+:p.:hp0.Explanation::ehp0
+An error was reported from the DB2 call attach facility.
+:p.:hp0.System Action::ehp0
+The command was ignored.
+:p.:hp0.Operator Response::ehp0
+Notify the system programmer.
+
+:dt.CMD1010I
+:dd.SUBSYSTEM STOPPED, COMMAND REJECTED
+:p.:hp0.Explanation::ehp0
+The external subsystem identified by the CRC is stopped.
+:p.:hp0.System Action::ehp0
+The command was ignored.
+:p.:hp0.Operator Response::ehp0
+None.
+
+:dt.CMD1018I
+:dd.SPECIFIED COMMAND RECOGNITION CHARACTER NOT FOUND
+:p.:hp0.Explanation::ehp0
+The CRC is not valid for identification of an external subsystem.
+:p.:hp0.System Action::ehp0
+The command was ignored.
+:p.:hp0.Operator Response::ehp0
+Reenter the correct command.
+.*
+:edl.
+
