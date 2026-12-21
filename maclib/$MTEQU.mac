@@ -1,0 +1,22 @@
+         MACRO                                                          00010000
+         $MTEQU                                                         00020000
+MTINSRT1 EQU   MTINSRT                                                  00030000
+MTLEN1   EQU   MTLEN                                                    00040000
+*                                                                       00050000
+MTINSRT2 EQU   MTINSRT+4                                                00060000
+MTLEN2   EQU   MTLEN+4                                                  00070000
+*                                                                       00080000
+MTINSRT3 EQU   MTINSRT+8                                                00090000
+MTLEN3   EQU   MTLEN+8                                                  00100000
+*                                                                       00110000
+MTINSRT4 EQU   MTINSRT+12                                               00120000
+MTLEN4   EQU   MTLEN+12                                                 00130000
+*                                                                       00140000
+MTINSRT5 EQU   MTINSRT+16                                               00150000
+MTLEN5   EQU   MTLEN+16                                                 00160000
+*                                                                       00170000
+MTINSRT6 EQU   MTINSRT+20                                               00180000
+MTLEN6   EQU   MTLEN+20                                                 00190000
+*                                                                       00200000
+         MEND                                                           00210000
+

@@ -1,0 +1,28 @@
+         MACRO
+         $CSA
+$CSA     DSECT
+$CSAID   DS    C'$CSA'                 CONTROL BLOCK IDENTIFIER
+$CSALNG  DS    0F                      LENGTH OF BLOCK
+$CSASP   DS    X                       SUBPOOL ID
+$CSALN   DS    AL3                     LENGTH OF BLOCK
+$CSASSCD DS    A                       A(DYNAMIC SSCT)
+$CSASSCT DS    A                       A(SSCT)
+$CSASSVT DS    A                       A(SSVT)
+$CSASCS  DS    A                       A(SUBSYS CONS SERVICE PARMLIST)
+$CSASCSR DS    A                       RETURN CODE FROM IEAVG700
+$CSA$CVT DS    A
+$CSA$RBB DS    A                       A(RESPONSE BUFFER BLOCK)
+*
+$CSAQNAM DS    CL8'CMDZENQ'
+$CSARNAM DC    CL22'CMD--SUBSYSTEM-CONSOLE'
+$CSARNML DC    AL2(L'$CSARNAM)
+*
+*
+$CSAV    DS    0A                      START OF VARIABLE DATA
+         ORG   *+SSVTSIZE
+         ORG   *+SCSLEN
+         ORG   *+$CVTSIZE
+         ORG   *+$RBBSIZE
+$CSASIZE EQU   *-$CSA
+         MEND
+

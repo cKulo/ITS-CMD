@@ -1,0 +1,31 @@
+         MACRO
+&LABEL   $LOCK &H,&E,&WAIT=$WAIT
+&L       SETC  '$LO&SYSNDX'
+         AIF   (K'&LABEL EQ 0).NLAB
+&LABEL   DS    0H
+.NLAB    AIF   ('&E'(1,1) NE '(').ERX
+         AIF   ('&E' EQ '(1)').H
+         LR    1,&E                    GET ADDRESS OF LOCK ELEMENT
+         AGO   .H
+.ERX     LA    1,&E                    GET ADDRESS OF LOCK ELEMENT
+*
+.H       AIF   ('&H'(1,1) NE '(').HRX
+         AIF   ('&E' EQ '(2)').P
+         LR    2,&H                    GET ADDRESS OF LOCK HEADER
+         AGO   .P
+.HRX     LA    2,&H                    GET ADDRESS OF LOCK HEADER
+*
+.P       XC    0(4,1),0(1)             CLEAR THE ECB
+         LNR   0,1                     GET NEGATIVE A(ELEMENT)
+&L.A     SR    3,3
+         CS    3,0,0(2)                GET LOCK AND SET HEADER
+         BE    &L.U                    BRANCH IF LOCK WAS OBTAINED
+         ST    3,4(,1)                 SAVE A(PREV ELEMENT)
+         CS    3,1,0(2)                AND CHAIN ELEMENT IN LIFO ORDER
+         BNE   &L.A                    REDO IF NOT COMPLETED
+*
+         &WAIT ECB=(1)                 WAIT FOR THE RESOURCE
+*
+&L.U     DS    0H                      LOCK WAS OBTAINED
+         MEND
+

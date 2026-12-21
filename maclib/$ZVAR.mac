@@ -1,0 +1,53 @@
+         MACRO
+&LABEL   $ZVAR
+         GBLB  &$ZVARDS
+         GBLB  &$ZVAR
+         LCLC  &F1,&F2
+         LCLA  &I,&DL
+&F1      SETC  ''
+&F2      SETC  ''
+&DL      SETA  K'&SYSLIST(1)
+         AIF   (&$ZVARDS).DSONLY
+         DC    AL4(0)                  $SNSVEA
+         AIF   (N'&SYSLIST(2) NE 0).SUB2A
+         DC    AL1(0)                  $SNFLG1
+         AGO   .SUB3
+.SUB2A   ANOP
+&I       SETA  1
+.SUB2L   ANOP
+&F1      SETC  '&F1'.'$SN1'.'&SYSLIST(2,&I)'
+         AIF   (N'&SYSLIST(2) EQ &I).SUB2DC
+&F1      SETC  '&F1'.'+'
+&I       SETA  &I+1
+         AGO   .SUB2L
+.SUB2DC  ANOP
+         DC    AL1(&F1)                $SNFLG1
+.SUB3    ANOP
+         AIF   (N'&SYSLIST(3) NE 0).SUB3A
+         DC    AL1(0)                  $SNFLG2
+         AGO   .DC
+.SUB3A   ANOP
+&I       SETA  1
+.SUB3L   ANOP
+&F2      SETC  '&F2'.'$SN2'.'&SYSLIST(3,&I)'
+         AIF   (N'&SYSLIST(3) EQ &I).SUB3DC
+&F2      SETC  '&F2'.'+'
+&I       SETA  &I+1
+         AGO   .SUB3L
+.SUB3DC  ANOP
+         DC    AL1(&F2)                $SNFLG2
+.DC      ANOP
+         DC    AL2(&DL)
+         DC    C'&SYSLIST(1)'          $SNDATA
+.DSONLY  ANOP
+         AIF   (&$ZVARDS AND &$ZVAR).DSONLY1
+&$ZVAR   SETB  1
+ZSNDSECT DSECT
+.DSONLY1 ANOP
+&LABEL   DS    0C
+         ORG   *+($SNDATA-$SNELEM)+&DL
+         AIF   (&$ZVARDS).DSONLY2
+&SYSECT  CSECT
+.DSONLY2 ANOP
+         MEND
+

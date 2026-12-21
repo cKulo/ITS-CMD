@@ -1,0 +1,16 @@
+         MACRO
+&LABEL   $WAIT &ECB=
+&L       SETC  '$WA&SYSNDX'
+         AIF   (K'&LABEL EQ 0).NLAB
+&LABEL   DS    0H
+.NLAB    AIF   ('&ECB'(1,1) NE '(').ERX
+         AIF   ('&ECB' EQ '(1)').TESTECB
+         LR    1,&ECB
+         AGO   .TESTECB
+.ERX     LA    1,&ECB                  GET POST CODE
+.TESTECB TM    0(1),X'80'              ECB IS POSTED ?
+         BO    &L.E                    YES ...
+         WAIT  ECB=(1)
+&L.E     DS    0H
+         MEND
+

@@ -1,0 +1,6 @@
+         MACRO
+&LABEL   $CALL &CSECT
+&LABEL   L     15,$ECTV&CSECT
+         BALR  14,15
+         MEND
+

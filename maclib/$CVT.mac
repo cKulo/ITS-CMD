@@ -1,0 +1,21 @@
+         MACRO
+         $CVT
+$CVT     DSECT
+$CVTID   DS    C'$CVT'                 CONTROL BLOCK IDENTIFIER
+$CVTLNG  DS    0F                      LENGTH OF BLOCK
+$CVTSP   DS    X                       SUBPOOL ID
+$CVTLN   DS    AL3                     LENGTH OF BLOCK
+$CVTSSCT DS    A                       A(SSCT)
+$CVTSSVT DS    A                       A(SSVT)
+$CVTSCS  DS    A                       A(SUBSYS CONS SERVICE PARMLIST)
+$CVT$CSA DS    A
+$CVTFLG1 DS    X
+$CVT1CMD EQU   X'80'                   ROUTE CMD RESPONSE
+$CVT1SIF EQU   X'08'                   SUBSYSTEM INITIALIZATION FAILED
+$CVTAUTH DS    X                       CONSOLE AUTHORITY
+$CVTCNID DS    H                       CONSOLE IDENTIFIER
+$CVTUCM  DS    A                       A(UCM OF SUBSYSTEM CONSOLE)
+$CVT$RBB DS    A                       A(RESPONSE BUFFER BLOCK)
+$CVTSIZE EQU   *-$CVT
+         MEND
+

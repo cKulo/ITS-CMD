@@ -1,0 +1,24 @@
+         MACRO
+&LABEL   $UNLOCK &H,&POST=$POST
+&L       SETC  '$UN&SYSNDX'
+         AIF   (K'&LABEL EQ 0).NLAB
+&LABEL   DS    0H
+.NLAB    AIF   ('&H'(1,1) NE '(').HRX
+         AIF   ('&E' EQ '(2)').P
+         LR    2,&H                    GET ADDRESS OF LOCK HEADER
+         AGO   .P
+.HRX     LA    2,&H                    GET ADDRESS OF LOCK HEADER
+.P       L     1,0(,2)                 GET VALUE OF LOCKWORD
+&L.A     LTR   1,1                     IS NEGATIV ?
+         BM    &L.B                    YES ...
+         L     0,4(,1)                 GET A('LAST IN' LOCK ELEMENT)
+         CS    1,0,0(2)                AND STORE IT IN THE LOCKWORD
+         BNE   &L.A                    REDO IF NOT COMPLETED
+         &POST (1)                     POST 'LAST IN' LOCK ELEMENT
+         B     &L.R                    CONTINUE
+&L.B     SR    0,0
+         CS    1,0,0(2)                CLEAR LOCKWORD, RELEASE LOCK
+         BNE   &L.A                    REDO IF NOT COMPLETED
+&L.R     DS    0H                      LOCK WAS RELEASED
+         MEND
+

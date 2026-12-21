@@ -1,0 +1,11 @@
+         MACRO
+         $PDE
+$PDE     DSECT
+$PDEADDR DS    A                       A(POSITIONAL PARAMETER)
+$PDELEN  DS    H                       L'PARAMETER
+$PDEFLG  DS    X                       FLAG
+$PDEFND  EQU   X'80'                   THE PARAMETER IS PRESENT
+$PDERSVD DS    X                       RESERVED
+$PDENEXT DS    A                       LIST CHAIN
+         MEND
+

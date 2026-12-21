@@ -1,0 +1,28 @@
+         MACRO
+&LABEL   $POST &ECB,&CODE
+&L       SETC  '$PO&SYSNDX'
+         AIF   (K'&LABEL EQ 0).NLAB
+&LABEL   DS    0H
+.NLAB    AIF   ('&ECB'(1,1) NE '(').ECBRX
+         AIF   ('&ECB' EQ '(2)').GETECB
+         LR    2,&ECB                  GET A(ECB)
+         AGO   .GETECB
+.ECBRX   LA    2,&ECB                  GET A(ECB)
+.GETECB  ANOP
+         L     1,0(2)
+         N     1,=X'3FFFFFFF'          TURN OFF WAIT & POST BITS
+         AIF   (K'&CODE EQ 0).NOCODE
+         AIF   ('&CODE'(1,1) NE '(').CODERX
+         AIF   ('&CODE' EQ '(0)').SETPOST
+         LR    0,&CODE                 GET POST CODE
+         AGO   .SETPOST
+.CODERX  LA    0,&CODE                 GET POST CODE
+         AGO   .SETPOST
+.NOCODE  LA    0,0(0,0)                GET POST CODE
+.SETPOST O     0,=X'40000000'          TURN ON POST BIT
+         CS    1,0,0(2)                QUICK POST ECB
+         BZ    &L.P                    IF CS SUCCESSFUL, DO NOT POST
+         POST  (2),&CODE                 EXECUTE POST
+&L.P     DS    0H
+         MEND
+

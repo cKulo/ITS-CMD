@@ -1,0 +1,44 @@
+         MACRO
+&LABEL   $DA   &DSECT=YES
+         PUSH  PRINT
+         PRINT ON,GEN
+         AIF   ('&DSECT' EQ 'YES').DSECT
+         AIF   ('&DSECT' EQ 'NO').DC
+         MNOTTE '8,VALID VALUE; DSECT=&DSECT'
+         POP   PRINT
+         MEXIT
+.DSECT   ANOP
+$DA      DSECT
+         AGO   .GOON
+.DC      ANOP
+$DA      DS    0A
+.GOON    ANOP
+*
+         DC    C'$DA '                 EYE CATCHER
+$DAFLAG1 DC    X'00'                   IMS/VS IDENTIFIER
+$DA1INIT EQU   X'80'                   FIRST PATH DONE
+         DS    AL3
+$DAKAIDC DS    H                       ASID OF IMS/VS CTL
+$DAIMSNM DC    CL8' '                  IMS/VS SUBSYSTEM NAME
+$DARACID DC    CL8' '                  IMS/VS RACF IDENTIFIER
+$DADESC  DC    H'0'                    IMS/VS WTO DESCRIPTOR CODES
+$DAROUT  DC    H'0'                    IMS/VS WTO ROUTING CODES
+$DAIMID  DC    CL4' '                  IMS/VS WTO MESSAGE IDENTIFIER
+$DADLIJN DC    CL8' '                  DLISAS JOBNAME
+$DABRCJN DC    CL8' '                  DBRC JOBNAME
+$DARLMNM DC    CL4' '                  IRLM SUBSYSTEM IDENTIFIER
+$DACTLJN DC    CL8' '                  IMS/VS JOBNAME
+$DAPMTRM DC    CL8' '                  IMS/VS PRIMARY MASTER LTERM
+$DASMTRM DC    CL8' '                  IMS/VS SECONARY MASTER LTERM
+$DANJOB  DC    CL8' '                  CMD JOB NAME
+$DANSTEP DC    CL8' '                  CMD STEP NAME
+$DANPGM  DC    CL8' '                  CMD PROGRAM NAME
+$DATRNCD DC    CL8' '                  CMD TRANSACTION CODE
+$DANSUFX DC    C' '                    IMS/VS NUCLEUS SUFFIX
+$DAMFLG1 DC    X'00'                   IMS/VS ONLINE CHANGE FLAGS
+$DAOCMOD EQU   X'80'                   MODBLKSA IS ACTIVE DDNAME
+$DACKCTL DC    X'00'                   IMS/VS CHECKPOINT FLAGS
+$DACKINP EQU   X'40'                   EQU SCDCKINP
+*
+         MEND
+

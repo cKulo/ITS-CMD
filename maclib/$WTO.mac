@@ -1,0 +1,28 @@
+         MACRO
+&LABEL   $WTO  &MF=,&ROUTCDE=
+&L       SETC  '$WT&SYSNDX'
+         AIF   ('&SYSLIST(1)' EQ '1').OK
+         AIF   ('&SYSLIST(1)' EQ '2').OK
+         AIF   ('&SYSLIST(1)' EQ '3').OK
+         AIF   ('&SYSLIST(1)' EQ '4').OK
+         AIF   (N'&ROUTCDE EQ 1 AND N'&MF EQ 1).BAD
+         AIF   (N'&SYSLIST EQ 1 AND N'&MF EQ 0).BAD
+         AIF   (N'&SYSLIST EQ 2 AND N'&MF NE 0).BAD
+         AGO   .OK
+.BAD     ANOP
+         MNOTE 8,'INVALID OR MISSING PARAMETER'
+         MEXIT
+.OK      ANOP
+&LABEL   DS    0H
+         TM    $TCQFLG1,$TCQ1TL&SYSLIST(1)
+         BNO   &L.N
+         AIF   (N'&MF EQ 0).WTO
+         WTO   MF=&MF
+         AGO   .DONE
+.WTO     ANOP
+         WTO   &SYSLIST(2),ROUTCDE=&ROUTCDE
+.DONE    ANOP
+&L.N     DS    0H
+.*
+         MEND
+

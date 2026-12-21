@@ -1,0 +1,59 @@
+         MACRO
+&LABEL   $CONTROL
+         PUSH  PRINT
+         PRINT GEN
+&L       SETC  '$C&SYSNDX'
+         AIF   (N'&SYSLIST EQ 0).BAD
+         AIF   (N'&SYSLIST(1) NE 1).BAD
+         AIF   ('&SYSLIST(1)' EQ 'SYSPROMPT').OK
+         AIF   ('&SYSLIST(1)' EQ 'SYSSYMLIST').OK
+         AIF   ('&SYSLIST(1)' EQ 'SYSCONLIST').OK
+         AIF   ('&SYSLIST(1)' EQ 'SYSLIST').OK
+         AIF   ('&SYSLIST(1)' EQ 'SYSASIS').OK
+         AIF   ('&SYSLIST(1)' EQ 'SYSMSG').OK
+         AIF   ('&SYSLIST(1)' EQ 'SYSFLUSH').OK
+.BAD     ANOP
+         MNOTE 8,'INVALID OR MISSING POSITIONAL PARAMETER'
+         POP   PRINT
+         MEXIT
+.OK      ANOP
+&LABEL   DS    0H
+         LA    1,=C'&SYSLIST(1)'
+         ST    1,&L.P+4
+         BAL   1,&L.GO
+         DC    A(&L.P+0)               A(ECODE)
+         DC    A(&L.P+4)               A(NAMEPTR)
+         DC    A(&L.P+8)               A(NAMELEN)
+         DC    A(&L.P+12)              A(VALUEPTR)
+         DC    A(&L.P+16)              A(VALUELEN)
+         DC    A(&L.P+20+X'80000000')  A(TOKEN)
+.*
+&L.P     DC    A(TSVNOIMP)             ECODE
+         DC    A(0)                    NAMEPTR
+&LN      SETA  K'&SYSLIST(1)
+         DC    F'&LN'                  NAMELEN
+         DC    A(0)                    VALUEPTR
+         DC    F'0'                    VALUELEN
+         DC    F'0'                    TOKEN
+.*
+         CLC   0(0,14),=CL3'ON'
+&L.GO    L     15,$ECT441
+         BALR  14,15                   CALL IKJCT441
+         LTR   15,15
+         BNZ   &L.E
+         L     14,12(1)                A(VALUEPTR)
+         L     14,0(14)                A(VALUE)
+         L     15,16(1)                A(VALUELEN)
+         L     15,0(15)                VALUELEN
+         CH    15,=H'2'                ON ?
+         BL    &L.E
+         CH    15,=H'3'                OFF ?
+         BH    &L.E
+         BCTR  15,0
+         EX    15,&L.GO-6
+.*       BE    ...                     OF &VAR=ON THEN ...
+&L.E     DS    0H
+         POP   PRINT
+.*
+         MEND
+

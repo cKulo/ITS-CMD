@@ -1,0 +1,74 @@
+         MACRO
+&LABEL   $UPT  &DSECT=YES
+         PUSH  PRINT
+         PRINT ON,GEN
+         AIF   ('&DSECT' EQ 'YES').DSECT
+         AIF   ('&DSECT' EQ 'NO').DC
+         MNOTTE '8,VALID VALUE; DSECT=&DSECT'
+         POP   PRINT
+         MEXIT
+.DSECT   ANOP
+$UPT     DSECT
+         AGO   .GOON
+.DC      ANOP
+$UPT     DS    0D
+.GOON    ANOP
+$UPTID   DC    CL4'$UPT'               CONTROL BLOCK ID
+$UPTLNG  DS    0A                      LENGTH OF $UPT
+$UPTSBP  DC    AL1(0)                  SUBPOOL ID
+$UPTSUBP EQU   0                       SUBPOOL ID
+$UPTLEN  DC    AL3(0)                  LENGTH OF $UPT
+*
+$UPTPREV DC    A(0)                    PREV $UPT IN CHAIN
+$UPTNEXT DC    A(0)                    NEXT $UPT IN CHAIN
+*
+$UPTFLG1 DC    X'20'                   GLOBAL FLAG BYTE 1
+$UPTUSER EQU   X'80'                   $UPTUID IS USER NAME
+$UPTGRP  EQU   X'40'                   $UPTUID IS GROUP NAME
+$UPTDFLT EQU   X'20'                   PROFILE IS DEFAULT PROFILE
+$UPTFID  EQU   X'10'                   DISPLAY FORMAT ID
+$UPTUSE  EQU   X'08'                   PROFILE IS IN USE
+$UPTDCTR EQU   X'04'                   DISPLAY GENERIC NAME LIST COUNT
+*
+$UPTFLG2 DC    X'00'                   GLOBAL FLAG BYTE 2
+$UPTIO   EQU   X'80'                   USE IO PCB FOR RESPONSE
+$UPTALT  EQU   X'40'                   USE ALT PCB FOR RESPONSE
+$UPTEXPR EQU   X'20'                   USE EXPR. ALT PCB FOR RESPONSE
+*
+$UPTFLG3 DC    X'00'                   GLOBAL FLAG BYTE 3
+*
+$UPTUIDL DC    X'08'                   LENGTH OF $UPTUID
+$UPTKEY  DC    CL8'ITSCLIST'           PROFILE NAME PADDED WITH X'FF'
+$UPTUID  DC    CL8'ITSCLIST'           PROFILE NAME
+$UPTOWNR DC    CL8'ITSCLIST'           PROFILE OWNER
+$UPTMOD  DC    CL8'DFSMO2'             DEFAULT MOD NAME
+$UPTCOPY DC    CL8' '                  DEFAULT COPY DESTINATION
+*
+$UPTAUTH DC    X'00'                   SUBSYSTEM CONSOLE AUTHORITY
+$UPTAINF EQU   X'00'                   INFO
+$UPTASYS EQU   X'80'                   SYSTEM
+$UPTAIO  EQU   X'40'                   I/O
+$UPTACON EQU   X'20'                   CONS
+$UPTANON EQU   X'1F'                   NONE
+*
+         DS    XL3
+*
+$UPTIMSC DC    A($UPTIMSL)             IMSCMD AVAILABLE FOR USER
+$UPTCTLC DC    A($UPTCTLL)             CTLCMD AVAILABLE FOR USER
+$UPTTSOC DC    A($UPTTSOL)             TSOCMD AVAILABLE FOR USER
+*
+$UPTLTN  DC    A($UPTLTNL)             PROFILE RESTRICTED TO LTERMS
+*
+$UPTHDRL EQU   *-$UPT                  LENGTH OF $UPT BLK HEADER
+*
+$UPTCMDL DS    0A                      START OF COMMAND LISTS
+*
+$UPTIMSL DC    C'IMS ',AL2(7),C'*'
+$UPTCTLL DC    C'CTL ',AL2(7),C'*'
+$UPTTSOL DC    C'TSO ',AL2(7),C'*'
+*
+$UPTLTNL DC    C'LTN ',AL2(7),C'*'
+*
+         POP   PRINT
+         MEND
+

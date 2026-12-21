@@ -1,0 +1,16 @@
+         MACRO
+         $CTL
+$CTL     DSECT
+$CTLNAME DS    CL8                     NAME OF CONTROL COMMAND
+$CTLFLG1 DS    X                       FLAG BYTE 1
+$CTL1VL  EQU   X'80'                   LAST ENTRY IN TABLE
+$CTL1CIT EQU   X'04'                   CANCEL INTERVAL TIMER
+$CTL1VCA EQU   X'02'                   VERFIY COMMAND AUTHORIZATION
+$CTL1IGN EQU   X'01'                   IGNORE DURING SHUTDOWN STATUS
+         DS    X                       RESERVED
+         DS    X                       RESERVED
+         DS    X                       RESERVED
+$CTLEPA  DS    A                       ENTRY POINT ADDRESS
+$CTLELNG EQU   *-$CTL                  ENTRY LENGTH
+         MEND
+

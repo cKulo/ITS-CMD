@@ -1,0 +1,91 @@
+         MACRO
+&LABEL   $STCK
+.*
+         LCLA  &DOM(12)
+&DOM(1)  SETA  0
+&DOM(2)  SETA  &DOM(1)+31
+&DOM(3)  SETA  &DOM(2)+28
+&DOM(4)  SETA  &DOM(3)+31
+&DOM(5)  SETA  &DOM(4)+30
+&DOM(6)  SETA  &DOM(5)+31
+&DOM(7)  SETA  &DOM(6)+30
+&DOM(8)  SETA  &DOM(7)+31
+&DOM(9)  SETA  &DOM(8)+31
+&DOM(10) SETA  &DOM(9)+30
+&DOM(11) SETA  &DOM(10)+31
+&DOM(12) SETA  &DOM(11)+30
+.*
+&MMC     SETC  '&SYSDATE'(1,2)
+&DDC     SETC  '&SYSDATE'(4,2)
+&YYC     SETC  '&SYSDATE'(7,2)
+.*
+&DD      SETA  &DDC
+&MM      SETA  &MMC
+&YY      SETA  &YYC
+.*
+         LCLA  &P                                                       00090010
+&P       SETA  -1                                                       00130010
+         AIF   (K'&SYSPARM EQ 0).DEFAULT                                00110010
+&P       SETA  &SYSPARM                                                 00170010
+.DEFAULT ANOP                                                           00180010
+.*
+&DAYS    SETA  (&YY/4)*1461+(&YY-((&YY/4)*4))*365+&DOM(&MM)+&DD
+&CRED    SETA  &DAYS
+&EXPD    SETA  &DAYS+&P
+&B1      SETA  &CRED/4096
+&D1      SETA  &CRED-(&CRED/4096)*4096
+&B2      SETA  &EXPD/4096
+&D2      SETA  &EXPD-(&EXPD/4096)*4096
+         PUSH  PRINT
+*        PRINT OFF
+         PRINT ON,GEN
+*
+         LA    1,0
+         BCTR  1,0
+         ST    1,$ECTEXPD              $ECTEXPD=-1
+         OI    $ECTFLG4,$ECT4EXP+$ECT4PRE
+*
+         SLR   0,0
+         C     0,$ECTTODC
+         BE    VREFRESR
+*
+$STCKCRE NOP   &D1.(0,&B1)             4700 XXXX    CREATION DATE
+         LA    1,0
+         ICM   1,B'0011',$STCKCRE+2    GET DAYS SINCE 1.1.1900
+         M     0,=X'00A0EEBB'
+         SLDL  0,25                    GET DAYS IN TIMER UNITS
+         C     0,$ECTTODC
+         BL    $STCKEXP
+         OI    $ECTFLG4,$ECT4PRE       CURRENT DATE IS PRENATAL PERIOD
+         BH    VREFRESR
+*
+$STCKEXP NOP   &D2.(0,&B2)             4700 XXXX    EXPIRATION DATE
+         NI    $ECTFLG4,FF-$ECT4PRE    RESET FLAG
+         LA    1,0
+         ICM   1,B'0011',$STCKEXP+2    GET DAYS SINCE 1.1.1900
+         M     0,=X'00A0EEBB'
+         SLDL  0,25                    GET DAYS IN TIMER UNITS
+         ST    0,$ECTTOD
+         S     0,$ECTTODC              CREATION DATE - CURRENT DATE
+         BNM   $STCKINT                BRANCH IF NOT EXPIRED
+         OI    $ECTFLG4,$ECT4EXP       EXPIRATION DATE REACHED
+         B     VREFRESR
+*
+$STCKINT LR    1,0                     RELOAD INTERVAL (IN TIMERUNITS)
+         SR    0,0
+         D     0,=X'000141DD'          GET REMAINING DAYS
+         ST    1,$ECTEXPD
+         NI    $ECTFLG4,FF-$ECT4EXP    RESET FLAG
+         B     VREF005
+         POP   PRINT
+         MEND
+*
+*
+*
+         USING *,15
+         STCK  $ECTTODC
+         $STCK
+VREFRESR DS    0H
+VREF005  DS    0H
+         $ECT  DSECT=NO
+

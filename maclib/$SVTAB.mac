@@ -1,0 +1,28 @@
+         MACRO
+         $SVTAB
+$SVTAB   DSECT
+$SVTID   DC    CL8'$SVTAB'             EYE CATCHER
+$SVTNXT  DS    A                       ADDRESS OF NEXT SVTAB
+$SVTLNG  DS    A                       LENGTH OF SVTAB
+$SVTABL  EQU   32*1024                 SET LENGTH TO 32K
+$SVTUSE  DS    A                       NUMBER OF BYTES THAT ARE IN USE
+$SVTFRE  DS    A                       NUMBER OF BYTES THAT ARE UNUSED
+$SVTFFRE DS    H                       OFFSET TO 1ST FREESPACE ELEMENT
+$SVTLFRE DS    H                       OFFSET TO LAST FREESPACE ELEMENT
+         DS    A
+$SVTHLNG EQU   *-$SVTAB                LENGTH OF $SVTAB HEADER
+$SVELFST DS    0C                      FIRST SVTAB ELEMENT
+         SPACE
+$SVELEM  DSECT
+$SVELNG  DS    H                       LENGTH OF SVTAB ELEMENT
+$SVLNG   DS    H                       LENGTH OF THE PARAMETER VALUE
+$SVDATA  DS    0C                      VALUE OF THE SYMBOLIC PARAMETER
+         SPACE 2
+         ORG   $SVELEM
+$FRELEM  DS    0H
+$FRNXT   DS    H                       OFFSET TO NEXT $FRELEM OR 'FFFF'
+$FRPRV   DS    H                       OFFSET TO PREV $FRELEM OR 'FFFF'
+$FRELNG5 DS    0C                      X'FF' IF 5 BYTE $FRELEM
+$FRELNG  DS    0H                      LENGTH OF $FRELEM
+         MEND
+

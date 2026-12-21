@@ -1,0 +1,51 @@
+         MACRO                                                          00010000
+&LABEL   $GRP &DSECT=YES                                                00020000
+         PUSH  PRINT                                                    00030000
+         PRINT ON,GEN                                                   00040000
+         AIF   ('&DSECT' EQ 'YES').DSECT                                00050000
+         AIF   ('&DSECT' EQ 'NO').DC                                    00060000
+         MNOTTE '8,VALID VALUE; DSECT=&DSECT'                           00070000
+         POP   PRINT                                                    00080000
+         MEXIT                                                          00090000
+.DSECT   ANOP                                                           00100000
+$GRP     DSECT                                                          00110000
+         AGO   .GOON                                                    00120000
+.DC      ANOP                                                           00130000
+$GRP     DS    0D                                                       00140000
+.GOON    ANOP                                                           00150000
+$GRPID   DC    CL4'$GRP'               EYE CATCHER                      00160000
+$GRPLNG  DS    0A                      LENGTH OF GROUP CONTROL BLOCK    00170000
+$GRPSBP  DC    AL1($GRPSUBP)           SUBPOOL ID                       00180000
+$GRPSUBP EQU   0                       SUBPOOL ID                       00190000
+$GRPLEN  DC    AL3(0)                  LENGTH OF GROUP CONTROL BLOCK    00200000
+$GRPNAML DC    C'0'        GRPNAMEL    L'USER DEFINED GROUP NAME        00210000
+$GRPNAME DC    CL31' '                 NAME OF USER DEFINED GROUP       00220000
+$GRPPREV DC    A(0)                    CHAIN POINTER TO PREV ELEMENT    00230000
+$GRPNEXT DC    A(0)                    CHAIN POINTER TO NEXT ELEMENT    00240000
+$GRPDESC DC    CL255' '                GROUP DESCRIPTION                00250000
+*                                                                       00260000
+$GRPGRPE DS    0A                                                       00270000
+$GRPAREA DC    A(0)                                                     00280000
+$GRPDATA DC    A(0)                                                     00290000
+$GRPDBDA DC    A(0)                                                     00300000
+$GRPLINA DC    A(0)                                                     00310000
+$GRPLNKA DC    A(0)                                                     00320000
+$GRPLTEA DC    A(0)                                                     00330000
+$GRPMSNA DC    A(0)                                                     00340000
+$GRPNODA DC    A(0)                                                     00350000
+$GRPPROA DC    A(0)                                                     00360000
+$GRPPSBA DC    A(0)                                                     00370000
+$GRPRTCA DC    A(0)                                                     00380000
+$GRPTRAA DC    A(0)                                                     00390000
+*                                                                       00400000
+$GRPEADR DS    0A         GRPEADDR     START OF VARIABLE PART           00410000
+*                                                                       00420000
+$GRPHDRL EQU   *-$GRP                  LENGTH OF $GRP CTL BLK HEADER    00430000
+*                                                                       00440000
+$GRPE    DSECT                                                          00450000
+$GRPETYP DC    CL4' '                  GROUP TYPE                       00460000
+$GRPELEN DC    H'0'                    LENGTH OF GROUP NAME LIST        00470000
+$GRPELST DS    0C        GRPELIST      START OF NAME LIST               00480000
+         POP   PRINT                                                    00490000
+         MEND                                                           00500000
+

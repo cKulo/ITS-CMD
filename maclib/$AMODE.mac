@@ -1,0 +1,37 @@
+         MACRO                                                          00010000
+&NAME    $AMODE &MODE=                                                  00020000
+&L       SETC  '$AM.&SYSNDX'                                            00030000
+         AIF   ('&MODE' EQ '31').AMODE31                                00040000
+         AIF   ('&MODE' EQ '24').AMODE24                                00050000
+         AIF   ('&MODE'(1,1) EQ '(').MODER                              00060000
+.*                                                                      00070000
+.MODERX  ANOP                                                           00080000
+&NAME    TM    &MODE,X'80'             TEST AMODE                       00090000
+         BO    &L.31                                                    00100000
+&L.24    $AMODE MODE=24                AMODE=24 REQUESTED               00110000
+         B     &L.S                                                     00120000
+&L.31    $AMODE MODE=31                AMODE=31 REQUESTED               00130000
+&L.S     DS    0H                                                       00140000
+         MEXIT                                                          00150000
+.*                                                                      00160000
+.MODER   ANOP                                                           00170000
+&NAME    LA    1,*+18                                                   00180000
+         XR    1,&MODE                 SET AMODE BIT                    00190000
+         SLL   1,1                                                      00200000
+         SRL   1,1                                                      00210000
+         XR    1,&MODE                                                  00220000
+         BSM   0,1                     BRANCH AND SET MODE              00230000
+         MEXIT                                                          00240000
+.*                                                                      00250000
+.AMODE31 ANOP                                                           00260000
+&NAME    CNOP  2,4                                                      00270001
+         L     1,*+6                                                    00280001
+         BSM   0,1                                                      00290000
+         DC    A(*+X'80000004')        HIGH-ORDER-BIT FOR AMODE 31      00300000
+         MEXIT                                                          00310000
+.*                                                                      00320000
+.AMODE24 ANOP                                                           00330000
+&NAME    LA    1,*+6                                                    00340001
+         BSM   0,1                                                      00350000
+         MEND                                                           00360000
+

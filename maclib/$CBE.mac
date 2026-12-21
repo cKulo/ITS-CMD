@@ -1,0 +1,26 @@
+         MACRO                                                          00010000
+         $CBE                                                           00020000
+$CBE     DSECT                         CONTROL BLOCK ELEMENT            00030000
+*                                                                       00040000
+$CBENEXT DS    A                       A(NEXT $CBE IN CHAIN)            00050000
+$CBELNG  DS    0A                                                       00060000
+$CBESBP  DS    AL1                     SUBPOOL NUMBER                   00070000
+$CBESUBP EQU   0                       SUBPOOL NUMBER                   00080000
+$CBELEN  DS    AL3                                                      00090000
+$CBELNTH EQU   4096                    LENGTH OF $CBE INCLUDING HEADER  00100000
+         DS    H                                                        00110000
+$CBEECNT DS    H                       ELEMENT COUNT IN $CBE            00120000
+$CBEEMAX EQU   408                     MAXIMUM NUMBER OF ENTRIES IN CBE 00130000
+$CBELAST DS    A                       A(LAST NAME IN $CBE)             00140000
+*                                                                       00150000
+$CBE1ST  DS    0A        CBEFIRST      FIRST ENTRY IN $CBE              00160000
+*                                                                       00170000
+*                                                                       00180000
+$CBENTRY DSECT           CBEENTRY                                       00190000
+*                                                                       00200000
+$CBEFLG  DS    X                                                        00210000
+$CBENAML DS    X         CBENAMEL                                       00220000
+$CBENAME DS    CL8                                                      00230000
+$CBEENTL EQU   *-$CBENTRY                                               00240000
+         MEND                                                           00250000
+

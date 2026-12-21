@@ -1,0 +1,23 @@
+         MACRO
+         $RBB
+$RBB     DSECT                         REPLY BUFFER BLOCK
+$RBBID   DS    C'$RBB'                 CONTROL BLOCK IDENTIFIER
+$RBBLNG  DS    0F                      LENGTH OF BLOCK
+$RBBSP   DS    X                       SUBPOOL ID
+$RBBLN   DS    AL3                     LENGTH OF BLOCK
+$RBBXECB DS    A                       A(ECB FOR XM POST)
+$RBBASCB DS    A                       A(ASCB)
+$RBBNBUF DS    H                       NUMBER OF BUFFERS
+         DS    H
+$RBBFBUF DS    A                       A(FREE BUFFER)
+$RBBABUF DS    0A
+         ORG   $RBB+32*1024
+$RBBSIZE EQU   *-$RBB
+*
+$RBBBUF  DSECT
+$RBBBUFL DS    H                       LENGTH OF BUFFER
+$RBBBUFO DS    H
+$RBBBUFD EQU   *                       START OF DATA
+*
+         MEND
+

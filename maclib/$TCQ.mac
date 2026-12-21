@@ -1,0 +1,132 @@
+         MACRO
+         $TCQ
+$TCQH    DSECT                         TIMED COMMAND QUEUE HEADER
+*
+$TCQID   DS    CL4'$TCQ'               BLOCK ID
+$TCQLNG  DS    0A                      LENGTH OF $TCQ
+$TCQSBP  DC    AL1(0)                  SUBPOOL ID
+$TCQSUBP EQU   0                       SUBPOOL ID
+$TCQLEN  DC    AL3(0)                  LENGTH OF $TCQ
+*
+*
+$TCQLOCK DS    A                       $TCQE QUEUE LOCK WORD
+*
+$TCQTRQ  DS    A                       $TCQE QUEUE ORDERED TIMER REQ.
+$TCQCTR  DS    A                       $TCQE OF CURRENT STIMERM REQUEST
+*
+$TCQECBQ DS    F                       ECB, POSTED AT $TCQE QUEUE MANIP
+$TCQECBM DS    F                       ECB, POSTED AT MIDNIGHT
+$TCQECBT DS    F                       ECB, POSTED AT TIMER EXPIRATION
+*
+$TCQCLCK DS    D                       TOD CLOCK
+*
+$TCQDATE DS    F      X'0CYYDDDF'      CURRENT DATE
+$TCQTIME DS    F      X'HHMMSS0F'      TIME IN PACKED DECIMAL
+*
+$TCQHSEC DS    F                       CURRENT TIME IN HSECS AFTER MIDN
+*
+$TCQESON DS    F      X'0CYYDDDF'      DATE OF EASTER SUNDAY
+*
+$TCQCENT DS    C                       CENTURY          (BINARY)
+$TCQYEAR DS    C                       YEAR OF CENTURY  (BINARY)
+$TCQMON  DS    C                       MONTH OF YEAR    (BINARY)
+$TCQDAY  DS    C                       DAY OF MONTH     (BINARY)
+*
+$TCQDAYW DS    C                       DAY OF WEEK (1=MONDAY, ...)
+*
+$TCQFLG1 DS    X
+$TCQ1OSM EQU   X'80'                   USE OS MODIFY FOR TIMER TICK
+$TCQ1OSW EQU   X'40'                   USE OS WTOR FOR TIMER TICK
+$TCQ1HLD EQU   X'20'                   QUEUE IS HELD BY REQUEST
+$TCQ1TL4 EQU   X'08'+$TCQ1TL3          WTO TRACE LEVEL 4
+$TCQ1TL3 EQU   X'04'+$TCQ1TL2          WTO TRACE LEVEL 3
+$TCQ1TL2 EQU   X'02'+$TCQ1TL1          WTO TRACE LEVEL 2
+$TCQ1TL1 EQU   X'01'                   WTO TRACE LEVEL 1
+$TCQ1TL0 EQU   X'FF'-$TCQ1TL4
+*
+$TCQFLGT DS    X
+$TCQLEAP EQU   X'80'                   CURRENT YEAR IS LEAP YEAR
+*
+         DS    X                       RESERVED
+*
+$TCQDAY1 DS    X                       DAY OF WEEK FLAG1
+$TCQDAY2 DS    X                       DAY OF WEEK FLAG2
+*
+$TCQMNTH DS    XL2                     MONTH FLAG
+$TCQDAYM DS    XL4                     DAY OF MONTH FLAG
+*
+$TCQRQID DS    F                       RECENTLY USED REQUEST ID
+*
+         DS    0D
+$TCQL    EQU   *-$TCQH                 LENGTH OF $TCQH
+*
+*
+         SPACE 5
+$TCQE    DSECT                         TIMED COMMAND QUEUE ELEMENT
+$TCEID   DS    CL4'$TCE'               BLOCK ID
+$TCELNG  DS    0A                      LENGTH OF $TCE
+$TCESBP  DC    AL1(0)                  SUBPOOL ID
+$TCESUBP EQU   0                       SUBPOOL ID
+$TCELEN  DC    AL3(0)                  LENGTH OF $TCE
+*
+$TCEFLG1 DS    X
+$TCE1BYP EQU   X'80'                   BYPASS TIME CHECK FOR THIS $TCQE
+$TCE1DEL EQU   X'08'                   CURRENT $TCQE IS TO BE DELETED
+$TCE1HLD EQU   X'04'                   $TCQE IS HELD BY REQUEST
+*
+         DS    X
+         DS    X
+*
+$TCERQIL DS    X                       LENGTH OF REQUEST IDENTIFIER
+$TCERQID DS    CL8                     REQUEST IDENTIFIER
+*
+$TCEDATE DS    F     '0CYYDDDF'        CREATION DATE OF $TCQE
+$TCETIME DS    F                       CREATION TIME IN HSECS AFTER MID
+*
+$TCETRQF DS    A                       TIMER REQUEST QUEUE FORWARD PTR
+$TCETRQB DS    A                       TIMER REQUEST QUEUE BACKWARD PTR
+*
+$TCETID  DS    F                       ID ASSIGNED BY TIMER SERVICE
+*
+$TCEBINT DS    F                       STIMERM BINTVL
+*
+$TCEDAT1 DS    F     '0CYYDDDF'        START DATE
+$TCEDAT2 DS    F     '0CYYDDDF'        END DATE
+*
+$TCETIM1 DS    F                     START TIME IN HSECS AFTER MIDNIGHT
+$TCETIM2 DS    F                       END TIME IN HSECS AFTER MIDNIGHT
+*
+$TCETIM3 DS    F              INTERVAL TIME IN HSECS AFTER MIDNIGHT
+$TCECNT  DS    F                       RUNNING INTERVAL LIMIT COUNT
+*
+$TCEINTV DS    F                       INTERVAL IN HUNDREDTHS OF SECS
+$TCEINTC DS    F                       INTERVAL LIMIT COUNT
+*
+$TCEDAY1 DS    X                       DAY OF WEEK FLAG1
+MONDAY   EQU   B'10000000'
+TUEDAY   EQU   B'01000000'
+WEDDAY   EQU   B'00100000'
+THUDAY   EQU   B'00010000'
+FRIDAY   EQU   B'00001000'
+SATDAY   EQU   B'00000100'
+SUNDAY   EQU   B'00000010'
+WEEKDAY  EQU   MONDAY+TUEDAY+WEDDAY+THUDAY+FRIDAY
+WEEKEND  EQU   SATDAY+SUNDAY
+*
+$TCEDAY2 DS    X                       DAY OF WEEK FLAG2
+HOLIDAY  EQU   B'00000001'
+NHOLIDAY EQU   B'00000010'
+*
+$TCEMNTH DS    XL2                     MONTH FLAG
+$TCEDAYM DS    XL4                     DAY OF MONTH FLAG
+*
+$TCECMDL DS    H                       LENGTH OF COMMAND
+$TCECMD  DS    CL94                    COMMAND STRING
+*
+$TCEDSCL DS    H                       LENGTH OF DESCRIPTION
+$TCEDSC  DS    CL255                   DESCRIPTION
+*
+         DS    0D
+$TCEL    EQU   *-$TCQE                 LENGTH OF $TCQE
+         MEND
+

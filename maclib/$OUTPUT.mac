@@ -1,0 +1,9 @@
+         MACRO
+         $OUTPUT
+$OUTPUT  DSECT
+$OUTLL   DS    H
+$OUTZZ   DS    H
+$OUTMSG  DS    CL132
+$OUTPUTL EQU   *-$OUTPUT
+         MEND
+

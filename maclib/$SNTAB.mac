@@ -1,0 +1,32 @@
+         MACRO
+         $SNTAB
+$SNTAB   DSECT
+$SNTID   DC    CL8'$SNTAB'             EYE CATCHER
+$SNTNXT  DS    A                       ADDRESS OF NEXT SNTAB
+$SNTLNG  DS    A                       LENGTH OF SNTAB
+$SNTABL  EQU   32*1024                 SET LENGTH TO 32K
+$SNTUSE  DS    A                       NUMBER OF BYTES THAT ARE IN USE
+         DS    A
+         DS    A
+         DS    A
+$SNTHLNG EQU   *-$SNTAB                LENGTH OF $SNTAB HEADER
+$SNELFST DS    0C                      FIRST SNTAB ELEMENT
+         SPACE
+$SNELEM  DSECT
+$SNSVEA  DS    A                       ADDRESS OF THE SVTAB ELEMENT
+$SNFLG1  DS    X
+$SN1SYS  EQU   X'80'                   SYSTEM FUNCTION VARIABLE
+$SN1PROF EQU   X'40'                   PROFILE VARIABLE
+$SN1SHR  EQU   X'20'                   SHARED VARIABLE
+$SN1DEL  EQU   X'08'                   LOGICAL DELETE FLAG
+$SNFLG2  DS    X
+$SN2LAST EQU   X'80'                   LAST ELEMENT IN THIS SNTAB
+$SN2LSYS EQU   X'40'                   LAST SYSTEM VAR IN THIS SNTAB
+$SN2AUTH EQU   X'08'                   CANNOT BE SET BY THE USER
+$SN2FLNG EQU   X'04'                   VARIABLE WITH FIXED LENGTH
+$SN2MLNG EQU   X'02'                   VARIABLE WITH MAX LENGTH
+$SN2RF   EQU   X'01'                   REFRESH VALUE ON VCOPY REQUEST
+$SNLNG   DS    H                       L' SYMBOLIC PARAMETER NAME
+$SNDATA  DS    0C                      NAME OF THE SYMBOLIC PARAMETER
+         MEND
+

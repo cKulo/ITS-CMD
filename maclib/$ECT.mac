@@ -1,0 +1,235 @@
+         MACRO
+&LABEL   $ECT  &DSECT=YES
+         PUSH  PRINT
+         PRINT ON,GEN
+         AIF   ('&DSECT' EQ 'YES').DSECT
+         AIF   ('&DSECT' EQ 'NO').DC
+         MNOTTE '8,VALID VALUE; DSECT=&DSECT'
+         POP   PRINT
+         MEXIT
+.DSECT   ANOP
+$ECT     DSECT
+         AGO   .GOON
+.DC      ANOP
+$ECT     DS    0D
+.GOON    ANOP
+$ECT$ECT DC    CL4'$ECT'               CONTROL BLOCK ID
+$ECTPCBL DC    A(0)                    A(IMS PCB LIST)
+$ECTTIME DS    0D                      TIMEOUT LIMIT
+         DC    C'00010000'             TIME INTERVAL HHMMSSTH
+$ECTTODC DC    D'0'
+$ECTTOD  DC    F'0'
+$ECTEXPD DC    F'0'                    EXPIRES IN ... DAYS
+$ECTMICS DC    X'0000003938700000'     TIME INTERVAL IN MICROSECONDS
+$ECTTMID DC    F'0'                    TIMER IDENTIFIER
+$ECTTINT DC    F'0'                    NUMBER OF TIMEOUT INT. OCCURED
+*
+$ECTTPSC DC    C'  '                   STATUS CODE FROM CURRENT GU
+         DC    H'0'                    RESERVED
+*
+$ECTGSCD DS    0A                      WORKAREA FOR GSCD
+$ECTSCD  DC    A(0)                    A(IMS SCD)
+$ECTPST  DC    A(0)                    A(IMS PST)
+*
+$ECTAPF0 DC    A(0)                    A(APF OFF ROUTINE)
+$ECTAPF1 DC    A(0)                    A(APF ON ROUTINE)
+*
+$ECTCVT  DC    A(0)                    A(CVT)
+*
+$ECTGETL DC    A(0)                    A(IKJGETL)
+$ECTPUTL DC    A(0)                    A(IKJPUTL)
+$ECTSTCK DC    A(0)                    A(IKJSTACK)
+$ECTSCAN DC    A(0)                    A(IKJSCAN)
+$ECTPARS DC    A(0)                    A(IKJPARS)
+$ECTEFF2 DC    A(0)                    A(IKJEFF02)
+$ECT441  DC    A(0)                    A(IKJCT441)
+$ECTTSR  DC    A(0)                    A(IKJEFTSR)
+*
+$ECTVDLI DC    V(ASMTDLI)
+$ECTVCS  DC    V(CMDCS)
+$ECTVBP  DC    V(CMDBPAM)
+$ECTVAER DC    V(ITS1AER)
+$ECTVDAT DC    V(CMDSDAT)
+$ECTVDEQ DC    V(CMDTTDEQ)
+$ECTVENQ DC    V(CMDTTENQ)
+$ECTVVPL DC    V(CMDVPOOL)
+$ECTVGVT DC    V(CMDVPGVT)
+$ECTVGNT DC    V(CMDVPGNT)
+$ECTVASV DC    V(CMDVPASV)
+$ECTVASD DC    V(CMDVPASD)
+$ECTVASN DC    V(CMDVPASN)
+$ECTVGSN DC    V(CMDVPGSN)
+$ECTVDVE DC    V(CMDVPDVE)
+*
+$ECTMTPL DC    A(0)                    A(PARAMETER LIST FOR IKJEFF02)
+*
+$ECTIXPL DC    A(0)                    A(INITIALIZATION EXIT PARMLIST)
+*
+$ECTFLG1 DC    X'00'                   GLOBAL FLAG BYTE 1
+$ECTVPG  EQU   X'80'                   INTERNAL CALL TO VPUT OR VGET
+$ECTQC   EQU   X'40'                   STATUS QC ON LAST MSG GU
+$ECTAPF  EQU   X'20'                   APF ROUTINES AVAILABLE
+$ECTCT1  EQU   X'10'                   FIRST PASS OF CMDVPOOL COMPLETED
+$ECTAOI  EQU   X'08'                   INPUT MESSAGE FROM AOI
+$ECTLOG  EQU   X'04'                   LOG ALL MESSAGES FROM AOI
+$ECTIME  EQU   X'02'                   TIMEOUT OCCURED
+$ECTEST  EQU   X'01'                   TASK IS ESTAE PROTECTED
+*
+$ECTFLG2 DC    X'00'
+$ECT2TAE EQU   X'80'                   TASK ABNORMAL EXIT ENTERED
+$ECT2SDW EQU   X'40'                   SDWA AVAILABLE
+$ECT2A24 EQU   X'20'                   SET AMODE=24 BEFORE RETURN
+$ECT2TTA EQU   X'10'                   CMDTT ABEND OCCURED
+*
+$ECTFLG3 DC    X'00'                   SUBSYSTEM FLAGS
+$ECT3SSI EQU   X'80'                   SUBSYSTEM INTERFACE IS ACTIVE
+$ECT3SIF EQU   X'40'                   SUBSYSTEM INITIALISATION FAILED
+$ECT3SSM EQU   X'20'                   SUBSYSTEM MODULE LOAD FAILED
+$ECT3SSC EQU   X'10'                   SUBSYS CONSOLE AQUIRED
+$ECT3DYN EQU   X'08'                   USING DYNAMIC SSCT
+$ECT3STS EQU   X'04'                   CMDOS STIMERM ACTIVE
+$ECT3ENQ EQU   X'02'                   CMDSSI ENQUEUED TO THIS CMD
+$ECT3SSS EQU   X'01'                   SHARE CMD SUBSYSTEM
+*
+$ECTFLG4 DC    X'00'                   PRODUCT EXPIRATION FLAGS
+$ECT4EXP EQU   X'80'                   EXPIRED
+$ECT4PRE EQU   X'40'                   CURRENT DATE IS PRENATAL PERIOD
+$ECT4VER EQU   X'20'                   VERIFIED SYSTEM
+$ECT4MSG EQU   X'10'                   MESSAGE SENT
+*
+$ECTSSID DC    CL4'CMD'                CMD SUBSYSTEM IDENTIFIER
+$ECTSS09 DC    CL8'CMDSSM09'           CMD SUBSYSTEM FUNCTION MODULE
+*
+$ECTTRMP DC    F'0'                    NUMBER OF TERMINAL INPUT MSG
+$ECTAOIP DC    F'0'                    NUMBER OF MSG ROUTED BY AOI
+$ECTAOII DC    F'0'                    NUMBER OF AOI MSG NOT PROCESSED
+$ECTSKIP DC    F'0'                    NUMBER OF INPUT MSG IGNORED
+*
+$ECTMA   DC    C''                    MASK FOR ALPHA CHARACTER
+$ECTMN   DC    C'#'                    MASK FOR NUMERIC CHARACTER
+$ECTMAN  DC    C'%'                    MASK FOR ALPHANUM CHARACTER
+$ECTMANY DC    C'*'                    MASK FOR ANY CHARACTER
+*
+$ECTCOPY DC    CL8' '                  TEMPORARY COPY DESTINATION
+*
+$ECTCON1 DC    X'00'                   *CONTROL FLAG BYTE 1
+$ECTCOP  EQU   X'C0'                   TEMPORARY COPY DEST IS ACTIVE
+$ECTNCOP EQU   X'80'                   TEMPORARY COPY DEST IS INACTIVE
+$ECTCTR  EQU   X'0C'                   DISPLAY GENERIC COUNTER
+$ECTNCTR EQU   X'08'                   DO NOT DISPLAY GENERIC COUNTER
+$ECTFID  EQU   X'03'                   DISPLAY IMS FORMAT IDENTIFIERS
+$ECTNFID EQU   X'02'                   DO NOT DISPLAY IMS FORMAT ID
+*
+$ECTCON2 DC    X'00'                   *CONTROL FLAG BYTE 2
+$ECTCON3 DC    X'00'                   *CONTROL FLAG BYTE 3
+*
+$ECT1OPT DC    X'70A08080'             OPTION FIELD FOR ITS1AER
+*
+$ECTZACT DC    C'%'                    ZACTION IF CMD(*)
+$ECTMSG  DC    CL8' '                  MSG ID IF ROUTED FROM AOI
+*
+$ECTPCMD DC    CL8' '                  PRIMARY COMMAND NAME
+$ECTSCMD DC    CL8' '                  SUBCOMMAND NAME
+*
+$ECT$CSA DC    A(0)                    A($CSA)
+$ECT$DA  DC    A(0)                    A($DA)
+*
+$ECTSNTA DC    A(0)                    A(FIRST SNTAB)
+$ECTZVAR DC    A(0)                    BASE ADDRESS FOR ZSNDSECT
+$ECTSVTA DC    A(0)                    A(FIRST SVTAB)
+*
+$ECT$TCQ DC    A(0)                    A(TIMED COMMAND QUEUE HEADER)
+$ECTTCQC DC    A(0)                    ECB, POSTED FOR CMDTT CLEANUP
+*
+$ECTGRPA DC    A(0)                    A(FIRST GROUP)
+$ECTGRPS DC    H'0'                    NUMBER OF DEFINED GROUPS
+         DC    H'0'                    RESERVED
+*
+$ECT$UPT DC    A(0)                    A(FIRST $UPT)
+$ECTUUPT DC    H'0'                    NUMBER OF DEFINED USER PROFILES
+$ECTGUPT DC    H'0'                    NUMBER OF DEFINED GROUP PROFILES
+$ECTCUPT DC    A(0)                    A(CURRENT $UPT)
+$ECTDUPT DC    A(0)                    A(DEFAULT $UPT)
+$ECTIUPT DC    A(0)                    A(ITSCLIST $UPT)
+*
+$ECTCPPL DS    0A
+$ECTCBUF DC    A(0)                    A(CBUF)
+$ECTUPT  DC    A(0)                    A(UPT)
+$ECTPSCB DC    A(0)                    A(PSCB)
+$ECTECT  DC    A(0)                    A(ECT)
+*
+$ECTIDLI DC    A(0)                    A(DLI INPUT CMD)
+$ECTODLI DC    A(0)                    A(DLI OUTPUT MSG)
+*
+$ECTCIOA DC    A(0)                    A(IBUF)..GENERIC COMMAND BUFFER
+$ECTCIOL DC    H'4096'                 LENGTH OF IBUF
+         DC    H'0'                    RESERVED
+*
+$ECTCTL  DS    0A                      CONTROL BLOCK FLAGS
+*
+$ECTCTL1 DC    X'00'                   FULL FUNCTION CONTROL BLOCKS
+$ECTDAT  EQU   X'80'                     DATABASE
+$ECTPRO  EQU   X'40'                     PROGRAM
+$ECTTRA  EQU   X'20'                     TRANSACTION
+*
+$ECTCTL2 DC    X'00'                   FAST PATH CONTROL BLOCKS
+$ECTARE  EQU   X'80'                     AREA
+$ECTDBD  EQU   X'40'                     DBD
+$ECTPSB  EQU   X'20'                     PSB
+$ECTRTC  EQU   X'10'                     RTCODE
+*
+$ECTCTL3 DC    X'00'                   DC CONTROL BLOCKS
+$ECTLIN  EQU   X'80'                     LINE
+$ECTLNK  EQU   X'40'                     LINK
+$ECTMSN  EQU   X'20'                     MSNAME
+$ECTLTE  EQU   X'10'                     LTERM
+$ECTNOD  EQU   X'08'                     NODE
+*
+$ECTCTL4 DC    X'00'
+*
+$ECTCBE  DS    0A                      A(FIRST CONTROL BLOCK TABLE)
+*
+$ECTAREA DS    0A                      A(AREA CONTROL BLOCK TABLE)
+         DC    X'FF000000'
+$ECTAREC DC    F'0'
+$ECTDATA DS    0A                      A(DBS CONTROL BLOCK TABLE)
+         DC    X'FF000000'
+$ECTDATC DC    F'0'
+$ECTDBDA DS    0A                      A(DBD CONTROL BLOCK TABLE)
+         DC    X'FF000000'
+$ECTDBDC DC    F'0'
+$ECTLINA DS    0A                      A(LINE CONTROL BLOCK TABLE)
+         DC    X'FF000000'
+$ECTLINC DC    F'0'
+$ECTLNKA DS    0A                      A(LINK CONTROL BLOCK TABLE)
+         DC    X'FF000000'
+$ECTLNKC DC    F'0'
+$ECTLTEA DS    0A                      A(LTERM CONTROL BLOCK TABLE)
+         DC    X'FF000000'
+$ECTLTEC DC    F'0'
+$ECTMSNA DS    0A                      A(MSNAME CONTROL BLOCK TABLE)
+         DC    X'FF000000'
+$ECTMSNC DC    F'0'
+$ECTNODA DS    0A                      A(NODE CONTROL BLOCK TABLE)
+         DC    X'FF000000'
+$ECTNODC DC    F'0'
+$ECTPROA DS    0A                      A(PGM CONTROL BLOCK TABLE)
+         DC    X'FF000000'
+$ECTPROC DC    F'0'
+$ECTPSBA DS    0A                      A(PSB CONTROL BLOCK TABLE)
+         DC    X'FF000000'
+$ECTPSBC DC    F'0'
+$ECTRTCA DS    0A                      A(RTCODE CONTROL BLOCK TABLE)
+         DC    X'FF000000'
+$ECTRTCC DC    F'0'
+$ECTTRAA DS    0A                      A(TRAN CONTROL BLOCK TABLE)
+         DC    X'FF000000'
+$ECTTRAC DC    F'0'
+*
+*
+*
+$ECTAPFL DC    F'0'                    APF LOCK WORD
+*
+         POP   PRINT
+         MEND
+

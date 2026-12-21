@@ -1,0 +1,22 @@
+         MACRO
+         $IXPL &DSECT=YES
+         AIF   ('&DSECT' EQ 'YES').DSECT
+         AIF   ('&DSECT' EQ 'NO').DC
+         MNOTTE '8,VALID VALUE; DSECT=&DSECT'
+         MEXIT
+.DSECT   ANOP
+$IXPL    DSECT               INITIALIZATION EXIT PARAMETER LIST
+         AGO   .GOON
+.DC      ANOP
+$IXPL    DS    0A            INITIALIZATION EXIT PARAMETER LIST
+.GOON    ANOP
+$IXPLID  DC    C'$IXP'                 BLOCK IDENTIFIER
+$IXPSSNM DC    C'CMD '                 CMD SUBSYSTEM NAME
+$IXPFLG1 DC    X'00'                   OPTION FLAG 1
+$IXP1OSW EQU   X'80'                   USE OS REPLY TO WTOR FOR TCMD
+$IXP1OSM EQU   X'40'                   USE OS MODIFY FOR TCMD
+$IXPAPF0 DC    A(0)                    ADDRESS OF APF OFF ROUTINE
+$IXPAPF1 DC    A(0)                    ADDRESS OF APF ON ROUTINE
+$IXPLL   EQU   *-$IXPL
+         MEND
+

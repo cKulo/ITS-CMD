@@ -1,0 +1,9 @@
+         MACRO
+         $CBUF
+$CBUF    DSECT
+$CBUFL   DS    H                       COMMAND BUFFER LENGTH OVER ALL
+$CBUFO   DS    H                       OFFSET TO COMMAND
+$CBUFDAT DS    0C                      START OF COMMAND
+$CBUFLNG EQU   2048                    MAX LENGTH OF $CBUF
+         MEND
+

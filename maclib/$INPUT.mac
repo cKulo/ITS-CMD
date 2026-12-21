@@ -1,0 +1,9 @@
+         MACRO
+         $INPUT
+$INPUT   DSECT
+$INLL    DS    H
+$INZZ    DS    H
+$INCMD   DS    0C
+$INPUTL  EQU   $CBUFLNG
+         MEND
+

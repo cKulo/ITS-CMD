@@ -1,0 +1,27 @@
+         MACRO
+&LABEL   $APF  &SWITCH,&LOCK=
+         AIF   (K'&LABEL EQ 0).NLAB
+&LABEL   DS    0H
+.NLAB    ANOP
+         AIF   ('&SWITCH' EQ 'ON').APFON
+         AIF   ('&SWITCH' EQ 'OFF').APFOFF
+         MNOTE 8,'INVALID SWITCH'
+         MEXIT
+.APFON   ANOP
+         AIF   ('&LOCK' EQ '').APFON1
+         $LOCK $ECTAPFL,&LOCK          OBTAIN APF LOCK
+.APFON1  ANOP
+         L     15,$ECTAPF1             ADDRESS OF APF-ON ROUTINE
+         AGO   .BASR
+.*
+.APFOFF  ANOP
+         AIF   ('&LOCK' EQ '').APFOFF1
+         $UNLOCK $ECTAPFL,&LOCK        RELEASE APF LOCK
+.APFOFF1 ANOP
+         L     15,$ECTAPF0             ADDRESS OF APF-OFF ROUTINE
+.*
+.BASR    ANOP
+         BASR  14,15                   BRANCH TO EXIT
+.*
+         MEND
+

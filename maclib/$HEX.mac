@@ -1,0 +1,69 @@
+         MACRO                                                          00010000
+&NAME    $HEX  &OUT,&IN                                                 00020000
+.*                                                                      00030000
+.* FUNCTION: CONVERTS 1-8BYTES INTO 2-16BYTE HEXADECIMAL FORM           00040000
+.*                                                                      00050000
+.* PARMS:                                                               00060000
+.*        1. POS. PARM: OUTPUT-FIELD (ADDRESS AND LENGTH)               00070000
+.*             MAY BE ANY VALID 1ST OPERAND IN A SS-INSTRUKTION WITH    00080000
+.*             A MAXIMUM LENGTH OF 16                                   00090000
+.*        2. POS. PARM: INPUT-FIELD (ADDRESS AND LENGTH)                00100000
+.*                             - OR -                                   00110000
+.*                      (REGISTER)     ANY VALID REG, IMPLIED LEN=4     00120000
+.*                                                                      00130000
+.* USAGE: THIS MACRO MAY BE USED IN THE SAME WAY AS AN SS-INSTRUKTION   00140000
+.*        WITH TWO LENGTH-FIELDS (EACH OPERAND MAY HAVE A MAXIMUM       00150000
+.*        LENGTH OF 16)                                                 00160000
+.*        IF THE LENGTH OF THE FIRST OPERAND IS NOT EQUAL 2 TIMES THE   00170000
+.*        LENGTH OF THE 2ND OPERAND, THEN TRUNCATION OR PADDING WILL    00180000
+.*        OCCUR AS FOR NUMERICAL DATA.                                  00190000
+.*        THE CONVERSION IS DONE IN REENTRANT MODE.                     00200000
+.*        WHEN USED IN CONJUNCTION WITH "INIT", THEN NO EXTRA           00210000
+.*        GETMAIN IS NEEDED.                                            00220000
+.* REGISTER USAGE: R0  USED BY GETMAIN/FREEMAIN (LENGTH=24)             00230000
+.*                 R1  USED BY GETMAIN/FREEMAIN (AREAADDRESS)           00240000
+.*                 R14 SAVED INPUT REGISTER (2ND POS PARM=(REG) )       00250000
+.*                 R15 USED BY GETMAIN/FREEMAIN (RC=0)                  00260000
+.* EXAMPLES:                                                            00270000
+.*       $HEX  OFELD,IFELD                                              00280000
+.*       $HEX  9(4,R7),IFELD+2(2)                                       00290000
+.*       $HEX  OFELD(8),(R15)                                           00300000
+.*                                                                      00310000
+         GBLC  &GOTNAME                                                 00320000
+         GBLB  &HEX0                                                    00330000
+         LCLC  &IN1                                                     00340000
+         AIF   (&HEX0).SECOND                                           00350000
+&GOTNAME DSECT                                                          00360000
+$$HEX    DS    PL16                                                     00370000
+$$HEXR   DS    F                                                        00380000
+         DS    F                                                        00390000
+&SYSECT  CSECT                                                          00400000
+&HEX0    SETB  1                                                        00410000
+.SECOND  ANOP                                                           00420000
+&IN1     SETC  '&IN'                                                    00430000
+         AIF   ('&NAME' EQ '').NONAME                                   00440000
+&NAME    DS    0H                                                       00450000
+.NONAME  ANOP                                                           00460000
+         AIF   ('&IN'(1,1) NE '(').NOREG1                               00470000
+         LR    14,&IN                                                   00480000
+&IN1     SETC  '$$HEXR'                                                 00490000
+.NOREG1  ANOP                                                           00500000
+         AIF   ('&GOTNAME' NE '').HAV2                                  00510000
+         GETMAIN R,LV=24                                                00520000
+         USING $$HEX,1                 REENTRANT                        00530000
+.HAV2    ANOP                                                           00540000
+         MVI   $$HEX+15,X'0F'                                           00550000
+         AIF   ('&IN'(1,1) NE '(').NOREG2                               00560000
+         ST    14,$$HEXR                                                00570000
+.NOREG2  ANOP                                                           00580000
+         MVO   $$HEX,&IN1                                               00590000
+         UNPK  &OUT,$$HEX              CONVERT IN DISPLAYABLE FORM.     00600000
+         AIF   ('&GOTNAME' NE '').HAV3                                  00610000
+         FREEMAIN R,LV=16,A=(1)                                         00620000
+         DROP  1                                                        00630000
+.HAV3    ANOP                                                           00640000
+         LA    1,=CL16'0123456789ABCDEF'                                00650000
+         S     1,=F'240'                                                00660000
+         TR    &OUT,0(1)                                                00670000
+         MEND                                                           00680000
+
