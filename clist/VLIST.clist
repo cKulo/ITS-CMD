@@ -1,0 +1,17 @@
+PROC 0 PROFILE FUNCTION ALL SHARED DELETED LIMIT(2000) TEST             00010000
+CONTROL LIST MSG                                                        00020000
+IF &TEST=TEST THEN CONTROL CONLIST SYMLIST                              00030000
+SET ZVARIABLES=&LIMIT                                                   00040000
+*VLIST &PROFILE &FUNCTION &ALL &SHARED &DELETED                         00050000
+SELECT (&LASTCC)                                                        00060000
+   WHEN (0 ! 4) DO                                                      00070000
+      DO &S = 1 TO &ZVARIABLES                                          00080000
+         WRITE &SUBSTR(1:5,&STR(&S     )) +                             00090000
+         &SYSNSUB(2,&&ZVARTYPE&S) +                                     00100000
+         &SYSNSUB(2,&&ZVARIABLE&S)=&SYSNSUB(2,'&&ZVALUE&S')             00110000
+         END                                                            00120000
+      WRITE TOTAL NUMBER OF VARIABLES IS: &ZVARIABLES                   00130000
+      END                                                               00140000
+   OTHERWISE                                                            00150000
+   END                                                                  00160000
+

@@ -1,0 +1,6 @@
+PROC 1 NAME SHARED PROFILE                                              00010000
+CONTROL LIST MSG                                                        00020000
+SET &&NAME=&VALUE                                                       00030000
+*VDELETE (&NAME) &SHARED &PROFILE                                       00040000
+WRITE RC=&LASTCC                                                        00050000
+

@@ -1,0 +1,99 @@
+PROC 0 TEST                                                             00010000
+IF &TEST=TEST THEN CONTROL LIST MSG CONLIST SYMLIST NOFLUSH             00020000
+              ELSE CONTROL NOLIST NOMSG NOFLUSH                         00030000
+                                                                        00040000
+SET #T1=&STR(&SUBSTR(1:6-&LENGTH(&Z#TOTAL),&STR(     0))&Z#TOTAL)       00050000
+SET #T2=&STR(&SUBSTR(1:6-&LENGTH(&Z#CMD),&STR(     0))&Z#CMD)           00060000
+SET #T3=&STR(&SUBSTR(1:6-&LENGTH(&Z#AOI),&STR(     0))&Z#AOI)           00070000
+                                                                        00080000
+SET #A1=&STR(&SUBSTR(1:6-&LENGTH(&Z#ON),&STR(     0))&Z#ON)             00090000
+SET #A2=&STR(&SUBSTR(1:6-&LENGTH(&Z#NOLOG),&STR(     0))&Z#NOLOG)       00100000
+SET #A3=&STR(&SUBSTR(1:6-&LENGTH(&Z#LOG),&STR(     0))&Z#LOG)           00110000
+SET #A4=&STR(&SUBSTR(1:6-&LENGTH(&Z#FLOG),&STR(     0))&Z#FLOG)         00120000
+SET #A5=&STR(&SUBSTR(1:6-&LENGTH(&Z#OFF),&STR(     0))&Z#OFF)           00130000
+SET #A6=&STR(&SUBSTR(1:6-&LENGTH(&Z#OTHER),&STR(     0))&Z#OTHER)       00140000
+SET #A7=&STR(&SUBSTR(1:6-&LENGTH(&Z#ERROR),&STR(     0))&Z#ERROR)       00150000
+SET #A8=&STR(&SUBSTR(1:6-&LENGTH(&Z#BAD),&STR(     0))&Z#BAD)           00160000
+SET #A9=&STR(&SUBSTR(1:6-&LENGTH(&Z#BADACT),&STR(     0))&Z#BADACT)     00170000
+                                                                        00180000
+SET #I1=&STR(&SUBSTR(1:6-&LENGTH(&Z#AOIIGNORE),+                        00190000
+                     &STR(     0))&Z#AOIIGNORE)                         00200000
+                                                                        00210000
+SET Z#CE=&STR(&SUBSTR(1:6-&LENGTH(&Z#CE),&STR(     0))&Z#CE)            00220000
+SET Z#CF=&STR(&SUBSTR(1:6-&LENGTH(&Z#CF),&STR(     0))&Z#CF)            00230000
+SET Z#CG=&STR(&SUBSTR(1:6-&LENGTH(&Z#CG),&STR(     0))&Z#CG)            00240000
+SET Z#CI=&STR(&SUBSTR(1:6-&LENGTH(&Z#CI),&STR(     0))&Z#CI)            00250000
+SET Z#CJ=&STR(&SUBSTR(1:6-&LENGTH(&Z#CJ),&STR(     0))&Z#CJ)            00260000
+SET Z#CK=&STR(&SUBSTR(1:6-&LENGTH(&Z#CK),&STR(     0))&Z#CK)            00270000
+SET Z#CL=&STR(&SUBSTR(1:6-&LENGTH(&Z#CL),&STR(     0))&Z#CL)            00280000
+                                                                        00290000
+SET Z#TO=&STR(&SUBSTR(1:6-&LENGTH(&Z#TIMEOUT),&STR(     0))&Z#TIMEOUT)  00300000
+                                                                        00310000
+CONTROL ASIS                                                            00320000
+WRITE Input messages processed:                System:           &ZCTL  00330000
+WRITE     Total:                     &#T1    Used Profile:     &ZPROF   00340000
+WRITE     Terminal input:            &#T2    Program name:     &ZPGM    00350000
+WRITE     Message from AOI:          &#T3    Transaction code: &ZTRX    00360000
+WRITE                                                                   00370000
+WRITE Input messages routed by AOI:            Status code statistic:   00380000
+WRITE     Processed and logged:      &#A1      CE:              &Z#CE   00390000
+WRITE     Processed without logging  &#A2      CF:              &Z#CF   00400000
+WRITE     Logged only:               &#A3      CG:              &Z#CG   00410000
+WRITE     Logging forced:            &#A4      CI: (CE+CF)      &Z#CI   00420000
+WRITE     Messages not logged:       &#A5      CJ: (CE+CG)      &Z#CJ   00430000
+WRITE     Routed to other command:   &#A6      CK: (CF+CG)      &Z#CK   00440000
+WRITE     Errors in $$AOI            &#A7      CL: (CE+CF+CG)   &Z#CL   00450000
+WRITE     Bad message id:            &#A8                               00460000
+WRITE     Bad command string:        &#A9      Command timeout: &z#to   00470000
+WRITE                                                                   00480000
+WRITE Processing options:                                               00490000
+WRITE     Process AOI messages: &Z$$AOI           Messages ignored: &#i100500000
+WRITE     Forced logging:       &Z$$LOG                                 00510000
+                                                                        00520000
+                                                                        00530000
+                                                                        00540000
+SET #G0001=&STR(&SUBSTR(1:6-&LENGTH(&Z#AREA),&STR(     0))&Z#AREA)      00550000
+SET #G0002=&STR(&SUBSTR(1:6-&LENGTH(&Z#DBD),&STR(     0))&Z#DBD)        00560000
+SET #G0003=&STR(&SUBSTR(1:6-&LENGTH(&Z#DBS),&STR(     0))&Z#DBS)        00570000
+SET #G0004=&STR(&SUBSTR(1:6-&LENGTH(&Z#LINE),&STR(     0))&Z#LINE)      00580000
+SET #G0005=&STR(&SUBSTR(1:6-&LENGTH(&Z#LINK),&STR(     0))&Z#LINK)      00590000
+SET #G0006=&STR(&SUBSTR(1:6-&LENGTH(&Z#LTERM),&STR(     0))&Z#LTERM)    00600000
+SET #G0007=&STR(&SUBSTR(1:6-&LENGTH(&Z#MSNAME),&STR(     0))&Z#MSNAME)  00610000
+SET #G0008=&STR(&SUBSTR(1:6-&LENGTH(&Z#NODE),&STR(     0))&Z#NODE)      00620000
+SET #G0009=&STR(&SUBSTR(1:6-&LENGTH(&Z#PSB),&STR(     0))&Z#PSB)        00630000
+SET #G0010=&STR(&SUBSTR(1:6-&LENGTH(&Z#PGM),&STR(     0))&Z#PGM)        00640000
+SET #G0011=&STR(&SUBSTR(1:6-&LENGTH(&Z#RTC),&STR(     0))&Z#RTC)        00650000
+SET #G0012=&STR(&SUBSTR(1:6-&LENGTH(&Z#TRAN),&STR(     0))&Z#TRAN)      00660000
+                                                                        00670000
+SET ZVARIABLES=1000                                                     00680000
+*VLIST FUNCTION                                                         00690000
+SET #V1=&STR(&SUBSTR(1:6-&LENGTH(&ZVARIABLES),&STR(     0))&ZVARIABLES) 00700000
+SET ZVARIABLES=1000                                                     00710000
+*VLIST SHARED                                                           00720000
+SET #V2=&STR(&SUBSTR(1:6-&LENGTH(&ZVARIABLES),&STR(     0))&ZVARIABLES) 00730000
+SET ZVARIABLES=1000                                                     00740000
+*VLIST PROFILE                                                          00750000
+SET #V3=&STR(&SUBSTR(1:6-&LENGTH(&ZVARIABLES),&STR(     0))&ZVARIABLES) 00760000
+SET ZVARIABLES=1000                                                     00770000
+*VLIST DELETED                                                          00780000
+SET #V4=&STR(&SUBSTR(1:6-&LENGTH(&ZVARIABLES),&STR(     0))&ZVARIABLES) 00790000
+WRITE                                                                   00800000
+WRITE Generic function statistic:        Variable pool statistic:       00810000
+WRITE    areas:        &#G0001              function variables: &#V1    00820000
+WRITE    dbd:          &#G0002              shared variables:   &#V2    00830000
+WRITE    databases:    &#G0003              profile variables:  &#V3    00840000
+WRITE    lines:        &#G0004              variables deleted:  &#V4    00850000
+WRITE    links:        &#G0005                                          00860000
+WRITE    lterms:       &#G0006                                          00870000
+WRITE    msnames:      &#G0007                                          00880000
+WRITE    nodes:        &#G0008                                          00890000
+WRITE    programs:     &#G0009                                          00900000
+WRITE    psbs:         &#G0010                                          00910000
+WRITE    rtcodes:      &#G0011                                          00920000
+WRITE    transactions: &#G0012                                          00930000
+WRITE                                                                   00940000
+WRITE                                                                   00950000
+WRITE                                                                   00960000
+WRITE                                                                   00970000
+WRITE                                                                   00980000
+

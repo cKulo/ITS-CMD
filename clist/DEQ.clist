@@ -1,0 +1,7 @@
+PROC 1 NODE                                                             00010000
+CMD /STO NODE &NODE                                                     00020000
+CMD /DIS NODE &NODE                                                     00030000
+CMD /DEQ NODE &NODE PURGE                                               00040000
+CMD /STA NODE &NODE                                                     00050000
+CMD /OPN NODE &NODE                                                     00060000
+

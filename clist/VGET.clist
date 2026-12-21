@@ -1,0 +1,8 @@
+PROC 1 NAME                                                             00010000
+CONTROL LIST MSG                                                        00020000
+*VGET &NAME SHARED                                                      00030000
+SET RC=&LASTCC                                                          00040000
+SET VALUE=&&&NAME                                                       00050000
+WRITE &NAME=CL&LENGTH(&STR(&SYSNSUB(2,&VALUE)))'&SYSNSUB(2,&VALUE)'     00060000
+WRITE RC=&RC                                                            00070000
+

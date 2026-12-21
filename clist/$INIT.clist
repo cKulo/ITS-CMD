@@ -1,0 +1,48 @@
+PROC 0                                                                  00010000
+CONTROL LIST    MSG NOFLUSH                                             00020000
+SELECT (&ZJOB)                                                          00030000
+   WHEN (IMSAOI ! IMSAOIT) DO                                           00040000
+      PROF MSGID                                                        00050000
+      %VARIMS                                                           00060000
+      %SETMSG MSGIMS                                                    00070000
+      %GRPIMS                                                           00080000
+      %PROFIMS                                                          00090000
+      %TCMDIMS                                                          00100000
+      EX 'IMSVS.&ZIMSID&ZTRX..PROFILE'                                  00110000
+      CMD *TIMEOUT LIMIT(60)                                            00120000
+      CMD *INIT                                                         00130000
+      END                                                               00140000
+   WHEN (IMSTAOI) DO                                                    00150000
+      PROF MSGID                                                        00160000
+      %VARIMST                                                          00170000
+      %SETMSG MSGIMST                                                   00180000
+      %GRPIMST                                                          00190000
+      %PROFIMST                                                         00200000
+      %TCMDIMST                                                         00210000
+      EX 'IMSVS.&ZIMSID&ZTRX..PROFILE'                                  00220000
+      CMD *TIMEOUT LIMIT(60)                                            00230000
+      CMD *INIT                                                         00240000
+      END                                                               00250000
+   WHEN (IMSTAOIT) DO                                                   00260000
+      PROF MSGID                                                        00270000
+      %VARIMST                                                          00280000
+      %SETMSG MSGIMST                                                   00290000
+      %GRPIMST                                                          00300000
+      %PROFIMST                                                         00310000
+      %TCMDIMST                                                         00320000
+      EX 'IMSVS.&ZIMSID&ZTRX..PROFILE'                                  00330000
+      CMD *TIMEOUT LIMIT(60)                                            00340000
+      CMD *INIT                                                         00350000
+      END                                                               00360000
+   OTHERWISE DO                                                         00370000
+      IF &ZSTEP=$TSOIMST THEN DO                                        00380000
+         CMD *TIMEOUT LIMIT(3600)                                       00390000
+         PROF MSGID                                                     00400000
+   /*    %VARIMST                                                       00410000
+   /*    %SETMSG MSGIMST                                                00420000
+         SET ZMODID=CCCF                                                00430000
+         *VPUT (ZMODID)                                                 00440000
+         END                                                            00450000
+      END                                                               00460000
+   END                                                                  00470000
+

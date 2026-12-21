@@ -1,0 +1,74 @@
+PROC 3 VARIABLE VALUE STATUS TEST                                       00010000
+IF &TEST=TEST THEN CONTROL   LIST   MSG CONLIST SYMLIST                 00020000
+              ELSE CONTROL NOLIST NOMSG                                 00030000
+*VGET (&VARIABLE)                                                       00040000
+SET I=&SYSINDEX(&STR( &VALUE ),&SYSNSUB(3,&&&VARIABLE ))                00050000
+SELECT (&STATUS)                                                        00060000
+   WHEN(ON) DO                                                          00070000
+      IF &STR(&VALUE)=&STR(*) THEN DO                                   00080000
+         WRITE INVALID VALUE NAME FOR FUNCTION                          00090000
+         EXIT CODE(12)                                                  00100000
+         END                                                            00110000
+      IF &I=0 THEN DO                                                   00120000
+         SET &&VARIABLE=&STR(&SYSNSUB(3,&&&VARIABLE) &VALUE )           00130000
+         *VPUT (&VARIABLE) PROFILE                                      00140000
+         WRITE  SET &VARIABLE FOR VALUE &VALUE IS NOW ON                00150000
+         END                                                            00160000
+      ELSE DO                                                           00170000
+         WRITE  SET &VARIABLE FOR VALUE &VALUE ALREADY ACTIVE           00180000
+         WRITE  FUNCTION TERMINATED                                     00190000
+         EXIT CODE(8)                                                   00200000
+         END                                                            00210000
+      END                                                               00220000
+   WHEN(OFF) DO                                                         00230000
+      IF &STR(&VALUE)=&STR(*) THEN DO                                   00240000
+         SET &&VARIABLE=                                                00250000
+         *VPUT (&VARIABLE)                                              00260000
+         WRITE RESET OF &VARIABLE COMPLETED                             00270000
+         EXIT CODE(0)                                                   00280000
+         END                                                            00290000
+      IF &I=0 THEN DO                                                   00300000
+         WRITE  SET &VARIABLE FOR VALUE &VALUE NOT ON                   00310000
+         WRITE  FUNCTION TERMINATED                                     00320000
+         EXIT CODE(8)                                                   00330000
+         END                                                            00340000
+      ELSE DO                                                           00350000
+         IF &I=1 THEN +                                                 00360000
+            SET &&VARIABLE=&STR(&SUBSTR(&LENGTH(&STR(&VALUE))+2:+       00370000
+                            &LENGTH(&STR(&SYSNSUB(3,&&&VARIABLE) )),+   00380000
+                                    &STR(&SYSNSUB(3,&&&VARIABLE) ))     00390000
+         ELSE +                                                         00400000
+            SET &&VARIABLE=&STR(&SUBSTR(1:&I-1,&SYSNSUB(3,&&&VARIABLE))+00410000
+                            &SUBSTR(&I+&LENGTH(&STR(&VALUE))+1:+        00420000
+                            &LENGTH(&STR(&SYSNSUB(3,&&&VARIABLE) )),+   00430000
+                                    &STR(&SYSNSUB(3,&&&VARIABLE) ))     00440000
+         *VPUT (&VARIABLE)                                              00450000
+         WRITE  SET &VARIABLE FOR VALUE &VALUE IS NOW OFF               00460000
+         END                                                            00470000
+      END                                                               00480000
+   WHEN(STATUS ! ? ! DISPLAY) DO                                        00490000
+      SELECT(&STR(&VALUE))                                              00500000
+         WHEN(&STR(*)) DO                                               00510000
+            IF &LENGTH(&SYSNSUB(3,&&&VARIABLE))=0 THEN DO               00520000
+               WRITE NO &VARIABLE IS ACTIVE                             00530000
+               END                                                      00540000
+            ELSE DO                                                     00550000
+               WRITE SET &VARIABLE IS ACTIVE FOR FOLLOWING VALUE(S):    00560000
+               WRITE '&SYSNSUB(3,&&&VARIABLE)'                          00570000
+               END                                                      00580000
+            END                                                         00590000
+         OTHERWISE DO                                                   00600000
+            IF &I=0 THEN SET NOT=&STR(NOT )                             00610000
+                    ELSE SET NOT=                                       00620000
+            WRITE SET &VARIABLE FOR VALUE &VALUE IS &NOT.ACTIVE         00630000
+            END                                                         00640000
+         END                                                            00650000
+      END                                                               00660000
+   OTHERWISE DO                                                         00670000
+      WRITE INVALID SET STATUS    &STATUS                               00680000
+      WRITE SHOULD BE:   ON, OFF, STATUS, DISPLAY, ?                    00690000
+      WRITE  FUNCTION TERMINATED                                        00700000
+      EXIT CODE(8)                                                      00710000
+      END                                                               00720000
+   END                                                                  00730000
+

@@ -1,0 +1,53 @@
+PROC 0 TEST                                                             00010000
+IF &TEST=TEST THEN CONTROL   LIST   MSG NOFLUSH CONLIST SYMLIST         00020000
+              ELSE CONTROL NOLIST NOMSG NOFLUSH                         00030000
+SET SYSDVAL=&SYSNSUB(1,&ZCMD)                                           00040000
+READDVAL Z0 Z1 Z2                                                       00050000
+SELECT (&STR(&Z1))                                                      00060000
+   WHEN (&STR(*CHKPT)) SELECT (&ZIMSID)                                 00070000
+      WHEN (IMS) %SETEXCL                                               00080000
+      OTHERWISE                                                         00090000
+      END                                                               00100000
+   WHEN (WARM ! EMERGENCY) SELECT (&ZIMSID)                             00110000
+      WHEN (IMST) DO                                                    00120000
+         /STA REG $SII TESTMSG TESTMSG1 TESTMSG2 TESTMSG3               00130000
+         /STA LINE ALL                                                  00140000
+         /STA DC                                                        00150000
+         END                                                            00160000
+      WHEN (IMS) DO                                                     00170000
+         /STA REG $MPP OMEGAMON                                         00180000
+         /STA LINE ALL                                                  00190000
+         MVS $SIB0-B5                                                   00200000
+         MVS $PIB6-BK                                                   00210000
+         END                                                            00220000
+      END                                                               00230000
+   WHEN (COLD) SELECT (&ZIMSID)                                         00240000
+      WHEN (IMST) DO                                                    00250000
+         /ASS TRAN *EOL CLASS 2                                         00260000
+         /STA REG $SII TESTMSG TESTMSG1 TESTMSG2 TESTMSG3               00270000
+         /STA LINE ALL                                                  00280000
+         /STO NODE *                                                    00290000
+         /STA NODE X*                                                   00300000
+         /STA NODE VT*                                                  00310000
+         /STA NODE NAS*                                                 00320000
+         /STA NODE MAI*                                                 00330000
+         /STA NODE *EOL                                                 00340000
+         %VTASMT                                                        00350000
+         /STA DC                                                        00360000
+         END                                                            00370000
+      WHEN (IMS) DO                                                     00380000
+         /STA REG $MPP OMEGAMON                                         00390000
+         /STA LINE ALL                                                  00400000
+         MVS $SIB0-B5                                                   00410000
+         MVS $PIB6-BK                                                   00420000
+         %SETEXCL                                                       00430000
+         %VTASMT                                                        00440000
+         END                                                            00450000
+      END                                                               00460000
+   OTHERWISE                                                            00470000
+   END                                                                  00480000
+IF &STR(&Z1) NE &STR(*CHKPT) THEN DO                                    00490000
+   SET IMSSTART=&STR(&Z1 &Z2)                                           00500000
+   *VPUT (IMSSTART) PROFILE                                             00510000
+   END                                                                  00520000
+

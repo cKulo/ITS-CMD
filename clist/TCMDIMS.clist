@@ -1,0 +1,21 @@
+PROC 0 ACTION(SET) LEVEL(0)
+CONTROL LIST MSG ASIS
+
+*TCMD TRACE LEVEL(&LEVEL)
+
+*TCMD &ACTION ID(RECON) TIME(0) INT(30:00) +
+      CMD('%RECON ;   TCQE ID=RECON') +
+      DESC('öberprÅfen der DBRC RECON Datasets auf VerfÅgbarkeit')
+
+*TCMD &ACTION ID(VSAVE) TIME(0) INT(01:00:00) +
+      CMD('%VSAVE ;   TCQE ID=VSAVE')
+
+*TCMD &ACTION ID(STARTBMP) TIME(0) INT(5:00) +
+      CMD('%STARTBMP ;   TCQE ID=STARTBMP') +
+      DESC('Starten von Message driven BMPs')
+
+*TCMD &ACTION ID(BACKUP) TIME(23:30) WEEKDAY +
+      CMD('/RMG DBRC=''USER MEMBER(BACKUP) NOJOB LIST''') +
+      DESC('Backup von DBRC RECON Datasets')
+
+

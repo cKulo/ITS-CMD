@@ -1,0 +1,58 @@
+PROC 0 OWNER() ACTION(DEFINE)
+IF &OWNER= THEN SET OWNER=&ZJOB
+CONTROL NOLIST
+
+*PROFILE operator GROUP &ACTION +
+   COUNT +
+   OWNER(&OWNER) +
+   MFSMOD(ITACMD) +
+   CTL(*) +
+   IMS(*) +
+   TSO(*) +
+   MVS(ALL)
+
+*PROFILE mtoperator    GROUP &ACTION +
+   COUNT +
+   OWNER(&OWNER) +
+   IMS(*) +
+   TSO(*) +
+   CTL(*) +
+   MVS(ALL) +
+   LTERM(MASTER) +
+   MFSMOD(DFSDSPO1)
+
+*PROFILE system programer  GROUP &ACTION +
+   COUNT +
+   OWNER(&OWNER) +
+   IMS(*) +
+   TSO(*) +
+   CTL(*) +
+   MVS(ALL)
+
+*PROFILE remote-user     GROUP &ACTION +
+   OWNER(&OWNER) +
+   NOIMS NOTSO NOCTL MVS(NONE)
+
+*PROFILE WTOR USER &ACTION +                                            00028700
+   OWNER(&OWNER) +                                                      00028800
+   IMS(*)  +                                                            00028900
+   TSO(*) +                                                             00029000
+   CTL(*) +                                                             00029100
+   MVS(ALL) +
+   LTERM(WTOR,MASTER) +                                                 00029200
+   COPY(&ZSECONDARY)                                                    00029300
+
+*PROFILE MASTER USER &ACTION +                                          00028700
+   OWNER(&OWNER) +                                                      00028800
+   IMS(*)  +                                                            00028900
+   TSO(*) +                                                             00029000
+   CTL(*) +                                                             00029100
+   LTERM(MASTER)                                                        00029200
+
+*PROFILE * DEFAULT ALTER +
+   COUNT +
+   OWNER(&OWNER) +
+   IMS(DIS) NOCTL TSO(% H HELP) MVS(NONE) +
+   MFSMOD(ITACMD)
+
+

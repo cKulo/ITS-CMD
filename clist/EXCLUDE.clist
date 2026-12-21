@@ -1,0 +1,25 @@
+PROC 2 TYPE NAME TEST                                                   00010000
+IF &TEST=TEST THEN CONTROL LIST MSG CONLIST SYMLIST NOFLUSH             00020000
+              ELSE CONTROL NOLIST NOMSG NOFLUSH                         00030000
+SELECT(&TYPE)                                                           00040000
+   WHEN(PGM ! TRAN) DO                                                  00050000
+      IF &STR(&NAME)=? THEN DO                                          00060000
+         %SET EXCLUDE&TYPE * ?                                          00070000
+         *VGET (EXCLUDE&TYPE)                                           00080000
+         /DIS &TYPE &SYSNSUB(2,&&EXCLUDE&TYPE)                          00090000
+         EXIT                                                           00100000
+         END                                                            00110000
+      %SET EXCLUDE&TYPE &STR(&NAME) ON &TEST                            00120000
+      SET SETCC=&LASTCC                                                 00130000
+      IF &TEST= THEN CONTROL LIST                                       00140000
+      IF &SETCC=0 THEN DO                                               00150000
+         /STO &TYPE &STR(&NAME)                                         00160000
+         /LOC &TYPE &STR(&NAME)                                         00170000
+         END                                                            00180000
+      /DIS &TYPE &STR(&NAME)                                            00190000
+      END                                                               00200000
+   OTHERWISE DO                                                         00210000
+      WRITE BAD TYPE SPECIFIED: &TYPE;  SHOULD BE PGM OR TRAN           00220000
+      END                                                               00230000
+   END                                                                  00240000
+

@@ -1,0 +1,22 @@
+PROC 1 AG TEST                                                          00010000
+IF &TEST=TEST THEN CONTROL LIST MSG CONLIST SYMLIST NOFLUSH             00020000
+              ELSE CONTROL NOLIST NOMSG                                 00030000
+*CONTROL FID                                                            00040000
+SET SYSOUTTRAP=1000                                                     00050000
+SET TRAP=&SYSOUTTRAP                                                    00060000
+CMD /DIS TRAN &AG                                                       00070000
+SET I=1                                                                 00080000
+SET TC=0                                                                00090000
+SET ML=&SYSOUTLINE                                                      00100000
+DO WHILE &ML GE &I AND &I LE &SYSOUTTRAP                                00110000
+   SET T=&&SYSOUTLINE&I                                                 00120000
+   IF &SUBSTR(1:3,&STR(&T))=T02 THEN +                                  00130000
+   SET TC=&TC+&EVAL(&SUBSTR(19:24,&STR(&T)))                            00140000
+   SET I=&I+1                                                           00150000
+   END                                                                  00160000
+SET SYSOUTTRAP=0                                                        00170000
+WRITE TOTAL TRANSACTION COUNT FOR &AG:    &TC                           00180000
+IF &ML GT &TRAP THEN +                                                  00190000
+WRITE *** DIS OUTPUT TRUNCATED ***        +                             00200000
+&SYSSDATE  &SYSTIME   TOTAL CPU=&SYSCPU SECS                            00210000
+

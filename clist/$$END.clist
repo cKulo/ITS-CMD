@@ -1,0 +1,26 @@
+PROC 0
+CONTROL NOLIST MSG NOFLUSH ASIS
+*VGET (ZTRACE,ZLOGID,ZUSER)
+IF &SYSINDEX(&SYSICMD,&STR(&ZTRACE)) NE 0 THEN DO
+   WRITE *****  START OF CLIST TRACE FOR $$END *****
+   CONTROL LIST MSG CONLIST SYMLIST
+   END
+ELSE CONTROL LIST
+IF &SYSNEST=YES THEN DO
+   WRITE CMD000I  INVALID NEST OF &SYSICMD
+   EXIT CODE(20)
+   END
+WRITE &STR(------------------------------------------------------------+
+---------------------------------------------------------------------)
+WRITE &ZLOGID        SHUTDOWN IN PROGRESS  TOTAL CPU=&SYSCPU SECS
+
+%$END
+
+WRITE
+SE '&ZJOB TERMINATED, SYSTEM=&ZIMSID, CPU=&ZSMFID +
+&SYSDATE  &SYSTIME' U(&ZUSER)
+
+WRITE &ZLOGID        SHUTDOWN COMPLETED    TOTAL CPU=&SYSCPU SECS
+WRITE &STR(------------------------------------------------------------+
+---------------------------------------------------------------------)
+

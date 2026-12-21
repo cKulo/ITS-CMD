@@ -1,0 +1,29 @@
+PROC 0 ACTIVE REG TP BMP /*TEST
+*CONTROL FID                                                            00010906
+/*IF &TEST=TEST THEN CONTROL LIST MSG CONLIST SYMLIST NOFLUSH           00010700
+/*              ELSE CONTROL NOLIST MSG                                 00010806
+WRITE /DIS ACTIVE &REG &TP &BMP
+SET SYSOUTTRAP=50                                                       00062000
+/DIS ACTIVE REG                                                         00064003
+SET I=1                                                                 00080000
+SET ML=&SYSOUTLINE                                                      00090000
+DO WHILE &ML GE &I AND &I LE &SYSOUTTRAP                                00100000
+   SET L1=&&SYSOUTLINE&I                                                00110000
+   SET SYSDVAL=&STR(&L1)                                                00110000
+   READDVAL FID REGID
+   SET L2=&STR(    &STR(&SUBSTR(4:&LENGTH(&STR(&L1)),&STR(&L1))))
+   SELECT(&STR(&FID))
+      WHEN(A00 ! A52 ! A56 ) DO
+         IF &TP=&SUBSTR(21:22,&STR(&L1)) ! +
+            &BMP=&SUBSTR(21:23,&STR(&L1)) ! +
+            &REG^= THEN WRITE &L2
+         END
+      WHEN(X99) WRITE &L2
+      OTHERWISE DO
+         SET L1=&STR(    &STR(&SUBSTR(5:&LENGTH(&STR(&L1)),&STR(&L1))))
+         WRITE &L1
+         END
+      END
+   SET I=&I+1                                                           00117000
+   END                                                                  00140000
+

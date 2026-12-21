@@ -1,0 +1,22 @@
+PROC 0
+CONTROL   LIST MSG NOFLUSH ASIS
+IF &SYSNEST=YES THEN DO
+   WRITE CMD000I  INVALID NEST OF &SYSICMD
+   EXIT CODE(20)
+   END
+SET ZLOGID=&SYSNSUB(0,&SYSDATE &SYSTIME +
+                      &SUBSTR(1:8,&STR(&ZPCBTERM)&STR(        )) +
+                      &SUBSTR(1:8,&STR(&ZPCBUSER)&STR(        )) +
+                      &SUBSTR(1:8,&STR(&ZPROF)&STR(        )) +
+                      &ZPCBSC)
+*VPUT (ZLOGID) SHARED
+WRITE &STR(------------------------------------------------------------+
+---------------------------------------------------------------------)
+WRITE &ZLOGID  INIT IN PROGRESS  TOTAL CPU=&SYSCPU SECS
+%$INIT
+WRITE &ZLOGID  INIT COMPLETED    TOTAL CPU=&SYSCPU SECS
+WRITE
+WRITE &STR(DATE     TIME     TERMINAL USERID   PROFILE  SC  COMMAND)
+WRITE &STR(------------------------------------------------------------+
+---------------------------------------------------------------------)
+

@@ -1,0 +1,7 @@
+PROC 0                                                                  00010000
+CONTROL LIST    MSG NOFLUSH                                             00020000
+%VSAVE                                                                  00030000
+*STATUS                                                                 00040000
+%STATUS                                                                 00050000
+%VLIST                                                                  00060000
+

@@ -1,0 +1,29 @@
+PROC 0 TEST                                                             00010000
+IF &TEST=TEST THEN CONTROL   LIST   MSG NOFLUSH CONLIST SYMLIST         00020000
+              ELSE CONTROL NOLIST NOMSG NOFLUSH                         00030000
+/*--------------------------------------------------------------------- 00040000
+/*                                                                      00050000
+/* DFS3257I ONLINE LOG NOW SWITCHED -  FROM DFSOLP.. TO DFSOLP..        00060000
+/*          Z1     Z2  Z3  Z4       Z5 Z6   Z7       Z8 Z9              00070000
+/*                                                                      00080000
+/*--------------------------------------------------------------------- 00090000
+/*                                                                      00100000
+SET SYSDVAL=&SYSNSUB(1,&ZCMD)                                           00110000
+READDVAL Z0 Z1 Z2 Z3 Z4 Z5 Z6 Z7 Z8 Z9                                  00120000
+IF &Z4=SWITCHED THEN +                                                  00130000
+SELECT (&ZIMSID)                                                        00140000
+   WHEN(IMS) DO                                                         00150000
+      IF &SUBSTR(1:6,&Z9)=DFSOLP THEN SYSCALL SNAPQ                     00160000
+      END                                                               00170000
+   WHEN(IMST) DO                                                        00180000
+      IF &Z9=DFSOLP00 THEN SYSCALL SNAPQ                                00190000
+      END                                                               00200000
+   OTHERWISE                                                            00210000
+   END                                                                  00220000
+                                                                        00230000
+SNAPQ: PROC 0                                                           00240000
+   /CHE SNAPQ                                                           00250000
+   *DISPLAY  AOI3257I  /CHE SNAPQ ISSUED;                               00260000
+   WRITE  AOI3257I  /CHE SNAPQ ISSUED;                                  00270000
+   END                                                                  00280000
+

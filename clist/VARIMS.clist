@@ -1,0 +1,14 @@
+PROC 0                                                                  00010000
+CONTROL LIST MSG NOFLUSH                                                00020000
+/*                                                                      00030000
+/*  THIS CLIST IS USED TO DEFINE AND SET VARIABLES                      00040000
+/*                                                                      00050000
+SET Z$$CMD=ON                                                           00060000
+SET Z$$AOI=ON                                                           00070000
+SET Z$$LOG=OFF                                                          00080000
+SET ZUSER=&STR($SP0208)                                                 00090000
+SET ZAPPL=&ZIMSID&ZTRX                                                  00100000
+SET ZSYSTEM=IMSTEST                                                     00110000
+                                                                        00120000
+*VPUT (Z$$CMD,Z$$AOI,Z$$LOG,ZUSER,ZAPPL,ZSYSTEM) SHARED                 00130000
+

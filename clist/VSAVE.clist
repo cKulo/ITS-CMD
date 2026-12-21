@@ -1,0 +1,49 @@
+PROC 0 TEMPORARY LIMIT(2000) TEST                                       00010000
+IF &ZMODE=TERMINAL AND &ZPCBTERM=WTOR THEN SET ZMODE=AOI                00020000
+IF &TEST=TEST THEN CONTROL LIST MSG CONLIST SYMLIST NOFLUSH             00030000
+              ELSE IF &ZMODE=TERMINAL THEN CONTROL LIST MSG             00040000
+                                      ELSE CONTROL NOLIST MSG           00050000
+IF &SYSDSN('IMSVS.&ZAPPL..PROFILE') NE OK THEN EXIT                     00060000
+NGLOBAL STRING PROFILE ZMODE                                            00070000
+SET ZVARIABLES=&LIMIT                                                   00080000
+*VLIST PROFILE                                                          00090000
+SELECT (&LASTCC)                                                        00100000
+   WHEN (0) DO                                                          00110000
+      ALLOC F(PROFILE) REUSE DA('IMSVS.&ZAPPL..PROFILE') SHR            00120000
+      OPENFILE PROFILE OUTPUT                                           00130000
+      SET PROFILE=&STR(PROC 0 TEST)                                     00140000
+      PUTFILE PROFILE                                                   00150000
+      SET PROFILE=&STR(CONTROL LIST MSG NOFLUSH)                        00160000
+      PUTFILE PROFILE                                                   00170000
+      SET PROFILE=&STR(IF &&TEST=TEST THEN CONTROL CONLIST SYMLIST)     00180000
+      PUTFILE PROFILE                                                   00190000
+      DO &S = 1 TO &ZVARIABLES                                          00200000
+         SET STRING=&STR(SET &SYSNSUB(2,&&ZVARIABLE&S)=+                00210000
+                    &&SYSNSUB(0,&SYSNSUB(2,&&ZVALUE&S)&STR()))          00220000
+         SYSCALL PUT                                                    00230000
+         SET NL=&STR(&NL&SYSNSUB(2,&&ZVARIABLE&S),)                     00240000
+         END                                                            00250000
+      SET STRING=&STR(SET NAMELIST=&&STR(&NL))                          00260000
+      SYSCALL PUT                                                       00270000
+      SET STRING=&STR(*VPUT (&&NAMELIST) PROFILE)                       00280000
+      SYSCALL PUT                                                       00290000
+      CLOSFILE PROFILE                                                  00300000
+      FREE F(PROFILE)                                                   00310000
+      END                                                               00320000
+   WHEN (4) DO                                                          00330000
+      END                                                               00340000
+   OTHERWISE                                                            00350000
+   END                                                                  00360000
+                                                                        00370000
+PUT: PROC 0                                                             00380000
+   DO WHILE(&LENGTH(&NRSTR(&STRING)) GT 70)                             00390000
+      SET PROFILE=&STR(&SUBSTR(1:70,&NRSTR(&STRING))-)                  00400000
+      PUTFILE PROFILE                                                   00410000
+      IF &ZMODE=TERMINAL THEN WRITE &NRSTR(&PROFILE)                    00420000
+      SET STRING=&SUBSTR(71:&LENGTH(&NRSTR(&STRING)),&NRSTR(&STRING))   00430000
+      END                                                               00440000
+   SET PROFILE=&NRSTR(&STRING)                                          00450000
+   PUTFILE PROFILE                                                      00460000
+   IF &ZMODE=TERMINAL THEN WRITE &NRSTR(&PROFILE)                       00470000
+   END                                                                  00480000
+

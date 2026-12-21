@@ -1,0 +1,30 @@
+PROC 0 TEXT() USER() TEST                                               00010000
+IF &TEST=TEST THEN CONTROL  LIST   MSG  NOFLUSH CONLIST SYMLIST         00020000
+              ELSE CONTROL NOLIST NOMSG NOFLUSH                         00030000
+IF &STR(&TEXT) NE THEN SET ZQCMD=&SYSNSUB(1,&TEXT)                      00040000
+*VGET (ZUSER)                                                           00050000
+SET ZUSER=&STR(&ZUSER &USER)                                            00060000
+SELECT (&ZSMFID)                                                        00070000
+   WHEN (SYSA) DO                                                       00080000
+      SE '&ZQCMD   ' U(&ZUSER)                                          00090000
+      END                                                               00100000
+   WHEN (SYSB) DO                                                       00110000
+      SUB * END() JOBCHAR(#)                                          00120000
+//&ZJOB JOB (89N,B217),'&ZJOB-%ECHO',NOTIFY=,MSGCLASS=Z                 00130000
+&STR(/*)JOBPARM S=SYSA                                                  00140000
+//IKJEFT01 EXEC PGM=IKJEFT01                                            00150000
+//SYSTSPRT DD SYSOUT=*                                                  00160000
+//SYSTSIN  DD *                                                         00170000
+SET STRING=&STR(SE '&SYSNSUB(1,&ZQCMD)  ' USER(&ZUSER))                 00180000
+DO WHILE (&LENGTH(&NRSTR(&STRING)) GT 70)                               00190000
+   &STR(&SUBSTR(1:70,&NRSTR(&STRING))+)                                 00200000
+   SET STRING=&SUBSTR(71:&LENGTH(&NRSTR(&STRING)),&NRSTR(&STRING))      00210000
+   END                                                                  00220000
+&NRSTR(&STRING)                                                         00230000
+                                                                      00240000
+      END                                                               00250000
+   WHEN (SYSC) DO                                                       00260000
+      END                                                               00270000
+   OTHERWISE                                                            00280000
+   END                                                                  00290000
+

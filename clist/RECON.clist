@@ -1,0 +1,46 @@
+PROC 0 RECONS(3) TEST JCLOUT(JCLOUT)                                    00010000
+CONTROL NOLIST MSG                                                      00020000
+*VGET (ZTRACE,ZSYSTEM)                                                  00030000
+IF &ZMODE=AOI THEN DO                                                   00040000
+   IF &SYSINDEX(&SYSICMD,&STR(&ZTRACE)) NE 0 THEN SET TEST=TEST         00050000
+   END                                                                  00060000
+IF &TEST=TEST THEN CONTROL LIST MSG CONLIST SYMLIST                     00070000
+SET SYSOUTTRAP=20                                                       00080000
+CMD /RML DBRC='RECON STATUS'                                            00090000
+IF &LASTCC ^= 0 THEN DO                                                 00100000
+   SET MSG=&STR(&SYSOUTLINE1)                                           00110000
+   WRITE &STR(&MSG)                                                     00120000
+   EXIT                                                                 00130000
+   END                                                                  00140000
+SET OUTTRAP=&SYSOUTTRAP                                                 00150000
+SET OUTLINE=&SYSOUTLINE                                                 00160000
+SET SYSOUTTRAP=0                                                        00170000
+DO I = 1 TO &OUTLINE WHILE &I LE &OUTTRAP                               00180000
+   SET SYSDVAL=&&SYSOUTLINE&I                                           00190000
+   SET SYSDVAL=&STR(&SYSDVAL)      /* REMOVE NON-DISPLAYABLE CHARACTERS 00200000
+   READDVAL DDN STATUS DSN                                              00210000
+   IF &STR(&STATUS) = COPY1 ! +                                         00220000
+      &STR(&STATUS) = COPY2 ! +                                         00230000
+      &STR(&STATUS) = SPARE ! +                                         00240000
+      &STR(&STATUS) = DISCARDED THEN SET &&DDN=&SYSDVAL                 00250000
+   END                                                                  00260000
+IF &TEST= THEN CONTROL NOLIST NOMSG                                     00270000
+DO I = 1 TO &RECONS                                                     00280000
+   SET SYSDVAL = &&RECON&I                                              00290000
+   SET SYSDVAL=&STR(&SYSDVAL)     /* REMOVE NON-DISPLAYABLE CHARACTERS  00300000
+   READDVAL DDN STATUS DSN                                              00310000
+   IF &STR(&STATUS) = DISCARDED +                                       00320000
+   OR &STR(&STATUS) =           +                                       00330000
+   THEN DO                                                              00340000
+      WRITE    RECON&I  UNAVAILABLE OR DISCARDED                        00350000
+      SE 'AOI000I  RECON&I UNAVAILABLE OR DISCARDED' CN(00)             00360000
+      IF &TEST= THEN CONTROL LIST MSG                                   00370000
+      CMD /RMG DBRC='USER MEMBER(DEFRECON) LIST NOJOB +                 00380000
+                     USERKEYS((%RECONNR,'&I')) JCLOUT(&JCLOUT)'         00390000
+      END                                                               00400000
+   ELSE DO                                                              00410000
+      WRITE    &DDN  &STATUS  &DSN                                      00420000
+ /*   SE 'AOI000I  &DDN &STATUS &DSN' CN(00)                            00430000
+      END                                                               00440000
+   END                                                                  00450000
+

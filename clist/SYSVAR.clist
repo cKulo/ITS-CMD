@@ -1,0 +1,48 @@
+PROC 0                                                                  00010000
+CONTROL ASIS                                                            00020000
+WRITE **** CONTROL VARIABLES CATEGORIES ****                            00030000
+WRITE Current date        SYSDATE    =&SYSDATE                          00040000
+WRITE and time            SYSJDATE   =&SYSJDATE                         00050000
+WRITE                     SYSSDATE   =&SYSSDATE                         00060000
+WRITE                     SYSTIME    =&SYSTIME                          00070000
+WRITE                     SYSSTIME   =&SYSSTIME                         00080000
+WRITE                                                                   00090000
+WRITE Terminal related    SYSLTERM   =&SYSLTERM                         00100000
+WRITE                     SYSWTERM   =&SYSWTERM                         00110000
+WRITE                                                                   00120000
+WRITE User-related        SYSUID     =&SYSUID                           00130000
+WRITE                     SYSPREF    =&SYSPREF                          00140000
+WRITE                     SYSPROC    =&SYSPROC                          00150000
+WRITE                                                                   00160000
+WRITE System-related      SYSCPU     =&SYSCPU                           00170000
+WRITE                     SYSHSM     =&SYSHSM                           00180000
+WRITE                     SYSSRV     =&SYSSRV                           00190000
+WRITE                     SYSISPF    =&SYSISPF                          00200000
+WRITE                     SYSRACF    =&SYSRACF                          00210000
+WRITE                     SYSLRACF   =&SYSLRACF                         00220000
+WRITE                     SYSTSOE    =&SYSTSOE                          00230000
+WRITE                                                                   00240000
+WRITE CLIST-related       SYSSCAN    =&SYSSCAN                          00250000
+WRITE                     SYSENV     =&SYSENV                           00260000
+WRITE                     SYSICMD    =&SYSICMD                          00270000
+WRITE                     SYSPCMD    =&SYSPCMD                          00280000
+WRITE                     SYSSCMD    =&SYSSCMD                          00290000
+WRITE                     SYSNEST    =&SYSNEST                          00300000
+WRITE                                                                   00310000
+WRITE CLIST-related       SYSPROMPT  =&SYSPROMPT                        00320000
+WRITE (CONTROL statement  SYSSYMLIST =&SYSSYMLIST                       00330000
+WRITE  values)            SYSCONLIST =&SYSCONLIST                       00340000
+WRITE                     SYSLIST    =&SYSLIST                          00350000
+WRITE                     SYSASIS    =&SYSASIS                          00360000
+WRITE                     SYSMSG     =&SYSMSG                           00370000
+WRITE                     SYSFLUSH   =&SYSFLUSH                         00380000
+WRITE                                                                   00390000
+WRITE Input-related       SYSDVAL    =&SYSDVAL                          00400000
+WRITE                     SYSDLM     =&SYSDLM                           00410000
+WRITE                                                                   00420000
+WRITE Output-related      SYSOUTTRAP =&SYSOUTTRAP                       00430000
+WRITE                     SYSOUTLINE =&SYSOUTLINE                       00440000
+WRITE                                                                   00450000
+WRITE Return codes        LASTCC     =&LASTCC                           00460000
+WRITE                     MAXCC      =&MAXCC                            00470000
+
