@@ -1,0 +1,27 @@
+)F FUNCTION
+
+  The *VDELETE subcommand of CMD deletes one ore more CLIST variables
+  from the CMD variable pool.
+
+)X SYNTAX
+
+
+              <<<,<<<
+  *VDELETE---(-name--)---+--SHARED--+--------------------------------><
+                         !--PROFILE-!
+                         !--ASIS----!
+
+  REQUIRED - name
+  DEFAULTS - ASIS
+
+
+)O OPERANDS -
+
+)P name    - A name or a list of names seperated by comma or blank
+             specifying the variables to delete from the CMD variable
+             pool.
+))SHARED   - Delete the variable from the shared variable pool.
+))PROFILE  - Delete the variable from the profile variable pool.
+))ASIS     - Delete the variable from that pool, where the variable is
+             currently defined.
+

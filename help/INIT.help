@@ -1,0 +1,91 @@
+)F FUNCTION -
+
+  The *INIT subcommand of CMD activates the generic command function
+  for the IMS/VS command processor for the specified resource types.
+
+)X SYNTAX -
+
+  *INIT----+--------+---+-------+---+-------+---+--------+------------>
+           !-AREA---!   !-DBD---!   !-DBS---!   !-LINE---!
+           !-NOAREA-!   !-NODBD-!   !-NODBS-!   !-NOLINE-!
+
+      >----+--------+---+---------+---+----------+---+--------+------->
+           !-LINK---!   !-LTERM---!   !-MSNAME---!   !-NODE---!
+           !-NOLINK-!   !-NOLTERM-!   !-NOMSNAME-!   !-NONODE-!
+
+      >----+-------+---+-------+---+----------+---+--------+---------><
+           !-PGM---!   !-PSB---!   !-RTCODE---!   !-TRAN---!
+           !-NOPGM-!   !-NOPSB-!   !-NORTCODE-!   !-NOTRAN-!
+
+  REQUIRED - NONE
+  DEFAULTS - AREA, DBD, DBS, LINE, LINK, LTERM, MSNAME, NODE,
+             PGM, PSB, RTCODE, TRAN
+  KEYWORD ALIAS -
+             DBS     DATABASE
+             NODBS   NODATABASE
+             PGM     PROGRAM
+             NOPGM   NOPROGRAM
+
+
+
+)M The *INIT subcommand of cmd issues following messages:
+
+))CMD301I .... TABLE INITIALIZED, TOTAL COUNT:   .....
+
+))CMD302I .... TABLE INITIALIZATION FAILED
+
+)O OPERANDS -
+
+))AREA     - Creates the control block table and activates the CMD
+             generic command function for dedb areas if fast path
+             is installed.
+))NOAREA   - Deletes the control block table and inactivates the CMD
+             generic command function for dedb areas.
+))DBD      - Creates the control block table and activates the CMD
+             generic command function for fast path and IMS/VS
+             data bases if fast path is installed.
+))NODBD    - Deletes the control block table and inactivates the CMD
+             generic command function for fast path data bases.
+))DBS      - Creates the control block table and activates the CMD
+             generic command function for IMS/VS data bases.
+))NODBS    - Deletes the control block table and inactivates the CMD
+             generic command function for IMS/VS data bases.
+))LINE     - Creates the control block table and activates the CMD
+             generic command function for communication lines.
+))NOLINE   - Deletes the control block table and inactivates the CMD
+             generic command function for communication lines.
+))LINK     - Creates the control block table and activates the CMD
+             generic command function for logical links in a
+             multiple systems configuration.
+))NOLINK   - Deletes the control block table and inactivates the CMD
+             generic command function for logical links in a
+             multiple systems configuration.
+))MSNAME   - Creates the control block table and activates the CMD
+             generic command function for logical link path in a
+             multiple systems configuration.
+))NOMSNAME - Deletes the control block table and inactivates the CMD
+             generic command function for logical link path in a
+             multiple systems configuration.
+))NODE     - Creates the control block table and activates the CMD
+             generic command function for vtam nodes.
+))NONODE   - Deletes the control block table and inactivates the CMD
+             generic command function for vtam nodes.
+))PGM      - Creates the control block table and activates the CMD
+             generic command function for application programs.
+))NOPGM    - Deletes the control block table and inactivates the CMD
+             generic command function for application programs.
+))PSB      - Creates the control block table and activates the CMD
+             generic command function for fast path and IMS/VS
+             application programs if fast path is installed.
+))NOPSB    - Deletes the control block table and inactivates the CMD
+             generic command function for fast path application
+             programs.
+))RTCODE   - Creates the control block table and activates the CMD
+             generic command function for fast path routing codes.
+))NORTCODE - Deletes the control block table and inactivates the CMD
+             generic command function for fast path routing codes.
+))TRAN     - Creates the control block table and activates the CMD
+             generic command function for IMS/VS transaction codes.
+))NOTRAN   - Deletes the control block table and inactivates the CMD
+             generic command function for IMS/VS transaction codes.
+

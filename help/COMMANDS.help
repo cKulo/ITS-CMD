@@ -1,0 +1,65 @@
+
+A help text is available for the following commands.
+For more information enter  HELP COMMANDNAME  or HELP HELP !!
+
+Control Commands:
+
+  *INIT     Activate the CMD generic command function.
+  *DISPLAY  Send a message to an IMS/VS terminal.
+  *MASK     Set the special characters for name mask.
+  *GROUP    Define application groups.
+  *TIMEOUT  Set the timeout limit.
+  *STATUS   Display current execution status.
+  *PROFILE  Define user or group profiles used for command security and
+            execution options.
+  *VPUT     Put a variable and its assigned value into the variable
+            pool.
+  *VGET     Get a variable and its assigned value from the variable
+            pool.
+  *VDELETE  Delete a variable and its assigned value from the variable
+            pool.
+  *VLIST    List all defined variables from the variable pool.
+  *END      Terminate CMD processing.
+
+IMS/VS Commands:
+
+  /IMSCMD          Describes the general syntax of an IMS/VS command,
+                   supported by the IMS/VS command processor of CMD.
+
+  /ASS_ign         Alters the relationship between various IMS/VS
+                   system resources and resets certain values specified
+                   during IMS/VS system definition.
+  /BRO_adcast      Sends a message to terminals in one ore more
+                   IMS/VS systems.
+  /CHE_ckpoint     Records control and status information on the
+                   system log.
+  /CLS_dst         Disconnect a VTAM terminal.
+  /DBD_ump         Prevents transactions or programs from updating
+                   DL/I data bases.
+  /DBR_ecovery     prevents transactions or programs from accessing a
+                   DL/I data base. The command closes and deallocates
+                   the data base, unauthorizing them with DBRC.
+  /DEQ_eue         Cancels an output message that is being processed.
+  /END             Terminates all special operating modes established
+                   through the prior entry of /EXCLUSIVE, /TEST or
+                   /LOOPTEST.
+  /EXC_lusive      Puts a terminal into exclusive mode.
+  /EXI_t           Terminates a conversation that currently exists
+                   between the terminal operator and an application
+                   program.
+  /FOR_mat         Causes a specific format to be displayed on a
+                   physical terminal using the IMS/VS Message Format
+                   Service (MFS).
+  /HOL_d           Suspends and hold the conversation that is currently
+                   active.
+  /RCL_sdst        Causes IMS/VS to disconnect the VTAM terminal from
+                   which the command is entered.
+  /RMG_enjcl       Invokes DBRC facility function to generate IMS/VS
+                   utility JCL.
+  /RML_ist         Invokes DBRC facility function to list information
+                   contained in the RECON data set.
+
+  /TRA_ce          directs and controls the IMS/VS capabilities for
+                   tracing internal IMS/VS events.
+
+

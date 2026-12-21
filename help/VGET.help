@@ -1,0 +1,33 @@
+)F FUNCTION
+
+  The *VGET subcommand of CMD copies one ore more variables from the
+  CMD variable pool to the CLIST variable pool.  A variable is located
+  in the CMD variable pool and the variable value is assigned to a
+  CLIST variable with the same name.  If a CLIST variable does not
+  exist it is created.
+
+)X SYNTAX
+
+
+            <<<,<<<
+  *VGET----(-name--)---+--SHARED--+----------------------------------><
+                       !--PROFILE-!
+                       !--ASIS----!
+
+  REQUIRED - name
+  DEFAULTS - ASIS
+  NOTE     - The command is only usefull if imbedded in a CLIST, since
+             the name list defines CLIST variables for with the value
+             is retrieved from the variable pool.
+
+
+)O OPERANDS -
+
+)P name    - A name or a list of names seperated by comma or blank
+             specifying the variables to retrieve from the CMD variable
+             pool.
+))SHARED   - Get the variable from the shared variable pool.
+))PROFILE  - Get the variable from the profile variable pool.
+))ASIS     - Get the variable from that pool, where the variable is
+             currently defined.
+

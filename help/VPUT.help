@@ -1,0 +1,39 @@
+)F FUNCTION
+
+  The *VPUT subcommand of CMD saves one ore more CLIST variables
+  into the CMD variable pool. These variables can be shared between
+  nested CLIST's or CLIST's executing for different requests.
+
+)X SYNTAX
+
+
+            <<<,<<<
+  *VPUT----(-name--)---+--SHARED--+----------------------------------><
+                       !--PROFILE-!
+                       !--ASIS----!
+
+  REQUIRED - name
+  DEFAULTS - ASIS
+  NOTE     - The command is only usefull if imbedded in a CLIST, since
+             the name list must define active CLIST variables with a
+             value assigned.
+
+
+)O OPERANDS -
+
+)P name    - A name or a list of names seperated by comma or blank
+             specifying the variables to save into the CMD variable
+             pool.
+))SHARED   - Save the variable into the shared variable pool.
+             If a variable with the same name already exists within
+             the profile pool, the profile variable will be set to
+             the new value.
+))PROFILE  - Save the variable into the profile variable pool.
+             If a variable with the same name already exists within
+             the shared pool, the variable will be moved from the
+             shared pool into the profile pool.
+))ASIS     - Save the variable into that pool, where the variable
+             currently is defined. If the variable is not defined in
+             any pool, the new variable will be saved into the shared
+             pool.
+

@@ -1,0 +1,108 @@
+)F Functions -
+
+   Use a LIST.* command to list information in the RECON data set about
+   CA-groups, data base records, specific DBDS and DBDS-groups, history
+   data, and OLDS, RLDS and SLDS log.
+
+)X Syntax -
+
+  /RMLIST---DBRC='dbrc command parameters'---------------------------><
+
+
+)O Operands -
+
+))LIST.CAGRP -
+
+   /RML--DBRC='CAGRP -!-ALL------------!---'-------------------------><
+                      !-GRPNAME(name)--!
+
+))LIST.DB -
+
+   /RML--DBRC='DB -!-ALL--------!---!-------!---'--------------------><
+                   !-TYPEIMS----!   !-DBDS--!
+                   !-TYPEFP-----!
+                   !-DBD(name)--!
+
+))LIST.DBDS -
+                      !-DBD(name)----!
+   /RML--DBRC='DBDS---!              !---!-------------------!---'---><
+                      !-GROUP(name)--!   !  !-DDN(name)---!  !
+                                         !--!             !--!
+                                            !-AREA(name)--!
+
+))LIST.DBDSGRP -
+
+   /RML--DBRC='DBDSGRP---!-ALL------------!---'----------------------><
+                         !-GRPNAME(name)--!
+
+))LIST.HISTORY -
+
+                        !-DBD(name)----!
+   /RML--DBRC='HISTORY--!              !---!-------------------!------>
+                        !-GROUP(name)--!   !  !-DDN(name)---!  !
+                                           !--!             !--!
+                                              !-AREA(name)--!
+
+         >---!----------------------!---!--------------------!---'---><
+             !-FROMTIME(timestamp)--!   !-TOTIME(timestamp)--!
+
+))LIST.LOG -  for more detail help enter:
+
+              - HELP /RML OPERAND(LIST.LOG(OLDS))
+              - HELP /RML OPERAND(LIST.LOG(RLDS))
+              - HELP /RML OPERAND(LIST.LOG(SLDS))
+
+))LIST.LOG(OLDS) -
+
+   /RML--DBRC='LOG---!-ALL-----------!---!--------!---!----------!---->
+                     !-ALLOLDS-------!   !-ERROR--!   !-INTERIM--!
+                     !-OLDS(ddname)--!
+
+         >---!-------!---!---------!---!-------------!---------------->
+             !-OPEN--!   !-UNARCH--!   !-SSID(name)--!
+
+         >---!----------------------!---!--------------------!---'---><
+             !-FROMTIME(timestamp)--!   !-TOTIME(timestamp)--!
+
+))LIST.LOG(RLDS) -
+
+   /RML--DBRC='LOG---!-ALL------------------!---!--------!------------>
+                     !-STARTIME(timestamp)--!   !-ERROR--!
+
+         >---!-------!---!----------!---!-------------!--------------->
+             !-OPEN--!   !-INTERIM--!   !-SSID(name)--!
+
+         >---!----------------------!---!--------------------!---'---><
+             !-FROMTIME(timestamp)--!   !-TOTIME(timestamp)--!
+
+))LIST.LOG(SLDS) -
+
+   /RML--DBRC='LOG---!-ALL------------------!---!--------!------------>
+                     !-STARTIME(timestamp)--!   !-ERROR--!
+
+         >---!-------!---!----------!---!-------------!--------------->
+             !-OPEN--!   !-INTERIM--!   !-SSID(name)--!
+
+         >---!----------------------!---!--------------------!---'---><
+             !-FROMTIME(timestamp)--!   !-TOTIME(timestamp)--!
+
+))LIST.MN -
+
+   /RML--DBRC='MN---!-ALL--------!---!-------------------!---'-------><
+                    !-DBD(name)--!   !  !-DDN(name)---!  !
+                                     !--!             !--!
+                                        !-AREA(name)--!
+
+))LIST.RECON -
+
+   /RML--DBRC='RECON---!---------!---'-------------------------------><
+                       !-STATUS--!
+
+))LIST.SUBSYS -
+
+   /RML--DBRC='SUBSYS---!-ONLINE------!---'--------------------------><
+                        !-BATCH-------!
+                        !-ALL---------!
+                        !-SSID(name)--!
+
+

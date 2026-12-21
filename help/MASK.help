@@ -1,0 +1,75 @@
+)F FUNCTION -
+
+  The *MASK subcommand of CMD lists or sets the special characters used
+  for the generic command function of the IMS/VS command processor.
+
+)X SYNTAX -
+
+  *MASK----+-LIST----------------------------------------------------><
+           !
+           !---------------------+------+-----------------------+----->
+           !--ALPHA--+--(  )----!      !--NUMERIC--+--( # )----!
+                     !--( mask )-!                  !--( mask )-!
+
+      >----+------------------------+---+-------------------+--------><
+           !--ALPHANUM--+--( % )----!   !--ANY--+--( * )----!
+                        !--( mask )-!           !--( mask )-!
+
+  REQUIRED - NONE
+  DEFAULTS - LIST
+             ALPHA()     If ALPHA is defined without value
+             NUMERIC(#)   If NUMERIC is defined without value
+             ALPHANUM(%)  If ALPHANUM is defined without value
+             ANY(*)       If ANY is defined without value
+
+  NOTE -    Sample IMS/VS commands with resource names including
+            special characters defined by *MASK.
+
+          + Data bases will be selected if their name starts with 'IT'
+            and the third character is alphanumeric, regardless of the
+            length of the name:
+
+               /DBR DBS IT%* NOFEOV
+
+          + This command selects only data bases with four character
+            long names starting with 'IT' and two trailing alphanumeric
+            characters:
+
+               /DBR DBS IT%% NOFEOV
+
+          + If for the particular command the range operand (-) is
+            honored by IMS/VS, then the first name selects the first
+            occurence and the second name selects the last occurence of
+            a matching name.
+
+                   /DIS ASMT LTERM X520*-X520*
+
+
+)M The *MASK subcommand of CMD issues following messages:
+
+))CMD401I MASK BYTE FOR .... CHARACTER(S) IS .
+
+
+)O OPERANDS -
+
+))LIST     - Lists the current mask values for the CMD generic command
+             function.
+))ALPHA(mask)
+           - Special character which refers to ONE alphabetic
+             character used for the CMD generic command function.
+             Default - 
+))ALPHANUM(mask)
+           - Special character which refers to ONE alphanumeric
+             character used for the CMD generic command function.
+             Default - %
+))ANY(mask)
+           - Special character which refers to ANY number of characters
+             of any type used for the CMD generic command function.
+             This character terminates the evaluation of the name mask.
+             Default - *
+))NUMERIC(mask)
+           - Special character which refers to ONE numeric character
+             used for the CMD generic command function.
+             Default - #
+
+

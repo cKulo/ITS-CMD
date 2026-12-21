@@ -1,0 +1,106 @@
+)F FUNCTION -
+
+  The CMD command is used to issue standard MVS, TSO and IMS commands
+  under IMS/VS and display the command response on the terminal.
+  The commands can be issued from the terminal or imbedded
+  in TSO CLISTs.
+
+
+)X SYNTAX -
+
+>>--CMD---!--command processor-!-------------------------------------><
+          !--%clist------------!
+          !--MVS command-------!
+          !--/ims command------!
+          !--*control command--!
+
+  REQUIRED- NONE
+  DEFAULTS- NONE
+
+
+)O OPERANDS -
+
+))command processor
+           - Any valid TSO command with the required operands.
+             To receive the command processor output on the input
+             terminal the command processor should use PUTLINE for
+             output processing.
+
+))%clist   - The name of a member which contains the TSO CLIST
+             to be executed. The member must be included in a
+             partitioned data set allocated under filename SYSPROC.
+
+))MVS command
+           - Any MVS command.
+
+))/ims command
+           - Any IMS command valid for use with automated operator
+             programs. The syntax notation is the same as described
+             in the "IMS/VS OPERATOR REFERANCE MANUAL". If the CMD
+             generic command function is used, the entity names may
+             also include special characters (see *MASK command).
+
+             e.g.:  /DBR DBS IT%* NOFEOV
+                    /DBR DBS IT%% NOFEOV
+                    /DIS ASMT LTERM X520*-X520*
+
+      NOTE   - For more help enter     HELP /IMSCMD
+
+))control command
+           - subcommands used to manipulate the operation of CMD.
+             The CMD command has following subcommand:
+
+             -  *INIT     Activate the CMD generic command function.
+             -  *DISPLAY  Send a message to an IMS/VS terminal.
+             -  *MASK     Set the special characters for name mask.
+             -  *GROUP    Define application groups.
+             -  *TIMEOUT  Set the timeout limit.
+             -  *STATUS   Display current execution status.
+             -  *PROFILE  Define user or group profiles used for
+                          command security and execution options.
+             -  *SSR      Route subsystem command.
+             -  *TCMD     Define command for time initiated input.
+             -  *VPUT     Put a variable and its assigned value into the
+                          variable pool.
+             -  *VGET     Get a variable and its assigned value from the
+                          variable pool.
+             -  *VDELETE  Delete a variable and its assigned value from
+                          the variable pool.
+             -  *VLIST    List all defined variables from the variable
+                          pool.
+             -  *END      Terminate CMD processing.
+
+      NOTE   - For more help enter     HELP *subcommand
+
+
+)M The CMD command issues following messages:
+
+))CMD000  .........
+
+))CMD001I NO COMMAND ENTERED
+
+))CMD002I AUTOSHED MESSAGE ....... TOO LONG
+
+))CMD003I INVALID COMMAND NAME SYNTAX
+
+))CMD004I SHUTDOWN IN PROGRESS
+
+))CMD005I CONTROL COMMAND ........ NOT RECOGNIZED
+
+))CMD006I COMMAND ........ NOT FOUND
+
+))CMD007I IKJEFTSR FAILED, RETURN CODE='..' REASON CODE '..'
+                           ABEND CODE='..'
+
+))CMD008I TIMEOUT LIMIT REACHED
+
+))CMD010I CMD IGNORED, SHUTDOWN IN PROGESS
+
+))CMD011I INSUFFICIENT AUTHORITY FOR ... COMMAND ........
+          PROFILE=........  RC=..
+
+))CMD012I COMMAND ........ NOT SUPPORTED RC=..
+
+))CMD099I SHUTDOWN COMPLETED
+
+

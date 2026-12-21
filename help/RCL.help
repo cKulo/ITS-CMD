@@ -1,0 +1,12 @@
+)F Functions -
+
+  /RCLDST causes IMS/VS to disconnect the VTAM terminal from which the
+  command is entered. If the user is in an active conversational mode,
+  /EXIT or /HOLD must be entered before /RCLDST is executed.
+
+)X Syntax -
+
+
+  /RCLSDST-----------------------------------------------------><
+
+

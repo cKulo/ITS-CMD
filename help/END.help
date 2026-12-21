@@ -1,0 +1,14 @@
+)F FUNCTION -
+
+  The *END subcommand of CMD initiate shutdown processing and
+  termination of CMD.
+
+)X SYNTAX -
+
+
+  *END----------><
+
+  REQUIRED- NONE
+  DEFAULTS- NONE
+
+

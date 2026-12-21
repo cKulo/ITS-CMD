@@ -1,0 +1,15 @@
+)F Functions -
+
+  /HOLD suspends and save a conversation that is currenty active.
+  The IMS/VS response to the command provides a conversation
+  identification that must be used later when the held conversation is
+  resumed (/RELEASE command) or terminated (/EXIT command).
+
+)X Syntax -
+
+
+  /HOLD--------------------------------------------------------------><
+
+)O Operands -
+
+

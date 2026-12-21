@@ -1,0 +1,15 @@
+)F FUNCTION -
+
+  The *STATUS subcommand of CMD displays the status and some statistics
+  for the current execution of CMD.
+
+)X SYNTAX -
+
+  *STATUS------------------------------------------------------------><
+
+  REQUIRED - NONE
+  DEFAULTS - NONE
+
+
+)O OPERANDS -
+

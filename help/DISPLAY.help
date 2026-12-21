@@ -1,0 +1,18 @@
+)F FUNCTION -
+
+  The *DISPLAY subcommand of CMD displays the rest of the command
+  line on the IMS/VS terminal. It invokes the internal processing
+  of the CMD Online Program to send messages to an IMS/VS terminal
+  using standard IMS/VS DC calls.
+
+)X SYNTAX -
+
+  *DISPLAY-----------------------------------------------------------><
+
+  REQUIRED- NONE
+  DEFAULTS- NONE
+
+
+
+)O OPERANDS -
+

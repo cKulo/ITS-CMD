@@ -1,0 +1,33 @@
+)F Functions -
+
+  /FORMAT causes a specific format to be displayed on a physical
+  terminal using the IMS/VS Message Format Service (MFS). The displayed
+  format is used by IMS/VS in processing the next input from the
+  formatted terminal.
+
+)X Syntax -
+
+
+  /FORMAT---modname--!-----------!---!-------!-----------------------><
+                     !-LTERM-p1--!   !-data--!
+
+)O Operands -
+
+))modname -  specifies the name of the message output descriptor (MOD)
+             to be used to format the terminal.
+
+))LTERM -    specifies the name of the logical terminal to be formatted.
+             LTERM is required when a terminal other than the input
+             terminal is to be formated. If LTERM is not specified, the
+             input physical terminal must have at least one LTERM
+             assigned.
+
+))data -     is a 1- to 8-character string to be inserted into the
+             output message created for the terminal being formatted.
+             Since MFS treats the data as application program output
+             data, the data string may be used to select a logical page
+             (LPAGE) within the requested MOD. The manner in which the
+             selection is performed is determined by the requested MODs
+             LPAGE definitions.
+
+

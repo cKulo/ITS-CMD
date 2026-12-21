@@ -1,0 +1,32 @@
+)F FUNCTION -
+
+  The *TIMEOUT subcommand of CMD lists or set the timeout limit for
+  functions running under CMD.
+
+)X SYNTAX -
+
+  *TIMEOUT---+----------------------+--------------------------------><
+             !--LIST----------------!
+             !--LIMIT (-+-30---+-)--!
+                        !-secs-!
+
+  REQUIRED- NONE
+  DEFAULTS- LIST, LIMIT(30)  If limit is defined without value
+
+
+
+)M The *TIMEOUT subcommand of CMD issues following messages:
+
+))CMD601I TIMEOUT LIMIT IS .....
+
+))CMD602I NEW TIMEOUT LIMIT SET TO .....
+
+)O OPERANDS -
+
+))LIMIT(seconds)
+           - Specifies the timeout interval in seconds. Executing
+             commands will be terminated after this limit is reached.
+             Default - limit(30)
+))LIST     - Lists the current timeout value.
+
+

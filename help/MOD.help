@@ -1,0 +1,27 @@
+)F Functions -
+
+  /MODIFY controls the modification of IMS/VS resources online. It
+  switches the online system from the active ACBLIB, FORMAT, MATRIX,
+  and MODBLKS to the inactive libraries containing the new or changed
+  resource descriptions.
+
+)X Syntax -
+
+  /MODIFY-!-PREPARE-!--!--------!--!--------!--!------!--!---------!-->
+          !         !  !-ACBLIB-!  !-FMTLIB-!  !-RACF-!  !-MODBLKS-!
+          !         !
+          !         !-ALL--------------------------------------------->
+          !
+          !
+          !         >----!------!---!---!----------!---!----------!--><
+          !              !-BLDL-!   !   !-PSWD-----!   !-LTERM-p1-!
+          !                         !   !-TERMINAL-!
+          !         >---------------!   !-TRANCMDS-!
+          !
+          !-COMMIT---------------------------------------------------><
+          !
+          !-ABORT----------------------------------------------------><
+
+)O Operands -
+
+

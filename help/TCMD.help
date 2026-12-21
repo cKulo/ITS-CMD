@@ -1,0 +1,190 @@
+)F FUNCTION -
+
+  The *TCMD subcommand of CMD lists, defines, deletes, holds or
+  resumes commands defined to CMD to be issued at predefined times and
+  intervals.
+
+)X SYNTAX -
+
+  *TCMD----SET---+-------------+-----+---------+--------------------->
+                 !-ID( name )--!     !-FORMAT--!
+                                     !-DUMP----!
+
+      >---+-------------------------+---+---------------------+------>
+          !--DESCRIPTION( string )--!   !--COMMAND( string )--!
+
+      >---+-----------------------+---+-----------------------+------>
+          !--DATE( start )--------!   !--TIME( start )--------!
+          !--DATE( start, stop )--!   !--TIME( start, stop )--!
+
+      >---+------------------------+---+-------------------+--------->
+          !--INTERVAL( interval )--!   !--LIMIT( number )--!
+
+      >---+---------------+---+-----------------+-------------------->
+          !      <<<:<<<  !   !        <<<:<<<  !
+          !      <<<,<<<  !   !        <<<,<<<  !
+          !--DAY( day   )-!   !--MONTH( month )-!
+
+            <<<<,<<<<          <<<<,<<<<
+      >---+------------+-----+-----------+-----+-------------+-----><
+          !--MONDAY----!     !--WEEKDAY--!     !--HOLIDAY----!
+          !--TUESDAY---!     !--WEEKEND--!     !--NOHOLIDAY--!
+          !--WEDNESDAY-!
+          !--THURSDAY--!
+          !--FRIDAY----!
+          !--SATURDAY--!
+          !--SUNDAY----!
+
+
+
+  *TCMD----LIST---!-ID(-name-)--!-------+---------+-----------------><
+                  !-CURRENT-----!       !-FORMAT--!
+                  !-ALL---------!       !-DUMP----!
+
+
+
+  *TCMD----+-DELETE-+-------+-ID( name )--+-------------------------><
+           !-HALT---!       !-CURRENT-----!
+           !-RESUME-!       !-ALL---------!
+
+
+
+  *TCMD----TRACE---+--------------------------+---------------------><
+                   !--LEVEL(--+--0------+--)--!
+                              !--level--!
+
+
+
+
+  REQUIRED- NONE
+  DEFAULTS- NONE
+  KEYWORD ALIAS- COMMAND    ACTION, CMD
+                 INTERVAL   INTV
+                 COUNT      LIMIT
+                 NOHOLIDAY  WORKINGDAY
+
+
+)M The *TCMD subcommand of CMD issues following messages:
+
+))CMD...I
+
+)O OPERANDS -
+
+))SET           Defines a new timed command request.
+
+))LIST          Lists one or all timed command request.
+
+))DELETE        Deletes  one  or  all  timed  command re-
+                quests.   Deleted  requests  are  removed
+                from the CMD timer queue.
+
+))HALT          Halts one or all active timed command re-
+                quest.  Halted requests are maintained on
+                the timer queue until they are expired.
+
+))RESUME        Resumes one or all halted  timed  command
+                request.
+
+))TRACE         Starts and stops the  WTO  trace  with  a
+                specified level.
+
+))ID(....)      Specifies up to 8 bytes of any characters
+                the  name  of  the identifier for a timed
+                command request. A unique id will be sup-
+                plied if this operand is omitted for SET
+                requests.
+
+))CURRENT       Lists the current timed command  request,
+                which is to be executed as the next event
+                driven request.
+
+))ALL           Deletes,  halt, or resumes all timed com-
+                mand requests.
+
+))DESCRIPTION(....) Specifies up  to  255  characters  of
+                installation-defined  data  (enclosed  in
+                apostrophes if special  characters,  such
+                as  blanks,  are  included) to be kept in
+                the timed command request.
+
+))COMMAND(....) Specifies up to 94  characters  (enclosed
+                in  apostrophes  if  special  characters,
+                such as blanks, are included) of the com-
+                mand to be entered.
+
+))DATE(..., ...) Specifies the startdate and enddate  for
+                the request.  Specify DATE as
+
+                    DATE(YY.DDD)
+                    DATE(DDD)
+                    DATE(DD.MM.YY)
+                    DATE(DD.MM)
+
+))TIME(..., ...)  Specifies the starttime and endtime for
+                the request.  Specify TIME as
+
+                    TIME(HHMMSS)
+                    TIME(HH:MM:SS)
+
+))INTERVAL(....) Specifies the interval when the  request
+                is to be repeated.  Specify INTERVAL as
+
+                    TIME(SSSSS)        omit leadig zeros
+                    TIME(HH:MM:SS)
+                    TIME(MM:SS)
+
+))LIMIT(....)   Specifies,  up to 8 digits, the number of
+                times  the  request  is  to  be  repeated
+                within  the  range of time specified with
+                the TIME operand.
+
+))DAY(....)     Specifies one or more days of  the  month
+                when  the command is to be issued.  Spec-
+                ify DAY as:
+
+                    DAY(1,2,3,4,5,6)
+                    DAY(1:6)
+                    DAY(1:6,8:30)
+
+))MONTH(....)   Specifies one or more month of  the  year
+                when  the command is to be issued.  Spec-
+                ify MONTH as:
+
+                    MONTH(1,2,3,4,5,6)
+                    MONTH(1:6)
+                    MONTH(1:6,8:12)
+                    MONTH(JAN,MAI:OCT,12)
+
+))MONDAY        Issue command only on monday.
+
+))TUESDAY       Issue command only on tuesday.
+
+))WEDNESDAY     Issue command only on wednesday.
+
+))THURSDAY      Issue command only on thursday.
+
+))FRIDAY        Issue command only on friday.
+
+))SATURDAY      Issue command only on saturday.
+
+))SUNDAY        Issue command only on sunday.
+
+))WEEKDAY       Issue command only on weekdays.
+
+))WEEKEND       Issue  command  only on saturday and sun-
+                day.
+
+))HOLIDAY       Issue command only on holidays.
+
+))NOHOLIDAY     Do not issue command on holidays.
+
+))FORMAT        Requests a formated display of the  timed
+                command queue element.
+
+))DUMP          Requests  an  unformated  display  of the
+                timed command queue element.
+
+))LEVEL(..)     Specifies  the  trace level for the CMDTT
+                WTO trace in the range of 0-4.   Level  0
+                means that no WTO trace is to be done.
+

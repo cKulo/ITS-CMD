@@ -1,0 +1,69 @@
+)F Functions -
+
+  /TRACE directs and controls the IMS/VS capabilities for tracing
+  internal IMS/VS events. It also starts, stops, and defines the
+  activity to be monitored by the IMS/VS DC Monitor.
+     The status and options of the current IMS traces can be displayed
+  with the /DISPLAY TRACE command.
+
+)X Syntax -
+
+
+  /TRACE---SET-!-ON--!---------------------------------------------->
+               !-OFF-!
+
+     >---!---LINE-!-p1-(,...pn)-!---LEVEL-!-1-!---MODULE-!-DDM-!---><
+         !        !-ALL---------!         !-2-!          !-MFS-!
+         !                                !-3-!          !-ALL-!
+         !                                !-4-!
+         !
+         !---LINK-!-p1-(,...pn)-!---LEVEL-!-1-!---MODULE-!-DDM-!---><
+         !        !-ALL---------!         !-2-!          !-MFS-!
+         !                                !-3-!          !-ALL-!
+         !                                !-4-!
+         !
+         !---MONITOR-!-ALL--!--------------------------------------><
+         !           !-APDB-!
+         !           !-APMQ-!
+         !           !-LA---!
+         !           !-SCHD-!
+         !
+         !---NODE-!-p1-(,...pn)-!---LEVEL-!-1-!---MODULE-!-DDM-!---><
+         !        !-ALL---------!         !-2-!          !-MFS-!
+         !                                !-3-!          !-ALL-!
+         !                                !-4-!
+         !
+         !---NODE-p1-SUBPOOL-p2-----LEVEL-!-1-!---MODULE-!-DDM-!---><
+         !                                !-2-!          !-MFS-!
+         !                                !-3-!          !-ALL-!
+         !                                !-4-!
+         !
+         !---PI---OPTION-!-LOG--!----------------------------------><
+         !               !-TIME-!
+         !               !-ALL--!
+         !
+         !---PROGRAM-p1-(,...pn)-----------------------------------><
+         !
+         !---PSB-p1---!-NOCOMP-!-----------------------------------><
+         !            !-COMP---!
+         !
+         !---TABLE-!-ALL--!---OPTIONS-!-NOLOG-!--------------------><
+         !         !-DISP-!           !-LOG---!
+         !         !-DL/I-!
+         !         !-DLOG-!
+         !         !-FAST-!
+         !         !-LATC-!
+         !         !-LOCK-!
+         !         !-RETR-!
+         !         !-SCHD-!
+         !         !-SUBS-!
+         !
+         !---TRANSACTION-p1-(,...pn)-------------------------------><
+         !
+         !---UNITYPE-t1-(,...tn)----LEVEL-!-1-!---MODULE-!-DDM-!---><
+                                          !-2-!          !-MFS-!
+                                          !-3-!          !-ALL-!
+                                          !-4-!
+
+)O Operands -
+

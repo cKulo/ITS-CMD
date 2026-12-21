@@ -1,0 +1,28 @@
+)F FUNCTION -
+
+  The *CONTROL subcommand of CMD sets the output display option for
+  IMS/VS display command response lines, regardless of the specification
+  in the user profile. This function is only available for CLIST
+  processing, and is terminated by nested CLIST or the end of the
+  current CLIST.
+
+)X SYNTAX -
+
+  *CONTROL---+--------+----------------------------------------------><
+             !--FID---!
+             !--NOFID-!
+
+  REQUIRED- NONE
+  DEFAULTS- NONE
+
+
+
+)O OPERANDS -
+
+))FID
+           - The IMS format identifiers will be displayed at the
+             terminal for IMS/VS display command responses.
+))NOFID
+           - The IMS format identifiers will not be displayed at the
+             terminal for IMS/VS display command responses.
+

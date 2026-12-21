@@ -1,0 +1,27 @@
+)F FUNCTION -
+
+  The *SSR subcommand of CMD allows the IMS/VS terminal operator to
+  enter an external subsystem command and receive the response on the
+  inputting terminal.  Use this subcommand instead of the IMS/VS
+  command /SSR if you need the command response to be returned on your
+  terminal.  /SSR commands issued from AOI programs will never receive
+  the command response, instead the response is routed to the IMS/VS
+  MTO lterm.
+
+)X SYNTAX -
+
+  *SSR------text-----------------------------------------------------><
+
+  REQUIRED- NONE
+  DEFAULTS- NONE
+
+
+
+)O OPERANDS -
+
+))text     -  The first character of the text following the command
+              verb will be the command recognition character (CRC)
+              defined in the IMS/VS SSM parameter for the external
+              subsystem.  ITS/CMD uses this character to determine
+              which subsystem defined will receive the command.
+

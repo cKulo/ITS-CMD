@@ -1,0 +1,50 @@
+)F Functions -
+
+  /DBRECOVERY is used to prevent transactions or programs from
+  accessing a DL/I data base. The command closses and deallocates
+  the data base, unauthorizing them with DBRC.
+
+)X Syntax -
+
+              !-AREA--!-p1-(,...pn)-!-----!
+              !       !-ALL---------!     !
+  /DBRECOVERY-!                           !--!-LOCAL--!---!--------!-><
+              !                           !  !-GLOBAL-!   !-NOFEOV-!
+              !-DATABASE-!-p1-(,...pn)-!--!
+                         !-ALL---------!
+
+
+)O Operands -
+
+))AREA -       specifies the DEDB areas (but not DEDBs) that are to be
+               processed by the command. The command stops the accessing
+               and updating of specified DEDB areas and closes them.
+                  The /START AREA command can be used to reopen and
+               reallocate the areas closed by the /DBR AREA command.
+
+))DATABASE -   specifies the DL/I data base and Fast PATH DEDB (and
+               inclusive areas) that are to be processed by the command.
+               MSDB cannot be specified by the /DBR command. When the
+               command is entered, the data sets of the data bases
+               named in the command are closed and dynamically
+               deallocated.
+                  The /START DB command can be used to reopen and
+               reallocate the data bases closed by the /DBR DB command.
+
+))LOCAL -      specifies that the command only applies to the subsystem
+               in which the command is entered. This command does not
+               affect any other subsystem sharing the data base or area.
+
+))GLOBAL -     applies when the data base is registered to DBRC and
+               specifies that the command applies to all sharing online
+               subsystems. The /DBR command with the GLOBAL option can
+               be used to close the data base so that it can be taken
+               offline when this command successfully completes in all
+               online subsystems. DBRC will prevent further
+               authorization. The GLOBAL keyword is mutually exclusive
+               with the parameter ALL. The GLOBAL keyword requires that
+               IRLM be active.
+
+))NOFEOV -     do not switch the IMS/VS log to the next OLDS.
+
+

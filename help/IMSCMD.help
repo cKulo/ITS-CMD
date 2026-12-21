@@ -1,0 +1,126 @@
+)F FUNCTION -
+
+  The IMS/VS command processor of CMD is used to issue IMS/VS commands
+  from the terminal or imbedded in CLIST's. If the CMD generic function
+  is active, the name list of an IMS/VS command is expanded to the
+  complete list of names matching one or more given name masks or
+  application group definitions.
+
+
+)X SYNTAX -
+
+>>--CMD---/ims command-----------------------------------------------><
+
+  REQUIRED - ims command and valid operands
+  DEFAULTS - NONE
+  NOTE     - The general format of an IMS/VS command is:
+
+             /VERB(password) KEYWORD p1 KEYWORD p2, p3.   comments
+
+                The /verb (such as /STOP) is the first command element.
+             Verbs can be abbreviated using only the slash and the first
+             three characters, and can be entered in either uppercase
+             or lowercase letters.
+                A password may be required, depending on the definition
+             of that verb at IMS/VS security maintainance execution and
+             restart time. If a password is required, it must be entered
+             immediately after after /verb and is normally enclosed in
+             parentheses.
+                You can add comments or notes to the end of a command.
+             When you add comments, identify the end of the command by
+             entering a period after the last parameter.
+
+  NOTE     - Null Words
+
+                AFTER
+                FOR
+                SECURITY
+                TO
+                ON
+
+             Null word can be used within IMS/VS commands at any time.
+             They are used to help clarify the syntax of the command
+             being enterd but have no effect on the command.
+
+)M The IMS/VS command processor issues following messages:
+
+))CMD201I NO SUCH COMMAND
+
+))CMD202I COMMAND NOT ALLOWED FOR AOI
+
+))CMD203I COMMAND SECURITY VIOLATION
+
+))CMD204I COMMAND SYSTEM ERROR
+
+))CMD205I COMMAND COMPLETED
+
+))CMD205E  INSUFFICIENT SPACE IN WKAP TO BUILT EXCEPTION RESPONSE
+
+))CMD206E CANNOT ISSUE COMMAND, IOAREA SIZE IS INSUFFICIENT
+
+))CMD207E CANNOT ISSUE COMMAND, GROUP ........ NOT FOUND
+
+))CMD208I GENERIC NAME LIST EXPANDED TO ..... NAME(S)
+
+))CMD299T IBUF1: ....,.... IBUF2: ....,....  IBUF3: ....,....
+
+
+
+)O OPERANDS -
+
+))/ims command -
+
+            Any IMS command valid for use with automated operator
+            programs. The command syntax is the same as described in the
+            "IMS/VS OPERATOR REFERANCE MANUAL".
+  =====>>      If the CMD generic command function is used, the entity
+            names may also include special characters.  A name starting
+            with an asterisk (*) defines the name of a predefined
+            application group which is used to extend the name list of
+            the particular command.  (see *MASK and *GROUP command)
+
+             e.g.:  /DIS DBS IT%*
+                    /DIS DBS IT%%
+                    /DBR DBS *EOL *ATB IT* NOFEOV
+                    /DIS ASMT LTERM X520*-X520*
+
+          IMS/VS Commands valid for Automated Operator Programm:
+
+              /ASS_IGN
+              /BRO_ADCAST
+              /CHA_NGE
+              /CHE_CKPOINT that does not shut down IMS/VS
+              /CLS_DST
+              /COM_PT
+              /DBD_UMP
+              /DBR_ECOVERY
+              /DEL_ETE
+              /DEQ_UEUE
+              /DIS_PLAY
+              /END with keywords
+              /EXC_LUSIVE with keywords
+              /EXI_T with LTERM or NODE keyword
+              /FOR_MAT with LTERM keyword
+              /IDL_E
+              /LOC_K without LTERM, NODE or PTERM keyword
+              /LOG
+              /LOO_PTEST
+              /MON_ITOR
+              /MSA_SSIGN
+              /OPN_DST
+              /PST_OP
+              /PUR_GE
+              /QUI_ESCE
+              /RDI_SPLAY
+              /RST_ART
+              /SMC_OPY
+              /STA_RT
+              /STO_P
+              /TES_T with LINE or NODE keyword
+              /TRA_CE
+              /UNL_OCK without LTERM, NODE or PTERM keyword
+
+    NOTE - For more help enter:      HELP /cmd       e.g.: HELP /ASS
+
+
+

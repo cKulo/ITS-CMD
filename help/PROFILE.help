@@ -1,0 +1,165 @@
+)F FUNCTION -
+
+  The *PROFILE subcommand of CMD lists, define, alters or deletes
+  one ore more profiles used for processing options and security.
+  Profiles can be defined for users or groups of users, starting with
+  the same characters.  The userid passed from the IMS/VS system is
+  used to select the profile.  If a user and a group profile is
+  avaiable, the more specific user profile is selected for
+  authorization verification.  If the IMS/VS system runs without the
+  enhanced security, the lterm name passed to the CMD Online Program
+  is used for the security profile selection.
+
+)X SYNTAX -
+
+  *PROFILE----+-profile name-+---+---------+-----+--LIST----+--------><
+              !-*------------!   !-USER----!     !--DELETE--!
+                                 !-GROUP---!     !
+                                 !-DEFAULT-!     !--ALTER---+--------->
+                                 !-CURRENT-!     !--DEFINE--!
+
+      >---+-------------------------------------------------+--------->
+          !--CTLCMD (--+--NONE------------------------------!
+                       !--ALL-------------------------------!
+                       !--+------+-+-----+-+----+-+------+--!
+                          !-INFO-! !-SYS-! !-IO-! !-CONS-!
+
+      >---+---------------------+-----+---------------------+--------->
+          !          <<<,<<<    !     !          <<<,<<<    !
+          !--CTLCMD ( cmd   )---!     !--IMSCMD ( cmd   )---!
+          !--NOCTLCMD-----------!     !--NOIMSCMD-----------!
+
+      >---+---------------------+-----+-------------------------+----->
+          !          <<<,<<<    !     !---PCB--+--( IO )--------!
+          !--TSOCMD ( cmd   )---!              !--( ALTERNATE )-!
+          !--NOTSOCMD-----------!              !--( EXPRESS )---!
+
+      >---+--------------------+---+---------------------------+------>
+          !-MFSMOD ( modname )-!   !-COPY ( copy-destination )-!
+                                   !-NOCOPY--------------------!
+
+      >---+-----------------+---+-NOFID-+----+-NOCOUNTER-+-----------><
+          !-OWNER ( owner )-!   !-FID---!    !-COUNTER---!
+
+
+  REQUIRED- profile name      (max. 8 Bytes)
+  DEFAULTS- LIST, PCB(IO), MFSMOD(DFSMO2), NOCOPY, NOFID, NOCOUNTER
+  KEYWORD ALIAS- DEFINE     ADD
+                 FID        FORMATID
+                 NOFID      NOFORMATID
+                 COUNTER    CTR, GENCTR, GENCOUNTER
+                 NOCOUNTER  NOCTR, NOGENCTR, NOGENCOUNTER
+                 MFSMOD     MODNAME
+
+
+)M The *PROFILE subcommand of CMD issues following messages:
+
+))CMD801I NO PROFILE DEFINED
+
+))CMD801I NO DEFAULT PROFILE DEFINED
+
+))CMD802I PROFILE ........ NOT FOUND
+
+))CMD802I NO CURRENT PROFILE FOUND
+
+))CMD803I PROFILE ........  ADDED/REPLACED/DELETED
+
+))CMD804I PROFILE ........ WAS IN USE, CHANGED TO CURRENT
+          DEFAULT PROFILE
+
+))CMD804W PROFILE ........ WAS IN USE, NO CURRENT DEFAULT
+          PROFILE AVAILABLE
+
+))CMD806I INVALID PROFILE NAME ........
+
+))CMD807I NO PROFILE LISTED
+
+))CMD807I PROFILE ........ NOT LISTED
+
+))CMD808I NO PROFILE DELETED
+
+))CMD808I PROFILE ........ NOT DELETED
+
+))CMD809I PROFILE NOT ADDED
+
+))CMD810I PROFILE ........ ALREADY EXISTS
+
+))CMD810I DEFAULT PROFILE ALREADY EXISTS
+
+))CMD811I PROFILE NOT ALTERED
+
+))CMD811I NO PROFILE ALTERED
+
+))CMD812I PROFILE ........ NOT FOUND
+
+))CMD812I DEFAULT PROFILE NOT FOUND
+
+))CMD812I NO CURRENT PROFILE AVAILABLE
+
+
+)O OPERANDS -
+
+))LIST     - Lists the requested profile(s).
+))ALTER    - Alter the requested profile(s).
+))DEFINE   - Define a profile.
+))DELETE   - Delete the requested profile(s).
+))CURRENT  - Limits operation to the current active profile.
+))DEFAULT  - Limits operation to the default profile.
+))USER     - Limits operation to user profiles only.
+))GROUP    - Limits operation to group profiles only.
+))COPY(destination)
+           - Specifies the lterm of a destination to which the terminal
+             output will be copied.
+))NOCOPY
+           - Do not copy the output to any other destination.
+))COUNT
+           - Display resource number of generic name list.
+))NOCOUNT
+           - Do not display resource number of generic name list.
+))CTLCMD(.....)
+           - Specifies one or more control commands authorized for
+             use by terminal users assigned to this profile.
+))NOCTLCMD
+           - No control command allowed for this profile.
+))FID
+           - The IMS format identifiers will be displayed at the
+             terminal for IMS/VS display command responses.
+))NOFID
+           - The IMS format identifiers will not be displayed at the
+             terminal for IMS/VS display command responses.
+))IMSCMD(.....)
+           - Specifies one or more IMS/VS commands authorized for
+             use by terminal users assigned to this profile.
+))NOIMSCMD
+           - No IMS/VS command allowed for this profile.
+))MFSMOD(name ...)
+           - Specifies the name of a mfs message output descriptor CMD
+             should use for the response to the terminal user if input
+             was from an unformated terminal. If the input terminal
+             was not unformated, the current format is used.
+))MVSCMD(...)
+           - Specifies the MVS system command group authority.
+             - NONE  No MVS command authority
+             - ALL   Authorized to use all commands of INFO,
+                     SYS, IO, and CONS group.
+             - INFO  Informational commands.
+             - SYS   System control information.
+             - IO    I/O control commands.
+             - CONS  Console control commands.
+))OWNER(....)
+           - Specifies the name of the profile owner. The profile owner
+             is the name of another user or group profile, authorized to
+             perform some alter operations with this profile.
+))PCB(IO/ALTERNATE/EXPRESS)
+           - Specifies the pcb used by CMD to send the command response
+             to the terminal user.
+             - IO .......... Send response with io pcb.
+             - ALTERNATE ... Send response with alternate pcb.
+             - EXPRESS ..... Send response with express alternate pcb.
+))TSOCMD(.....)
+           - Specifies one or more tso commands authorized for
+             use by terminal users assigned to this profile.
+))NOTSOCMD
+           - No tso command allowed for this profile.
+
+

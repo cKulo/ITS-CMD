@@ -1,0 +1,159 @@
+)F FUNCTION -
+
+  The *GROUP subcommand of CMD lists, defines, alters or deletes one
+  or more application groups.
+     An application group is a summary of predefined name lists of
+  IMS/VS resources used by the IMS/VS command processor.
+
+)X SYNTAX -
+
+  *GROUP----+--group name--+-------+--LIST----+----------------------><
+            !---*----------!       !--DELETE--!
+                                   !
+                                   !--DEFINE--+----------------------->
+                                   !--ALTER---!
+
+      >---+--------------------+------+--------------------+---------->
+          !         <<<,<<<    !      !         <<<,<<<    !
+          !---AREA ( name  )---!      !----DBD ( name  )---!
+          !---NOAREA-----------!      !----NODBD-----------!
+
+      >---+--------------------+------+--------------------+---------->
+          !         <<<,<<<    !      !         <<<,<<<    !
+          !----DBS ( name  )---!      !---LINE ( name  )---!
+          !----NODBS-----------!      !---NOLINE-----------!
+
+      >---+--------------------+------+--------------------+---------->
+          !         <<<,<<<    !      !         <<<,<<<    !
+          !---LINK ( name  )---!      !--LTERM ( name  )---!
+          !---NOLINK-----------!      !--NOLTERM-----------!
+
+      >---+--------------------+------+--------------------+---------->
+          !         <<<,<<<    !      !         <<<,<<<    !
+          !-MSNAME ( name  )---!      !---NODE ( name  )---!
+          !-NOMSNAME-----------!      !---NONODE-----------!
+
+      >---+--------------------+------+--------------------+---------->
+          !         <<<,<<<    !      !         <<<,<<<    !
+          !----PGM ( name  )---!      !----PSB ( name  )---!
+          !----NOPGM-----------!      !----NOPSB-----------!
+
+      >---+--------------------+------+--------------------+---------><
+          !         <<<,<<<    !      !         <<<,<<<    !
+          !-RTCODE ( name  )---!      !---TRAN ( name  )---!
+          !-NORTCODE-----------!      !---NOTRAN-----------!
+
+  REQUIRED - group name        (max. 31 Bytes)
+  DEFAULTS - NONE
+             for DEFINE requests:
+             NOAREA, NODBD, NODBS, NOLINE, NOLINK, NOLTERM
+             NOMSNAME, NONODE, NOPGM, NOPSB, NORTCODE, NOTRAN
+
+  KEYWORD ALIAS - DEFINE   ADD
+                  DBS      DATABASE
+                  NODBS    NODATABASE
+                  PGM      PROGRAM
+                  NOPGM    NOPROGRAM
+
+
+)M The *GROUP subcommand of CMD issues following messages:
+
+))CMD501I NO APPLICATION GROUPS DEFINED
+
+))CMD502I APPLICATION GROUP ........ NOT FOUND
+
+))CMD503I APPLICATION GROUP ........  ADDED/ALTERED/DELETED
+
+))CMD506I INVALID GROUP NAME , ........
+
+))CMD507I NO APPLICATION GROUP LISTED
+          APPLICATION GROUP ........ NOT LISTED
+
+))CMD508I NO APPLICATION GROUP DELETED
+          APPLICATION GROUP ........ NOT DELETED
+
+))CMD509I APPLICATION GROUP ........ NOT ALTERED
+
+))CMD510I APPLICATION GROUP ........ ALREADY EXISTS
+
+)O OPERANDS -
+
+))LIST     - Lists the current definition of one or more application
+             groups.
+))DEFINE   - Define an application group.
+))ALTER    - Alter one or more application groups.
+))DELETE   - Delete one or more application groups.
+
+))AREA(name ...)
+           - Specifies one or more names of dedb areas to be
+             included in the definition of an application group
+             defined with the *GROUP control command.
+))NOAREA
+           - Deletes the namelist for dedb areas.
+))DBD(name ...)
+           - Specifies one or more names of fast path and IMS/VS data
+             bases to be included in the definition of an application
+             group defined with the *GROUP control command.
+))NODBD
+           - Deletes the namelist for fast path data bases.
+))DBS(name ...)
+           - Specifies one or more names of IMS/VS data bases to be
+             included in the definition of an application group
+             defined with the *GROUP control command.
+))NODBS
+           - Deletes the namelist for IMS/VS data bases.
+))LINE(name ...)
+           - Specifies one or more names of communication lines to be
+             included in the definition of an application group
+             defined with the *GROUP control command.
+))NOLINE
+           - Deletes the namelist for communication lines.
+))LINK(name ...)
+           - Specifies one or more names of logical links in a
+             multiple systems configuration to be included in the
+             definition of an application group defined with the
+             *GROUP control command.
+))NOLINK
+           - Deletes the namelist for logical links in a multiple
+             systems configuration.
+))MSNAME(name ...)
+           - Specifies one or more names of logical link path in a
+             multiple systems configuration to be included in the
+             definition of an application group defined with the
+             *GROUP control command.
+))NOMSNAME
+           - Deletes the namelist for logical link path in a multiple
+             systems configuration.
+))NODE(name ...)
+           - Specifies one or more names of vtam nodes to be
+             included in the definition of an application group
+             defined with the *GROUP control command.
+))NONODE
+           - Deletes the namelist for vtam nodes.
+))PGM(name ...)
+           - Specifies one or more names of application programs to be
+             included in the definition of an application group
+             defined with the *GROUP control command.
+))NOPGM
+           - Deletes the namelist for application programs.
+))PSB(name ...)
+           - Specifies one or more names of fast path and IMS/VS
+             application programs to be included in the definition
+             of an application group defined with the *GROUP
+             control command.
+))NOPSB
+           - Deletes the namelist for fast path application programs.
+))RTCODE(name ...)
+           - Specifies one or more names of fast path routing
+             codes to be included in the definition of an
+             application group defined with the *GROUP control command.
+))NORTCODE
+           - Deletes the namelist for fast path routing codes.
+))TRAN(name ...)
+           - Specifies one or more names of IMS/VS transaction
+             codes to be included in the definition of an
+             application group defined with the *GROUP control command.
+))NOTRAN
+           - Deletes the namelist for IMS/VS transaction codes.
+
+

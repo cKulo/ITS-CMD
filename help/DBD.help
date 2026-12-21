@@ -1,0 +1,10 @@
+)F Functions -
+)X Syntax -
+
+  /DBDUMP---DATABASE--!-p1-(,...pn)-!---!-LOCAL--!---!--------!------><
+                      !-MSDB--------!   !-GLOBAL-!   !-NOFEOV-!
+                      !-ALL---------!
+
+
+)O Operands -
+

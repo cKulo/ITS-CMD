@@ -1,0 +1,20 @@
+)F Functions -
+
+  /EXIT terminates a conversation that currently exists between the
+  terminal operator and an application program. The conversation can be
+  either active or in hold status at the time the command is entered.
+
+)X Syntax -
+
+
+  /EXIT--!-----------------------------------------------------!-----><
+         !                                                     !
+         !-CONVERSATION-p1-!--------------------------------!--!
+                           !                                !
+                           !  !-LINE-p2-PTERM-p3---------!  !
+                           !--!                          !--!
+                              !-NODE-p2--!------------!--!
+                                         !-SUBPOOL-p3-!
+)O Operands -
+
+

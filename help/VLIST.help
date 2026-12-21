@@ -1,0 +1,41 @@
+)F FUNCTION
+
+  The *VLIST subcommand of CMD performs a sequential retrieve of all
+  defined CMD variables and copies the type, name and value into the
+  CLIST variable pool.  The function will be terminated if all
+  variables are copied or the value of the variable &ZVARIABLES is
+  equal to the number of variables already copied.
+
+  Use variable &ZVARIABLES to specifiy the maximum number of variables
+  to be copied.  The type of the copyied variables are saved in
+  variables beginning with &ZVARTYPE, the names in variables beginning
+  with &ZVARIABLE, and the values in variables beginning with &ZVALUE.
+  &ZVARTYPE, &ZVARIABLE and &ZVALUE are suffixed with a number, up
+  to 6 digits in length without leading zeros.
+
+  The variable &ZVARIABLES is reset to the number of variables copied
+  from the pool.
+
+)X SYNTAX
+
+
+  *VLIST-----+--SHARED---+-------------------------------------------><
+             !--PROFILE--!
+             !--FUNCTION-!
+             !--ALL------!
+             !--DELETED--!
+
+  REQUIRED - NONE
+  DEFAULTS - ALL
+  NOTE     - The command is only usefull if imbedded in a CLIST, since
+             for each variable found in the pool a CLIST variable will
+             be defined.
+
+)O OPERANDS -
+
+))SHARED   - List only variables from the shared variable pool.
+))PROFILE  - List only variables from the profile variable pool.
+))FUNCTION - List only variables from the function variable pool.
+))ALL      - List all variables from the variable pool.
+))DELETED  - List only deleted variables from the variable pool.
+

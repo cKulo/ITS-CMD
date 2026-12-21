@@ -1,0 +1,28 @@
+)F Functions -
+)X Syntax -
+
+  /CHECKPOINT---!--------!-------------------------------------------><
+                !-SNAPQ--!
+                !
+                !   !-FREEZE--!
+                !---!-DUMPQ---!-----!---------!---!----------!-------><
+                    !-PURGE---!     !-ABDUMP--!   !-QUIESCE--!
+
+)O Operands -
+
+))blank -    request a simple ehckpoint.
+
+))SNAPQ -    requests a simple checkpoint and dumps the contents of the
+             message queues to the system log.
+
+))FREEZE -
+
+))DUMPQ -
+
+))PURGE -
+
+))ABDUMP -   requests an abnormal termination dump of the IMS/VS
+             control region in addition to the shutdown option selected.
+
+))QUIESCE -  halts processing of programmable terminals.
+
